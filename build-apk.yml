@@ -353,7 +353,7 @@ jobs:
           import json, re
           with open("package.json", "r", encoding="utf-8") as f:
               pkg = json.load(f)
-          ver = str(pkg.get("version", "2.58.48")).strip()
+          ver = str(pkg.get("version", "2.58.54")).strip()
           parts = [int(x) for x in re.findall(r"\d+", ver)[:3]]
           while len(parts) < 3:
               parts.append(0)

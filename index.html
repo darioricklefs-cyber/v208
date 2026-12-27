@@ -952,7 +952,7 @@
                         <span id="login-shared-receipt-hint" class="hidden px-3 py-1 rounded-full bg-amber-950/85 border border-amber-400/50 text-[10px] font-bold text-amber-200">📥 Geteilte Rechnung/Beleg wartet – bitte kurz anmelden</span>
                         <span id="login-sync-status-hint" class="text-[10px] text-slate-400"></span>
                     </div>
-                    <div class="text-[11px] text-slate-500">RED Ricklefs Eisenbahn-Dienstleistungen GmbH · Varel · <span class="font-mono text-sky-400/80">v2.58.48</span></div>
+                    <div class="text-[11px] text-slate-500">RED Ricklefs Eisenbahn-Dienstleistungen GmbH · Varel · <span class="font-mono text-sky-400/80">v2.58.54</span></div>
                 </div>
             </div>
         </div>
@@ -1975,7 +1975,7 @@
             <div class="glass-panel rounded-2xl p-4 space-y-3 border border-sky-400/25">
                 <div class="flex flex-wrap items-center justify-between gap-2">
                     <div>
-                        <h2 id="settings-main-heading" class="text-base font-extrabold text-white flex flex-wrap items-center gap-2">⚙️ Verwaltung &amp; Einstellungen <span class="px-2 py-0.5 rounded-full text-[10px] font-mono font-bold bg-sky-950/90 border border-sky-400/35 text-sky-300">App v2.58.48</span></h2>
+                        <h2 id="settings-main-heading" class="text-base font-extrabold text-white flex flex-wrap items-center gap-2">⚙️ Verwaltung &amp; Einstellungen <span class="px-2 py-0.5 rounded-full text-[10px] font-mono font-bold bg-sky-950/90 border border-sky-400/35 text-sky-300">App v2.58.54</span></h2>
                         <p id="settings-main-subtitle" class="text-[11px] text-sky-200/75">Aufgeräumt nach Bereichen – alle Funktionen sind optional ein- und ausschaltbar (auch einzeln pro Mitarbeiter).</p>
                     </div>
                     <div id="settings-chef-acc-btns" data-chef-only="1" class="flex gap-1.5">
@@ -3458,13 +3458,13 @@
                         </div>
                     </div>
                     <div class="flex items-center gap-1.5 shrink-0">
+                        <button type="button" id="btn-delete-shift" onclick="deleteEditingShift()" title="Diese Schicht löschen / verwerfen" aria-label="Schicht löschen" class="hidden w-8 h-8 rounded-xl bg-red-950/90 hover:bg-red-800 border border-red-400/55 text-xs font-extrabold text-red-100 flex items-center justify-center">🗑️</button>
                         <details id="shift-modal-more-menu" class="hidden relative">
                             <summary title="Weitere Aktionen für diese Schicht" class="list-none cursor-pointer w-8 h-8 rounded-xl bg-slate-800/90 hover:bg-slate-700 border border-sky-400/30 text-xs font-extrabold text-sky-200 select-none flex items-center justify-center">⋯</summary>
                             <div class="absolute right-0 mt-2 w-56 rounded-2xl bg-[#08152e] border border-sky-400/45 shadow-2xl p-2 space-y-1.5 z-50">
                                 <button type="button" id="btn-shift-download-pdf" onclick="downloadEditingShiftReportPdf(); this.closest('details').open=false;" title="Schichtbericht als PDF laden" class="hidden w-full text-left min-h-[42px] px-3 py-2 rounded-xl bg-sky-700 hover:bg-sky-600 border border-sky-400/45 text-white text-xs font-extrabold">📄 Schichtbericht (PDF)</button>
                                 <button type="button" id="btn-shift-start-live-modal" onclick="startLiveFromEditingShift(); this.closest('details').open=false;" class="hidden w-full text-left min-h-[42px] px-3 py-2 rounded-xl bg-emerald-700 hover:bg-emerald-600 border border-emerald-400/45 text-white text-xs font-extrabold">▶ Live-Dienst starten</button>
                                 <button type="button" id="btn-shift-return-revision" onclick="returnEditingShiftForRevision(); this.closest('details').open=false;" class="hidden w-full text-left min-h-[42px] px-3 py-2 rounded-xl bg-amber-700 hover:bg-amber-600 border border-amber-400/45 text-white text-xs font-extrabold">↩️ Zur Korrektur zurückgeben</button>
-                                <button type="button" id="btn-delete-shift" onclick="deleteEditingShift(); this.closest('details').open=false;" class="hidden w-full text-left min-h-[42px] px-3 py-2 rounded-xl bg-red-950/90 hover:bg-red-900 border border-red-400/50 text-red-100 text-xs font-extrabold">🗑️ Diese Schicht löschen</button>
                             </div>
                         </details>
                         <button type="button" id="btn-shift-switch-to-vacation" onclick="switchNewShiftModalToVacation()" title="Statt einer Schicht Urlaub ab diesem Datum beantragen" class="hidden h-8 px-2.5 rounded-xl bg-emerald-700 hover:bg-emerald-600 border border-emerald-400/55 text-[11px] font-extrabold text-white flex items-center gap-1">🏖️ Urlaub</button>
@@ -3916,6 +3916,7 @@
                     <div class="flex items-center gap-1.5 shrink-0">
                         <button type="button" id="btn-shift-view-pdf" onclick="downloadViewingShiftPdf()" title="Schichtbericht als PDF laden" class="h-8 px-2.5 rounded-lg bg-sky-900/90 hover:bg-sky-800 border border-sky-400/35 text-[11px] font-extrabold text-sky-100">PDF</button>
                         <button type="button" id="btn-shift-view-edit-top" onclick="switchShiftViewToEdit()" title="Schicht nachträglich korrigieren" class="w-8 h-8 rounded-lg bg-amber-600 hover:bg-amber-500 border border-amber-300/55 text-xs font-extrabold text-white flex items-center justify-center">✏️</button>
+                        <button type="button" id="btn-shift-view-delete" onclick="deleteViewingShift()" title="Diese Schicht löschen / verwerfen" aria-label="Schicht löschen" class="w-8 h-8 rounded-lg bg-red-950/90 hover:bg-red-800 border border-red-400/55 text-xs font-extrabold text-red-100 flex items-center justify-center">🗑️</button>
                         <button type="button" onclick="closeShiftViewModal()" title="Schließen" class="w-8 h-8 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-600/50 text-xs font-extrabold text-slate-200 flex items-center justify-center">✕</button>
                     </div>
                 </div>
@@ -4356,8 +4357,8 @@
                     </div>
                 </div>
                 <div>
-                    <label class="block text-[10px] text-emerald-300 font-bold mb-1">📧 Gmail-Scanner Web-App-URL (optional · Google Script)</label>
-                    <input id="emp-edit-mail-scanner-url" type="url" placeholder="https://script.google.com/macros/s/.../exec" class="pro-input w-full px-3 py-2 rounded-xl text-xs font-mono">
+                    <label class="block text-[10px] text-emerald-300 font-bold mb-1">📧 Eigene Scanner-URL (leer lassen = Standard: zentrales Firmen-Postfach aktiv)</label>
+                    <input id="emp-edit-mail-scanner-url" type="url" placeholder="Standard: automatisch über zentrales Firmen-Postfach aktiv" class="pro-input w-full px-3 py-2 rounded-xl text-xs font-mono">
                 </div>
                 <div>
                     <div class="flex items-center justify-between gap-1 mb-1">
@@ -4623,7 +4624,7 @@
             <div class="p-3.5 rounded-xl bg-[#051024]/90 border border-sky-400/25 space-y-1.5 text-xs">
                 <div class="flex items-center justify-between gap-2">
                     <span class="text-sky-200/80">Installiert:</span>
-                    <span id="apk-modal-cur-ver" class="font-mono font-extrabold text-white">v2.58.48</span>
+                    <span id="apk-modal-cur-ver" class="font-mono font-extrabold text-white">v2.58.54</span>
                 </div>
                 <div class="flex items-center justify-between gap-2">
                     <span class="text-sky-200/80">Neu verfügbar:</span>
@@ -5041,8 +5042,8 @@
             });
         }
 
-        const APP_VERSION = '2.58.48';
-        const APP_VERSION_CODE = 25848;
+        const APP_VERSION = '2.58.54';
+        const APP_VERSION_CODE = 25854;
         const RED_LOGO_LIGHT_PNG = 'data:image/png;base64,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';
         const STORAGE_KEY = 'red_railtime_state_v1';
         const LIVE_SHIFT_BACKUP_KEY = 'red_railtime_live_backup_v1';
@@ -5058,7 +5059,7 @@
         const DEFAULT_EMPLOYEES = {
             emp_dario: { id: 'emp_dario', name: 'Dario Ricklefs', role: 'chef', email: 'info@ricklefs-eisenbahn.de', mailScannerUrl: 'https://script.google.com/macros/s/AKfycbyJUvXC0vxnINJ2Qr0Bvim_eLY02xZ4u4eFRnX8oPEK-2z3VuTYTvRJv7kl_ixb4eYC/exec', homeCity: 'Hofstraße 4, 26655 Westerstede', homeStation: 'HOCH Westerstede-Ocholt', active: true, autoCarDetect: true, hasBahnCard100: false, updatedAt: 0 },
             emp_gilbert: { id: 'emp_gilbert', name: 'Gilbert Kramer', role: 'employee', email: 'kramer@red-rail.de', resetEmail: 'kramer@red-rail.de', homeCity: 'Fulda', homeStation: 'FFU Fulda', active: true, autoCarDetect: true, hasBahnCard100: true, updatedAt: 0 },
-            emp_florian: { id: 'emp_florian', name: 'Florian Buchholz', role: 'employee', email: 'buchholz@red-rail.de', resetEmail: 'florian-buchholz@gmx.de', homeCity: '', homeStation: '', active: true, autoCarDetect: true, hasBahnCard100: false, updatedAt: 0 }
+            emp_florian: { id: 'emp_florian', name: 'Florian Buchholz', role: 'employee', email: 'florian-buchholz@gmx.de', resetEmail: 'florian-buchholz@gmx.de', homeCity: '', homeStation: '', active: true, autoCarDetect: true, hasBahnCard100: false, updatedAt: 0 }
         };
         const DEFAULT_PASSWORDS = {
             emp_dario: '1234',
@@ -34301,7 +34302,31 @@ out center tags;`;
                 });
             });
             const sorted = out.sort((a, b) => (a.date + a.start).localeCompare(b.date + b.start));
-            return applyEvuRosterRules(sorted).shifts;
+            const evuShifts = applyEvuRosterRules(sorted).shifts || [];
+            // Strenge Plausibilitaetssperre: blockiert unplausible Mini-Schichten (z. B. 13:45-13:47), Start=Ende & mehrtaegige Hotel-Fehltreffer!
+            return evuShifts.filter(sh => {
+                if (!sh || !sh.date || !sh.start || !sh.end) return false;
+                const eDate = getShiftEndDate(sh) || sh.date;
+                if (sh.start === sh.end && eDate === sh.date) return false;
+                const durMin = Math.round((shiftDateTimeToMs(eDate, sh.end) - shiftDateTimeToMs(sh.date, sh.start)) / 60000);
+                const metaTxt = `${sh.notes || ''} ${(Array.isArray(sh.activities) ? sh.activities.map(a => a && a.label || '').join(' ') : '')}`;
+                const isShortTermin = /\b(?:bahnarzt|rfu|simulator|schulung|unterweisung|einweisung|prüfung|pruefung|ausfallschicht)\b/i.test(metaTxt);
+                const minMin = isShortTermin ? 30 : 60;
+                const maxMin = (sh.customer === 'SETG' && sh.umlauf) ? 1800 : 1080;
+                if (!isFinite(durMin) || durMin < minMin || durMin > maxMin) return false;
+                if (Array.isArray(sh.activities) && sh.activities.length) {
+                    sh.activities = sh.activities.filter(a => {
+                        if (!a) return false;
+                        if (a.start && a.end) {
+                            if (a.start === a.end) return false;
+                            const ad = calcDurationMin(a.start, a.end);
+                            if (ad < 5 || ad > maxMin) return false;
+                        }
+                        return true;
+                    });
+                }
+                return true;
+            });
         }
 
         function shiftDateTimeByMinutes(isoDate, hm, deltaMin) {
@@ -34393,46 +34418,136 @@ out center tags;`;
                 }
             }
 
-            // 2. SETG V1 (-30 Min.) & A1 (+30 Min.) automatisch ergänzen, falls noch nicht im Plan enthalten
+            const completeRosterShiftActivitiesInApp = (sh) => {
+                if (!sh || !sh.date || !/^\d{2}:\d{2}$/.test(String(sh.start || '')) || !/^\d{2}:\d{2}$/.test(String(sh.end || ''))) return;
+                const shStartMin = timeToMinutes(sh.start);
+                const shEndDate = getShiftEndDate(sh) || sh.date;
+                sh.endDate = shEndDate;
+                let shSpanMin = Math.round((shiftDateTimeToMs(shEndDate, sh.end) - shiftDateTimeToMs(sh.date, sh.start)) / 60000);
+                if (!isFinite(shSpanMin) || shSpanMin <= 0) shSpanMin = calcDurationMin(sh.start, sh.end);
+                if (shSpanMin <= 0 || shSpanMin > 2160) return;
+
+                const isAusfall = Boolean(sh.status === 'ausfall' || /\b(?:ausfallschicht|schichtausfall)\b/i.test(String(sh.notes || '')));
+                const minToHmLocal = (m) => {
+                    const n = ((Math.round(m) % 1440) + 1440) % 1440;
+                    return String(Math.floor(n / 60)).padStart(2, '0') + ':' + String(n % 60).padStart(2, '0');
+                };
+                let timed = (Array.isArray(sh.activities) ? sh.activities : [])
+                    .filter(a => a && a.start && a.end)
+                    .map(a => Object.assign({}, a));
+                if (!timed.length) {
+                    const lbl = isAusfall ? 'Ausfallschicht' : ('Zugfahrt' + (sh.train ? (' ' + String(sh.train).trim()) : ''));
+                    timed = [{ type: 'dienst', label: lbl, start: sh.start, end: sh.end, startLoc: sh.fromStation || '', endLoc: sh.toStation || sh.fromStation || '' }];
+                }
+                const mapped = [];
+                let cursorRel = 0;
+                timed.forEach(a => {
+                    const sm = timeToMinutes(a.start);
+                    const em = timeToMinutes(a.end);
+                    if (sm < 0 || em < 0) return;
+                    let relS = sm - shStartMin;
+                    while (relS < -120) relS += 1440;
+                    while (relS < cursorRel - 60 && (relS + 1440) <= shSpanMin + 60) relS += 1440;
+                    if (relS < 0) relS = 0;
+                    let dur = em - sm;
+                    if (dur <= 0) dur += 1440;
+                    let relE = relS + dur;
+                    if (relE > shSpanMin && relE <= shSpanMin + 60) relE = shSpanMin;
+                    if (relE <= relS) return;
+                    mapped.push({ act: a, relS, relE });
+                    if (relE > cursorRel) cursorRel = relE;
+                });
+                if (!mapped.length) return;
+                mapped.sort((x, y) => (x.relS !== y.relS) ? (x.relS - y.relS) : (x.relE - y.relE));
+                let hasPause = mapped.some(m => m.act.type === 'pause' || /^pause\b/i.test(String(m.act.label || '')));
+                const built = [];
+                if (mapped[0].relS >= 5 && !isAusfall) {
+                    const loc = mapped[0].act.startLoc || sh.fromStation || '';
+                    built.push({ type: 'dienst', label: mapped[0].relS <= 45 ? 'V1 Vorbereitung' : 'Vorbereitung / Übernahme', start: sh.start, end: mapped[0].act.start, startLoc: loc, endLoc: loc });
+                }
+                for (let idx = 0; idx < mapped.length; idx++) {
+                    const cur = mapped[idx];
+                    built.push(cur.act);
+                    if (idx + 1 < mapped.length) {
+                        const nxt = mapped[idx + 1];
+                        const gap = nxt.relS - cur.relE;
+                        if (gap >= 5) {
+                            const gl1 = cur.act.endLoc || nxt.act.startLoc || '';
+                            const gl2 = nxt.act.startLoc || gl1;
+                            if (gap < 30) {
+                                built.push({ type: 'dienst', label: 'Übergang', start: cur.act.end, end: nxt.act.start, startLoc: gl1, endLoc: gl2 });
+                            } else if (gap < 60) {
+                                if (shSpanMin > 360 && !hasPause) {
+                                    built.push({ type: 'pause', label: 'Pause', start: cur.act.end, end: nxt.act.start, startLoc: gl1, endLoc: gl1 });
+                                    hasPause = true;
+                                } else {
+                                    built.push({ type: 'dienst', label: 'Rangieren / Übergang', start: cur.act.end, end: nxt.act.start, startLoc: gl1, endLoc: gl2 });
+                                }
+                            } else if (shSpanMin > 360 && !hasPause) {
+                                const pDur = (shSpanMin > 540 || gap >= 75) ? 45 : 30;
+                                const splitHm = minToHmLocal(shStartMin + cur.relE + pDur);
+                                built.push({ type: 'pause', label: 'Pause', start: cur.act.end, end: splitHm, startLoc: gl1, endLoc: gl1 });
+                                built.push({ type: 'dienst', label: 'Rangieren / Übergang', start: splitHm, end: nxt.act.start, startLoc: gl1, endLoc: gl2 });
+                                hasPause = true;
+                            } else {
+                                built.push({ type: 'dienst', label: 'Rangieren / Übergang', start: cur.act.end, end: nxt.act.start, startLoc: gl1, endLoc: gl2 });
+                            }
+                        }
+                    }
+                }
+                const lastM = mapped[mapped.length - 1];
+                const trailGap = shSpanMin - lastM.relE;
+                if (trailGap >= 5 && !isAusfall) {
+                    const loc = lastM.act.endLoc || sh.toStation || '';
+                    built.push({ type: 'dienst', label: trailGap <= 45 ? 'A1 Abschluss' : 'Abschluss / Abstellung', start: lastM.act.end, end: sh.end, startLoc: loc, endLoc: loc });
+                }
+                sh.activities = built;
+            };
+
+            // 2. SETG V1 (-30 Min.) & A1 (+30 Min.) + lückenloser Schichtaufbau automatisch ergänzen
             let v1a1AppliedCount = 0;
             let hasHhpi = false;
             const finalShifts = consolidated.map(s => {
                 if (s.customer === 'HHPI') hasHhpi = true;
                 const copy = Object.assign({}, s);
                 copy.endDate = getShiftEndDate(copy) || copy.date;
-                if (copy.customer === 'SETG' && autoV1A1) {
-                    const noteStr = String(copy.notes || '');
-                    const alreadyV1 = Boolean(copy.hasV1) || /\bv1\b|vorbereit|übernahme/i.test(noteStr);
-                    const alreadyA1 = Boolean(copy.hasA1) || /\ba1\b|abschluss|abstell/i.test(noteStr);
+                const isAusfall = Boolean(copy.status === 'ausfall' || /\b(?:ausfallschicht|schichtausfall)\b/i.test(String(copy.notes || '')));
+                if (copy.customer === 'SETG' && autoV1A1 && !isAusfall) {
+                    const exActs = Array.isArray(copy.activities) ? copy.activities.filter(a => a && a.start && a.end) : [];
+                    const alreadyV1 = Boolean(copy.hasV1) || exActs.some(a => /\bv1\b|^vorbereit/i.test(String(a.label || '')));
+                    const alreadyA1 = Boolean(copy.hasA1) || exActs.some(a => /\ba1\b|^abschluss/i.test(String(a.label || '')));
+                    let workActs = exActs.length
+                        ? exActs.slice()
+                        : [{ type: 'dienst', label: 'Zugfahrt' + (copy.train ? (' ' + String(copy.train).trim()) : ''), start: copy.start, end: copy.end, startLoc: copy.fromStation || '', endLoc: copy.toStation || copy.fromStation || '' }];
                     const added = [];
                     if (!alreadyV1) {
                         const origStart = copy.start;
                         const shifted = shiftDateTimeByMinutes(copy.date, copy.start, -30);
+                        const v1Loc = (workActs[0] && workActs[0].startLoc) || copy.fromStation || '';
                         copy.date = shifted.date;
                         copy.start = shifted.hm;
                         copy.hasV1 = true;
-                        if (Array.isArray(copy.activities) && copy.activities.length) {
-                            copy.activities = [{ type: 'dienst', label: 'V1 Vorbereitung', start: shifted.hm, end: origStart, startLoc: copy.fromStation || '', endLoc: copy.fromStation || '' }].concat(copy.activities);
-                        }
+                        workActs = [{ type: 'dienst', label: 'V1 Vorbereitung', start: shifted.hm, end: origStart, startLoc: v1Loc, endLoc: v1Loc }].concat(workActs);
                         added.push('V1');
                     }
                     if (!alreadyA1) {
                         const origEnd = copy.end;
                         const shifted = shiftDateTimeByMinutes(copy.endDate, copy.end, 30);
+                        const a1Loc = (workActs[workActs.length - 1] && workActs[workActs.length - 1].endLoc) || copy.toStation || '';
                         copy.endDate = shifted.date;
                         copy.end = shifted.hm;
                         copy.hasA1 = true;
-                        if (Array.isArray(copy.activities) && copy.activities.length) {
-                            copy.activities = copy.activities.concat([{ type: 'dienst', label: 'A1 Abschluss', start: origEnd, end: shifted.hm, startLoc: copy.toStation || '', endLoc: copy.toStation || '' }]);
-                        }
+                        workActs = workActs.concat([{ type: 'dienst', label: 'A1 Abschluss', start: origEnd, end: shifted.hm, startLoc: a1Loc, endLoc: a1Loc }]);
                         added.push('A1');
                     }
+                    copy.activities = workActs;
                     if (added.length) {
                         v1a1AppliedCount++;
                         copy.v1a1Added = added.join('+');
                         // V1/A1 wird intern in den Schichtzeiten berücksichtigt, aber NICHT in Notiz / Rechnung / RBU geschrieben!
                     }
                 }
+                completeRosterShiftActivitiesInApp(copy);
                 return copy;
             }).sort((a, b) => (a.date + a.start).localeCompare(b.date + b.start));
 
@@ -35091,12 +35206,10 @@ out center tags;`;
             const emp = EMPLOYEES[id] || {};
             const ownUrl = String(emp.mailScannerUrl || '').trim();
             if (ownUrl) return ownUrl;
-            // Chef nutzt automatisch das konfigurierte Firmen-Google-Script als Standard
-            if (id === 'emp_dario' || isChefRole()) {
-                const gs = (typeof getEffectiveGoogleScriptConfig === 'function') ? getEffectiveGoogleScriptConfig() : null;
-                if (gs && gs.url) return String(gs.url).trim();
-            }
-            return '';
+            // Standard für ALLE Mitarbeiter: zentrales Firmen-Google-Script (liest automatisch über das Firmen-Postfach ein)
+            const gs = (typeof getEffectiveGoogleScriptConfig === 'function') ? getEffectiveGoogleScriptConfig() : null;
+            if (gs && gs.url) return String(gs.url).trim();
+            return DEFAULT_GOOGLE_SCRIPT_URL;
         }
 
         function getMailScanStatusForCurrentUser() {
@@ -35232,38 +35345,181 @@ out center tags;`;
                 ? `📧 Durchsuche E-Mails & Anhänge für ${selectedMonthLbl} (kann 1–2 Min. dauern)…`
                 : '📧 Verbinde mit Google-Script & durchsuche E-Mail-Postfach nach Dienstplänen & Schichtinfos...';
             if (!appState.mailScanStatusByEmp || typeof appState.mailScanStatusByEmp !== 'object') appState.mailScanStatusByEmp = {};
+            let totalScannedMails = 0;
+            let totalScannedAtts = 0;
+            let totalAdded = 0;
+            let totalEnriched = 0;
+            let totalLiveEnriched = 0;
+            let totalLocked = 0;
+            let totalParallelSkipped = 0;
+            let totalCandidates = 0;
+            let chunksOk = 0;
+            let lastMsg = '';
             try {
-                const scanQuery = isPastOrOtherMonth
-                    ? ('action=scan_month&ym=' + encodeURIComponent(selectedYm) + '&rescan=1&maxMails=22&empId=' + encodeURIComponent(uid) + '&t=' + Date.now())
-                    : ('action=scan&empId=' + encodeURIComponent(uid) + '&t=' + Date.now());
-                const targetUrl = url + (url.includes('?') ? '&' : '?') + scanQuery;
-                const resp = await fetchWithTimeout(targetUrl, { method: 'GET', cache: 'no-store' }, isPastOrOtherMonth ? 180000 : 90000);
-                const data = resp.ok ? await resp.json().catch(() => null) : null;
-                if (data && data.ok) {
-                    const okMsg = String(data.message || 'Postfach erfolgreich ausgelesen').trim();
-                    appState.mailScanStatusByEmp[uid] = { ok: true, message: okMsg, ts: Date.now() };
-                    saveState();
-                    if (st) st.textContent = '✅ ' + okMsg;
-                    showToast('✅ ' + okMsg, 'success');
-                    if (typeof syncWithCloud === 'function') await syncWithCloud(true, false);
-                } else {
-                    const errTxt = (data && data.error) ? data.error : ('HTTP ' + (resp ? resp.status : '?'));
-                    appState.mailScanStatusByEmp[uid] = { ok: false, message: 'Fehler: ' + errTxt, ts: Date.now() };
-                    saveState();
-                    if (st) st.textContent = '❌ Scanner-Fehler: ' + errTxt;
-                    showToast('❌ E-Mail-Scan fehlgeschlagen: ' + errTxt, 'error');
+                const scanEmpParam = isChefRole() ? 'ALL' : uid;
+                let offset = 0;
+                let hasMore = true;
+                let chunkNum = 0;
+                const maxChunks = isPastOrOtherMonth ? 18 : 8;
+
+                while (hasMore && chunkNum < maxChunks) {
+                    chunkNum++;
+                    const scanQuery = isPastOrOtherMonth
+                        ? ('action=scan_month&ym=' + encodeURIComponent(selectedYm) + '&rescan=1&chunked=1&chunkSize=5&maxSeconds=24&offset=' + offset + '&empId=' + encodeURIComponent(scanEmpParam) + '&t=' + Date.now())
+                        : ('action=scan&chunked=1&chunkSize=5&maxSeconds=24&offset=' + offset + '&empId=' + encodeURIComponent(scanEmpParam) + '&t=' + Date.now());
+                    const targetUrl = url + (url.includes('?') ? '&' : '?') + scanQuery;
+
+                    let data = null;
+                    let respStatus = 0;
+                    let lastFetchErr = null;
+                    for (let attempt = 1; attempt <= 2; attempt++) {
+                        try {
+                            const resp = await fetchWithTimeout(targetUrl, { method: 'GET', cache: 'no-store' }, 75000);
+                            respStatus = resp ? resp.status : 0;
+                            data = (resp && resp.ok) ? await resp.json().catch(() => null) : null;
+                            if (data && data.ok) { lastFetchErr = null; break; }
+                            if (data && data.error) { lastFetchErr = new Error(String(data.error)); break; }
+                            lastFetchErr = new Error('HTTP ' + (respStatus || '?'));
+                        } catch (fe) {
+                            lastFetchErr = fe;
+                        }
+                        if (attempt < 2) {
+                            if (typeof updateAiBusy === 'function') {
+                                updateAiBusy(`Verbindung kurz unterbrochen – wiederhole Paket ${chunkNum}…`);
+                            }
+                            await new Promise(r => setTimeout(r, 1500));
+                        }
+                    }
+
+                    if (!data || !data.ok) {
+                        if (chunksOk > 0) {
+                            // Bisherige Pakete wurden bereits sauber in Firebase gespeichert -> trotzdem synchronisieren!
+                            break;
+                        }
+                        throw (lastFetchErr || new Error('HTTP ' + (respStatus || '?')));
+                    }
+
+                    if (data.skipped) {
+                        lastMsg = String(data.message || 'Scan läuft bereits im Hintergrund.');
+                        if (chunksOk === 0) {
+                            await new Promise(r => setTimeout(r, 3500));
+                            if (chunkNum <= 2) continue;
+                        }
+                        break;
+                    }
+
+                    chunksOk++;
+                    totalScannedMails += Number(data.scannedMails || 0);
+                    totalScannedAtts += Number(data.scannedAttachments || 0);
+                    totalAdded += Number(data.addedShifts || 0);
+                    totalEnriched += Number(data.enrichedShifts || 0);
+                    totalLiveEnriched += Number(data.liveEnriched || 0);
+                    totalLocked += Number(data.lockedSkipped || 0);
+                    totalParallelSkipped += Number(data.parallelSkipped || 0);
+                    if (Number(data.totalCandidateMails || 0) > totalCandidates) {
+                        totalCandidates = Number(data.totalCandidateMails || 0);
+                    }
+                    lastMsg = String(data.message || lastMsg || '');
+
+                    const doneSoFar = Math.min(totalCandidates || totalScannedMails, Number(data.processedUpTo || totalScannedMails));
+                    const hitStr = (totalAdded || totalEnriched)
+                        ? ` · ${totalAdded} neu, ${totalEnriched} ergänzt`
+                        : '';
+                    const progTxt = totalCandidates > 0
+                        ? `Paket ${chunkNum}: ${doneSoFar} / ${totalCandidates} E-Mails geprüft${hitStr}…`
+                        : `Paket ${chunkNum}: ${totalScannedMails} E-Mail(s) geprüft${hitStr}…`;
+                    if (typeof updateAiBusy === 'function') {
+                        updateAiBusy(progTxt, isPastOrOtherMonth ? `📧 E-Mails ${selectedMonthLbl}` : '📧 E-Mail-Postfach');
+                    }
+                    if (st) st.textContent = '📧 ' + progTxt;
+
+                    hasMore = Boolean(data.hasMore);
+                    const nextOff = Number(data.nextOffset);
+                    if (!hasMore || isNaN(nextOff) || (nextOff === offset && Number(data.scannedMails || 0) === 0)) {
+                        hasMore = false;
+                    } else {
+                        offset = nextOff;
+                    }
                 }
-            } catch (e) {
-                appState.mailScanStatusByEmp[uid] = { ok: false, message: 'Google-Script nicht erreichbar', ts: Date.now() };
+
+                const parts = [];
+                if (totalAdded > 0) parts.push(`${totalAdded} neue Schicht(en)`);
+                if (totalEnriched > 0) parts.push(`${totalEnriched} Schicht(en) ergänzt`);
+                if (totalLiveEnriched > 0) parts.push(`${totalLiveEnriched} laufende Schicht ergänzt`);
+                if (totalLocked > 0) parts.push(`${totalLocked} abgegebene geschützt`);
+                if (totalParallelSkipped > 0) parts.push(`${totalParallelSkipped} parallele übersprungen`);
+                const attTag = totalScannedAtts > 0 ? ` inkl. ${totalScannedAtts} Anhang/Anhängen` : '';
+                const okMsg = parts.length
+                    ? `${parts.join(', ')} (${totalScannedMails} E-Mail(s)${attTag} ausgewertet).`
+                    : (chunksOk > 1
+                        ? `${totalScannedMails} E-Mail(s)${attTag} geprüft – alles aktuell.`
+                        : (lastMsg || 'Postfach erfolgreich ausgelesen.'));
+
+                appState.mailScanStatusByEmp[uid] = { ok: true, message: okMsg, ts: Date.now() };
                 saveState();
-                if (st) st.textContent = '❌ Google-Script nicht erreichbar. Prüfe Web-App-Zugriff ("Jeder") & Internetverbindung.';
-                showToast('❌ Google-Script nicht erreichbar – bitte Web-App-URL & Zugriff "Jeder" prüfen.', 'error');
+                if (st) st.textContent = '✅ ' + okMsg;
+                showToast('✅ ' + okMsg, 'success');
+                if (typeof syncWithCloud === 'function') await syncWithCloud(true, false);
+            } catch (e) {
+                const errDetail = (e && e.message) ? String(e.message) : 'Google-Script nicht erreichbar';
+                const friendlyErr = /timeout|abort|failed to fetch|network/i.test(errDetail)
+                    ? 'Verbindung zum Google-Script unterbrochen – bitte erneut antippen'
+                    : errDetail;
+                appState.mailScanStatusByEmp[uid] = { ok: false, message: friendlyErr, ts: Date.now() };
+                saveState();
+                if (st) st.textContent = '❌ ' + friendlyErr;
+                showToast('❌ ' + friendlyErr, 'error');
+                if (chunksOk > 0 && typeof syncWithCloud === 'function') {
+                    try { await syncWithCloud(true, false); } catch (eSync) {}
+                }
             } finally {
                 if (busyTok && typeof stopAiBusy === 'function') stopAiBusy(busyTok);
                 rtMailScanRunning = false;
                 renderMailScanStatusUI();
                 if (typeof renderTodayQuickShiftCard === 'function') renderTodayQuickShiftCard();
             }
+        }
+
+        function findParallelShiftConflictInApp(empId, incoming) {
+            if (!empId || !incoming || !incoming.date || !incoming.start || !incoming.end) return null;
+            const nStart = shiftDateTimeToMs(incoming.date, incoming.start);
+            const nEndIso = getShiftEndDate(incoming) || incoming.date;
+            const nEnd = shiftDateTimeToMs(nEndIso, incoming.end);
+            if (!nStart || !nEnd || nEnd <= nStart) return null;
+            const nDur = nEnd - nStart;
+            const nCust = String(incoming.customer || 'SONSTIGE').trim().toUpperCase();
+            const nUml = String(incoming.umlauf || '').trim().toLowerCase();
+
+            let best = null;
+            for (let i = 0; i < (appState.shifts || []).length; i++) {
+                const x = appState.shifts[i];
+                if (!x || x.employeeId !== empId || !x.date || !x.start || !x.end) continue;
+                if (String(x.status || '').toLowerCase() === 'ausfall') continue;
+                const xStart = shiftDateTimeToMs(x.date, x.start);
+                const xEndIso = getShiftEndDate(x) || x.date;
+                const xEnd = shiftDateTimeToMs(xEndIso, x.end);
+                if (!xStart || !xEnd || xEnd <= xStart) continue;
+                const ovMs = Math.min(nEnd, xEnd) - Math.max(nStart, xStart);
+                if (ovMs <= 0) continue;
+                const ovMin = Math.round(ovMs / 60000);
+                const rNew = ovMs / nDur;
+                const rEx = ovMs / (xEnd - xStart);
+                if (ovMin >= 30 || rNew >= 0.25 || rEx >= 0.25) {
+                    const xCust = String(x.customer || 'SONSTIGE').trim().toUpperCase();
+                    const xUml = String(x.umlauf || '').trim().toLowerCase();
+                    const sameCustomer = Boolean(
+                        (nUml && xUml && nUml === xUml) ||
+                        nCust === xCust ||
+                        nCust === 'SONSTIGE' ||
+                        xCust === 'SONSTIGE'
+                    );
+                    const locked = Boolean((x.submitted || x.status === 'erfasst' || x.status === 'abgerechnet') && !x.returnedForRevision);
+                    if (!best || ovMin > best.overlapMin) {
+                        best = { idx: i, shift: x, overlapMin: ovMin, sameCustomer, locked };
+                    }
+                }
+            }
+            return best;
         }
 
         function findExistingShiftDuplicateOrMatch(empId, incoming) {
@@ -35273,28 +35529,36 @@ out center tags;`;
             const inEndM = (inStartM >= 0 && inEndRaw >= 0) ? (inEndRaw <= inStartM ? inEndRaw + 1440 : inEndRaw) : -1;
             const inUml = String(incoming.umlauf || '').trim().toLowerCase();
             const inCust = String(incoming.customer || '').trim().toUpperCase();
+            const prevDay = addDaysToIso(incoming.date, -1);
+            const nextDay = addDaysToIso(incoming.date, 1);
 
+            // 1) Exakte Umlaufnummer auch über Mitternacht (±1 Tag)
+            if (inUml) {
+                for (let i = 0; i < (appState.shifts || []).length; i++) {
+                    const x = appState.shifts[i];
+                    if (!x || x.employeeId !== empId) continue;
+                    if (x.date !== incoming.date && x.date !== prevDay && x.date !== nextDay) continue;
+                    const exUml = String(x.umlauf || '').trim().toLowerCase();
+                    if (exUml && exUml === inUml) return i;
+                }
+            }
+
+            // 2) Gleiches EVU am selben Tag / überlappend
             for (let i = 0; i < (appState.shifts || []).length; i++) {
                 const x = appState.shifts[i];
                 if (!x || x.employeeId !== empId) continue;
                 if (x.date !== incoming.date) continue;
-                const exUml = String(x.umlauf || '').trim().toLowerCase();
-                if (inUml && exUml && inUml === exUml) return i;
                 const exCust = String(x.customer || '').trim().toUpperCase();
                 const exStartM = x.start ? timeToMin(x.start) : -1;
                 const exEndRaw = x.end ? timeToMin(x.end) : -1;
                 const exEndM = (exStartM >= 0 && exEndRaw >= 0) ? (exEndRaw <= exStartM ? exEndRaw + 1440 : exEndRaw) : -1;
-                if (inCust && exCust && inCust === exCust) {
+                if (inCust && exCust && (inCust === exCust || inCust === 'SONSTIGE' || exCust === 'SONSTIGE')) {
                     if (inStartM >= 0 && inEndM >= 0 && exStartM >= 0 && exEndM >= 0) {
                         const overlaps = (inStartM < exEndM + 90) && (exStartM < inEndM + 90);
                         if (overlaps) return i;
                     } else {
                         return i;
                     }
-                }
-                if (inStartM >= 0 && exStartM >= 0) {
-                    if (Math.abs(inStartM - exStartM) <= 120) return i;
-                    if (inEndM >= 0 && exEndM >= 0 && inStartM < exEndM && exStartM < inEndM) return i;
                 }
             }
             return -1;
@@ -35348,6 +35612,7 @@ out center tags;`;
 
         function mergeEnrichedShiftData(ex, inc) {
             if (!ex || !inc) return false;
+            if ((ex.submitted || ex.status === 'erfasst' || ex.status === 'abgerechnet') && !ex.returnedForRevision) return false;
             const isPlanned = (ex.status === 'geplant');
             let changed = false;
 
@@ -35422,7 +35687,7 @@ out center tags;`;
             if (!pendingRosterShifts.length) return;
             const empId = getRosterImportTargetEmployeeId();
             if (!empId || !EMPLOYEES[empId]) return;
-            let added = 0, updated = 0, skipped = 0;
+            let added = 0, updated = 0, skipped = 0, parallelSkipped = 0;
             const addedShifts = [];
             pendingRosterShifts.forEach(s => {
                 if (isNonWorkingPhantomRosterEntry(s)) { skipped++; return; }
@@ -35431,6 +35696,16 @@ out center tags;`;
                     const ex = appState.shifts[matchIdx];
                     if (mergeEnrichedShiftData(ex, s)) updated++;
                     else skipped++;
+                    return;
+                }
+                // Strikte Parallel-Schicht-Sperre: niemals automatisch eine 2. Schicht über einen bereits belegten Zeitraum legen!
+                const conflict = findParallelShiftConflictInApp(empId, s);
+                if (conflict) {
+                    if (!conflict.locked && conflict.sameCustomer && mergeEnrichedShiftData(conflict.shift, s)) {
+                        updated++;
+                    } else {
+                        parallelSkipped++;
+                    }
                     return;
                 }
                 const cleanS = Object.assign({}, s);
@@ -35462,7 +35737,7 @@ out center tags;`;
                 if (calSel && calSel.value !== 'ALL' && calSel.value !== empId) calSel.value = empId;
             }
             saveState(); renderAll();
-            showToast(`✅ ${added} neu${updated ? `, ${updated} ergänzt` : ''}${skipped ? `, ${skipped} bereits vorhanden (übersprungen)` : ''} für ${EMPLOYEES[empId].name}!`, 'success');
+            showToast(`✅ ${added} neu${updated ? `, ${updated} ergänzt` : ''}${parallelSkipped ? `, ${parallelSkipped} parallel übersprungen (Zeitraum belegt)` : ''}${skipped ? `, ${skipped} bereits vorhanden` : ''} für ${EMPLOYEES[empId].name}!`, 'success');
         }
 
         /* ===================== KALENDER & SCHICHT-MODAL ===================== */
@@ -36890,7 +37165,7 @@ out center tags;`;
         function syncShiftModalHeaderMenuVisibility() {
             const menu = document.getElementById('shift-modal-more-menu');
             if (!menu) return;
-            const ids = ['btn-shift-download-pdf', 'btn-shift-start-live-modal', 'btn-shift-return-revision', 'btn-delete-shift'];
+            const ids = ['btn-shift-download-pdf', 'btn-shift-start-live-modal', 'btn-shift-return-revision'];
             const anyVisible = ids.some(id => {
                 const el = document.getElementById(id);
                 return el && !el.classList.contains('hidden');
@@ -42669,6 +42944,32 @@ Antworte ausschließlich als kompaktes JSON:
             if (viewingShiftId) downloadSingleShiftReportPdf(viewingShiftId);
         }
 
+        function deleteViewingShift() {
+            const id = viewingShiftId;
+            if (!id) return;
+            const target = (appState.shifts || []).find(x => x && x.id === id);
+            if (!target) return;
+            if (!isChefRole() && (!currentUser || target.employeeId !== currentUser.id)) {
+                showToast('⛔ Zugriff verweigert.', 'error');
+                return;
+            }
+            const dateLbl = fmtDateDE(target.date || '');
+            const custLbl = target.customer || 'Schicht';
+            if (!confirm(`Diese bereits abgegebene Schicht wirklich löschen?\n\n${custLbl} · ${dateLbl} (${target.start || '?'}–${target.end || '?'} Uhr)`)) {
+                return;
+            }
+            ensureSyncContainers(appState).deletedIds.shifts[id] = Date.now();
+            appState.shifts = appState.shifts.filter(x => x && x.id !== id);
+            saveState();
+            closeShiftViewModal();
+            renderAll();
+            if (isChefRole() && typeof renderBillingView === 'function') renderBillingView();
+            if (typeof syncCloudNow === 'function' && isCloudSyncConfigured()) {
+                setTimeout(() => { try { syncCloudNow(false); } catch (e) {} }, 150);
+            }
+            showToast('🗑️ Schicht gelöscht & synchronisiert.', 'info');
+        }
+
         function openEditShiftModal(id, forceEdit) {
             const s = appState.shifts.find(x => x.id === id); if (!s) return;
             if (!isChefRole() && (!currentUser || s.employeeId !== currentUser.id)) {
@@ -45271,6 +45572,12 @@ Antworte NUR als JSON: {"canAutoApply": boolean, "action": string, "params": obj
             if (target && !isChefRole() && (!currentUser || target.employeeId !== currentUser.id)) {
                 showToast('⛔ Zugriff verweigert.', 'error');
                 return;
+            }
+            if (target && (target.submitted || target.status === 'erfasst' || target.status === 'abgerechnet') && !target.returnedForRevision) {
+                const dateLbl = fmtDateDE(target.date || '');
+                if (!confirm(`Diese bereits abgegebene Schicht wirklich löschen?\n\n${target.customer || 'Schicht'} · ${dateLbl} (${target.start || '?'}–${target.end || '?'} Uhr)`)) {
+                    return;
+                }
             }
             ensureSyncContainers(appState).deletedIds.shifts[editId] = Date.now();
             appState.shifts = appState.shifts.filter(x => x.id !== editId);
