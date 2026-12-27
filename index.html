@@ -952,7 +952,7 @@
                         <span id="login-shared-receipt-hint" class="hidden px-3 py-1 rounded-full bg-amber-950/85 border border-amber-400/50 text-[10px] font-bold text-amber-200">📥 Geteilte Rechnung/Beleg wartet – bitte kurz anmelden</span>
                         <span id="login-sync-status-hint" class="text-[10px] text-slate-400"></span>
                     </div>
-                    <div class="text-[11px] text-slate-500">RED Ricklefs Eisenbahn-Dienstleistungen GmbH · Varel · <span class="font-mono text-sky-400/80">v2.58.47</span></div>
+                    <div class="text-[11px] text-slate-500">RED Ricklefs Eisenbahn-Dienstleistungen GmbH · Varel · <span class="font-mono text-sky-400/80">v2.58.48</span></div>
                 </div>
             </div>
         </div>
@@ -960,15 +960,15 @@
 
     <!-- ===================== HAUPT-APP ===================== -->
     <div id="app-shell" class="hidden w-full max-w-[1920px] mx-auto px-2 sm:px-4 pt-2 sm:pt-3 space-y-3">
-        <header class="rt-app-header glass-panel rounded-2xl px-3 sm:px-4 py-2 sm:py-2.5 flex flex-wrap items-center justify-between gap-2 relative z-30">
-            <div class="flex items-center gap-2.5 min-w-0">
+        <header class="rt-app-header glass-panel rounded-2xl px-3 sm:px-4 py-2 sm:py-2.5 flex flex-wrap sm:flex-nowrap items-center justify-between gap-2 relative z-30">
+            <div class="flex items-center gap-2.5 min-w-0 flex-1">
                 <div id="header-logo-slot" class="w-24 sm:w-36 md:w-40 shrink-0"></div>
-                <span id="header-user-badge" class="rt-info-badge px-2.5 py-1 rounded-lg border text-[11px] sm:text-xs font-semibold text-sky-200/90 truncate max-w-[155px] sm:max-w-none"></span>
+                <span id="header-user-badge" class="rt-info-badge px-2.5 py-1 rounded-lg border text-[11px] sm:text-xs font-semibold text-sky-200/90 truncate min-w-0 max-w-[165px] sm:max-w-[240px]"></span>
             </div>
-            <div class="flex items-center gap-1.5 shrink-0">
-                <button type="button" id="header-gps-pill" onclick="handleHeaderGpsPillClick()" title="Aktueller erfasster Standort (Ril 100) – tippen zum Aktualisieren &amp; Übermitteln" class="hidden px-2.5 py-1.5 rounded-xl bg-emerald-950/85 border border-emerald-400/45 hover:border-emerald-300 text-[11px] font-mono font-bold text-emerald-200 max-w-[155px] sm:max-w-[210px] truncate transition">🛰️ GPS…</button>
+            <div class="flex items-center gap-1.5 shrink-0 w-full sm:w-auto justify-end">
+                <button type="button" id="header-gps-pill" onclick="handleHeaderGpsPillClick()" title="Aktueller erfasster Standort (Ril 100) – tippen zum Aktualisieren &amp; Übermitteln" class="hidden px-2.5 py-1.5 rounded-xl bg-emerald-950/85 border border-emerald-400/45 hover:border-emerald-300 text-[11px] font-mono font-bold text-emerald-200 w-[142px] sm:w-[196px] text-center truncate transition-colors">🛰️ GPS…</button>
                 <button type="button" id="header-sync-btn" onclick="manualCloudSyncNow()" title="Echtzeit-Synchronisierung zwischen Tablet &amp; Handy"
-                        class="px-2.5 py-1.5 rounded-xl bg-slate-800/90 border border-sky-400/25 hover:border-sky-400/60 text-xs font-bold text-sky-200 transition">☁️ Lokal</button>
+                        class="px-2.5 py-1.5 rounded-xl bg-slate-800/90 border border-sky-400/25 hover:border-sky-400/60 text-xs font-mono font-bold text-sky-200 min-w-[96px] sm:min-w-[108px] text-center whitespace-nowrap transition-colors">☁️ Lokal</button>
                 <button type="button" id="header-exit-btn" onclick="saveAndExitAppCleanly()" title="Alle Daten speichern, Standby/GPS stoppen &amp; App sauber beenden"
                         class="px-2.5 py-1.5 rounded-xl bg-slate-800/90 hover:bg-rose-950/90 border border-slate-500/35 hover:border-rose-400/55 text-xs font-bold text-slate-200 hover:text-rose-100 transition inline-flex items-center gap-1.5"><svg class="w-4 h-4 shrink-0 text-rose-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v9"></path><path d="M18.36 6.64a9 9 0 1 1-12.73 0"></path></svg><span class="hidden sm:inline">Beenden</span></button>
                 <details id="header-more-menu" class="relative">
@@ -1975,7 +1975,7 @@
             <div class="glass-panel rounded-2xl p-4 space-y-3 border border-sky-400/25">
                 <div class="flex flex-wrap items-center justify-between gap-2">
                     <div>
-                        <h2 id="settings-main-heading" class="text-base font-extrabold text-white flex flex-wrap items-center gap-2">⚙️ Verwaltung &amp; Einstellungen <span class="px-2 py-0.5 rounded-full text-[10px] font-mono font-bold bg-sky-950/90 border border-sky-400/35 text-sky-300">App v2.58.47</span></h2>
+                        <h2 id="settings-main-heading" class="text-base font-extrabold text-white flex flex-wrap items-center gap-2">⚙️ Verwaltung &amp; Einstellungen <span class="px-2 py-0.5 rounded-full text-[10px] font-mono font-bold bg-sky-950/90 border border-sky-400/35 text-sky-300">App v2.58.48</span></h2>
                         <p id="settings-main-subtitle" class="text-[11px] text-sky-200/75">Aufgeräumt nach Bereichen – alle Funktionen sind optional ein- und ausschaltbar (auch einzeln pro Mitarbeiter).</p>
                     </div>
                     <div id="settings-chef-acc-btns" data-chef-only="1" class="flex gap-1.5">
@@ -4623,7 +4623,7 @@
             <div class="p-3.5 rounded-xl bg-[#051024]/90 border border-sky-400/25 space-y-1.5 text-xs">
                 <div class="flex items-center justify-between gap-2">
                     <span class="text-sky-200/80">Installiert:</span>
-                    <span id="apk-modal-cur-ver" class="font-mono font-extrabold text-white">v2.58.47</span>
+                    <span id="apk-modal-cur-ver" class="font-mono font-extrabold text-white">v2.58.48</span>
                 </div>
                 <div class="flex items-center justify-between gap-2">
                     <span class="text-sky-200/80">Neu verfügbar:</span>
@@ -5041,8 +5041,8 @@
             });
         }
 
-        const APP_VERSION = '2.58.47';
-        const APP_VERSION_CODE = 25847;
+        const APP_VERSION = '2.58.48';
+        const APP_VERSION_CODE = 25848;
         const RED_LOGO_LIGHT_PNG = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAsUAAADxCAMAAAAUYTq4AAAAYFBMVEX////9/f38+/v38fL86+vv5uf74uL62dnc3eD4ycj2ubjGyMzzn57xj43whoTvfXrve3iusbeRlJ2ZfINyd4LrWVZraXTmNTHiEg1GTFsuNUUbIzUSGi0PFyrhBgHhBgCa5BojAAAZi0lEQVR42u2dibKjKhCGXZK4ZVFL4zrm/d9yFFDBqEEFojn9V926M5lzDDafTdM0qGkgEAgEAoFAIBAIBAKBQCAQCAQCgUAgzTwdWqap/4G7HIq+Z12dqU1jrxRfktexVaVpkiRxHPu3q2NNQK1b7i1OX78ii+5AtcZGtvYfta1P+o4wNvzXLylNYv/qXvRRlO9JBRSLNHV8v1o7gdlNXz+nNPFH7Wu6v+CS90HxB1NDVCHIvvHdfQ/lzFsKFItH+eHoEFXII/l6ebvdawIUyzC1a0JUIU3Jw/otjvdJcTP7i6+nb2JsJa9fVnIdhBb6NQWK5YDsQFQhb7zzrZ95bvdM8ZjLUKlr+tscV7H1I8/tziluXMYJogpVHB91NrB7imuO71/zx2b8+nWOfWYafUqAYmkcX3WIKqQZ1z0+xoeguI6PHYgqpCk+HR3jg1Bcm9qAqEKaO3YOvnB5GIpfifUljPVb9fMYX2kMUqBYkamVyvn9qOJBzTysFCiWGVV8a1n69PtRhU9hfAWKpUYVF4gqZOlO3W0MFP8kxprz8ym323FD44NR/EWMfz+qoBLHN6D4RzHW7z8eVaS9aY0EKJZr629l3H686LiZPfczPKcCiuV64++VB11+POVGhcYxUKzMZSgvOn78dkzROwgXKFaXFIKoQqj8fhaQAsVyVbmwQVqSZfsJ3gMoVjebhq1MkpzxBSiWPsP76l7/H44q0r50MAGKZev6TYp/uejYPWI1xVEpTr+6zf+Ho4q4X6wEihUGcLCVSej8rq8bTIFi6da2vozx6bIzWY5787efHeiKWPjw1d66sYlif6GVr7d7nAh6xJM9HRe7HxmOvy1ov4vItX1xpLyoaax+cX0R5+a6gKyMvSmJiOnd71OMx+NrvBXkBHCVwXHajXEWUMwB8m1jvsoBWmUkUU4CFqH/DsXNOY2bOI4B1rkkytqxzhKw7vGXKG7Ozd0w16tOwOocxl9MUvwtirdtBLoDqnNaGVRcgWKl6wepAajOBWzrIoIbULxG60/xgGSbhJgCKF75xWunETC/k+CMgeKVMldinML6nfjIGChe/dUrgwpIGc9q1eY5mN2pjo19IHU2AQSZNrWNXbfnFkqCZmVsG9+A4sVaZzILUBVN8Qko3jDDWxVTwMKH6IiCmjEDxYpiCsi1iTZprAHFW5Rs8xwgIZm2B1C8Sc4ae12A1UmtWvVwgWL1EzxYhJ7WmhVoulAQKFYVxkHGWKwrjjWgWL3ZYd+S0KiYOa4GKF6lO0zvvhtPvFITKN7cghW7bGDdYwLiVTuWYg0o/kayDaZ3Y1q5e5Q9qwYoVhZSXAHZkaTlylLXWAOKv5IyhiSFMIaHx4YBxSuzFOlG9wGhhOsL24C/nuLEV6rTviheYbidp9pMZYcNWs514yl4qSmKYsWydkbx8vRQunOKD/TKLVcDioVoxdlg5r4xPs6L0GMNKBYU1lWbbmGfk61jHGedGECxKC3v8f0njA/xIvSR91YBxerWPQ6w7KE/9g+xowHFX0xS7GzZw71hHqzblSrx2PvLxcYgBopXa/nK6W1nK7+x0frfmMpj7vuVpamrAcVfTbXtaQNpzarfeeBrlTibKxu+54mB4g0D8pGXoN20uk7/dbcvF0suGlD85YTxbpag9Xs1GJmdtI0v8L3tM6qITxpQLHit67AUn+L3kbmOMBJr3wt56U3XgOKvJ4x3QrFTA+uchqrdL+2f97eQl1gi80VA8VqK91EOdK1eyVjAkNYoPPS9LuSlN0MDioFikoCoO3zi5bUNxnTkedpPcFz5J8G5e6B47eLdDihupm2Tb2Cu4ooJmHeTcos/VaAAxX+JYjd9VbfbfVLX5t93tpBXxZ9X7oHiv0NxUyRRuR+r2mJzRym39M5zMhhQ/GcobgrWUocj5NhNyq12w3yHeADFf4Xixs0mfvxRCVusoF+/lXJL7twHNALFf4NilP9NeHob/ZBvMPll9YFEfLMWnKUEFP8JilFgEPO1GGGcnNhQRC3BzsLTwIDiv5AvRpO0mPexS5sMGx1B63dFUUWVLCcYKP4jFKOEmc/f3vRRU6s65VbdXWvt67KB4tWR5mL/9KU6CrR4Ud3Til/pvaGWTrkpqJ1P1u8RB4rXankjvkMxWkhO3TUxCJ1yU7CQl5yAYtUUO3toBF+C7ZUuP0QAOd9Ube38aoyB4tXB5uJGPL6UYJvcIvE5rcGk3OQv5CUXoFgtxbfFjVC/exSTGM9UTszoFg/Bkr+QtxJjoHitlseJynfyY+cZr+3j5PEahNTya+dTCyhWSfH+z6PAgay/4VhUBG11V1k7vwpjoFjZ0p3is4FwUqG6bQlmU/wg0Ck36bXzHwuWgGKBkCx3So5KiHGCN71ug45gTKfcpB+CtQLjDWfJn5RK3xnFK16JcFIIMV5sSzdnx8hjkF41dQt5yzGGNyKsDTqXd466F96RwodEQIq3DUnolJvshbzFazRAsbIUhboyClKElogpDb7Hb0kwQ3IgWrlAsZLGLndHyhagSUFwbLpidHq8e0jJC3kLMQaKV6Zi92swApgvMIDBTp1NucmNKqorUCy/sctX7hQt3ZHBvhL7bWRCF6urnV+EMVCsbOVeSbqYTLxS0V9GVjvoE2JlL+TdgGLJjT2t6EAV6WLiM1NH1uNRKTx3/gYUy23sioCikv+isHZnUeLE4tUGwrG6lNtdB4olNlZf0XvyE21tpJpIKXZI3fby6mrneWeoQPGqgXuFvaQn2jpnKWmgr67+yKKE3KjC14FiaY1dM5BKrmjrTj/xpXFV3dr5HH1CrNza+VgHiiU1do0rljy561bTbjLP8nm0Twi9t0hu7XxsAMVSGrsmKn6lhkyLtA6xut6lBqpxG3Izx1VIPQSLB2OgeMVK1hpzSZ3ctS4ydWXvVI675+WmqnaeA2OgePm3pzszV5coSBz55eJJFwcztfMyv/jzQRVAsZJ4QubKXbf7IlFy2nBixa/3lJvUQ7A+YgwUL9VjXbZVWljcjeaxoiOzU8t/KU65fTqoAihWERTLyxb3xQzxJUnVKLG6KaSq2vnkBBQLbKy7cuCUlC3us1x3XWUPdFkJpnZe4tRy/qAKoFgJxJWcPXddDFGpPiWgix+YwiOJtfOzGAPFS7R6ChNLRslV3gdW+hpJuUkMzVMLKBY7fC+WjAr5fgBPnW90QgcsnXKTuJA3gzFQzO/51vuZ6iKTouTylV7ogWVSbvJq56cfVqCYNyu7xclICCj65bLE/FI39DuhmeMq5C3kTWIMFPN9o7+pa4SP+JTHi0/xt3TpizbolJu8Q7CmMAaKOZBx422jZCJvMH89vvjS8dTq64DUpNwmprFA8adh0/E3j5Ci02B9JqC6fvUdt6nTr9ipWcgbP6gCKJ6Lhd17LKA7RK8+XylynO++b5xuAHNchbSHaxTj9RTHllIZmyhe0ljHcVz35seJKEDukhJsjCv8kqortfBMH1ch7RCssQWeP3Ly61f9ldAcAgVNcvnaO5rpVDgVmCfO2Cq1fIyBYukSGhVTzjc53ao93J9PuV025SYrqrgBxaqVCCzToat4Y+OxkzuM6ZwEvTNDWu38HShWHDgKzBXTVPjGfrouNqlRgU65Saudf7CuwQeKJfewwOW6foSubsae/E9yoiIdJSk39qCKUwIUS53anSQk2GpQdtZviUWl/JiUm6za+WNifFCKhZVM0r43dS5767XUoTPETMpN0nAfHxHjY1LsS0iw1Y7PSnd3p+zwoKJ2nt3hbyZAsayB1hCfYKuD0FOc7FAWPVwwJ8RKWsg7IMZHpDgVVPirPyo6IaDtVbr/Gm+npNr5AcYxULzjJBuTdvUNbb/Sb8yMT3rtPFtabcRAsXgJWrRjCn7UbnVekUipXuMpNzllS0fD+HAUC9qWzBzlp3yr88Znzpe+kMceVLF7jI9GsSDgmGDvC1udtxQ/DyCT8wLpY2F8MIoFQcwgMbeXfUdiUrdMyk3KQh67d1aPgeK9Qcx0+5e2Om8cP5jjKqQs1hwJ40NRLGboZ1e9YtO6HUMOO67TKTcpIz47Ruk+UCwmj3kSPjK/YsNJX8dQ5erMifZ0yk3KQt5xMD4OxZWYbBgL7V13jwIxiqeYjR7M0CRjIY/d4b9jjA9DsZjjpthlgiEWu9dj8NDRKTcZa2wDjB9A8TY35J+ET5BqX6bfX8dSbLAVS0ztvISFvIHvuAPFWzrPEp9gq3tI91+vw2F8SSYxkxDiDybUN6B4dc5H0KrEdeDGjPh1PCUntspMdsqtOgLG+6c4vYop1BmUlQ9pOA7Gw6ePSbmJH10GOforULzGDwsqNhu4qdg4HRPiJgE2mGYxKTfxOZchxhVQvKy/fGGLw4OQ0deto0KMYmEWJea4CvE3tn+M90txlVyFFa4Ppu/VTXPS13FVT7kGLldyyu22c4x3SnEaXwW+eGbQr+8QHE21dxw8hkzKTTxm7HkrbgUUf46FfVfozovBGPs2IB9Rd30Q6LO188KjCva8lb1hvDOK0/jhiq4xG5QY1HOh2+v4ivXB9JRZoRdfO88eVLGzsWw3FKdJ7LsX8RuHhrmn5HTAtY5RjI1hvpuulhJ/CNaeMf4yxVXa0HtznZOsjW/OoL7R0I5SifmxUrMOgNlP3Lkb3yxLk3r5LaLnUKa6r71er65jXcydb9oEgUAgEAgEAoFAIBAIBAKBQCAQCAQCgUAgEAgEAoFAIBBIqOyIUhicqU+99mfMIHpmtZ6hjT/Qg+aHyc9qRvO3KDA0M2z+z1TioZ9kFIx86LFfEwWDPYXTV2kbYYdRhpvo4e9HbWFktx929+WR5tqMCWx2K40dku/Txu4d/82cvPTYPYSdmdt2DhuBf8wkH7ZW14yw/4qhsbwoer9hths/2IU01/BCdOEsCtD3nt9+oTaGHdIXRu2ab259naDtIVv/2JaBIT9SHBT/aBVPr/20JL98jvofKfE/61H959xuG9v8e1b/7ZzXf3gyEKCfZBTq7x+G6JaoluQh51VwI+xn2TcxQ01EbWHuzGs/bBuuhaS5AxvkIf0QhejS2ZlpS3cJo/3bxKUn7qHM2uegs9mgEfVXmu2HT9IeM2t75d1YQTk0UREw3ahR3zdqF9RcPaD+vYjqRtrDX/j3L9K8gvRa1y5koanmNj1EQZQFhraoj5ZSjG6eodjLB/+ssz1pRmVDt6lto9h84jsscG+UDMYfKCZNbH839+Yt1Jk5nASo95XnrLfKZ4rfLj19DznuSh6K2y/vsBgxlhiKdfJ0FEVniOUUvzWXODrqIY5MbUkfcVFcPsNG0TNvIehvHxOSR0EQhFlJ2ki7weYOipDtkUHfFVHYyxv50MMur/b0pqbb6JZzj+sqTSNQnxZhHQkYHnLKjQVQW3LqN8IetdbMNMVlc4f1PSKfUYaMffKCuq15ioeXHrmHKMqK/kFlKCYdgRX0aLcOo8VixFg2/qXnv/4q9iTFo3ZpGoGQzZuAxwwybAgT/xQakDPSsnmK35pLng0KojIytAV9xEdxe6PIrzZ+rvsUuSLy6Gg6Qrpubt+TGGISUk1R3PX59IfGk3KBzbcXIfdVkOlDvaOqzMejG/xh2V+Kobi1Aeqg7hebJ6QMc+qpmqF45NLj94ADAtRRLMXBWO90nqnFYsZYjUvux40pisfsghtRYoeI/FPejrHt3/5FOm2kcYrfm4s9IfF0BKLC0xb00TKKcVvr63afoqeru5W69UVWh+Bdj6AWdR28gWJsiDag8ryzpi2iuPOetmebs72VZ90djVKMntvuF5vuyu2I6sEZikcuPXUPyK5Nx3+mOMtbMFssZoy1keLGyXdt9DxqostN8XtzkY3KsJvrenmGp6TcfbSRYvTUU4O7gREhPaIH7bxOE+KLi3DipA0OX5x7Gl9v5UFn5lGKac+OOyDSMcufKX6/9NQ94J4NuCgO229nfPG4sQT44vJ5HstlcVP81lz0qxl96uPSPlpIMcKSiijO2aABTI+EBXvPGygmIVUdOtnGUooREc20Pzjrn3ur8ILWzAzF4bmRjcLB7sG00S/g/gjpr/VsoidF8cilJ+8BcVBTwUHx+Uk8UzdETxtrI8V4Klc8Q89cTfFbc72C8gtcbRkakpNiE8nDUwW7v3177HvaHkEzKdoHTlFc5r1CfRxKI2on2UX2ni+ev4qddRP/LPSoLE5B/YrXWchszTyRoyieNp1mQ7mCsnuY3/MlFMVvl56kuA1c2BwF1WAU9yIsTJt4po7iaWPxUTxmF9zczhRl3q0OLKT4rbnIwY/lfLn7aGOmjW37aNaoDyi4Mm2R3kGZdbLR2klWsplKnqvkJDOfD1NYwyxON5WqXWtr5nGKa090plBD9re7EW6e4rdLz1NcPxiTmTaKYo14Jip1NWUsPorH7EKayyR2n94aiofNDfs26WHb5c/zgj5aSnHJrnrMU1xmfHHxKH80BdhYuh0+8/L94fhMMVpxyjo30qRx5iykkdCNoZi4A5zxJDFnN66h78J3Nk/x4NJ29EQKJyg2+CgmnoleRpgw1maK8SJbQf/rYooHzaXa1BsvOy/oIz6KSySq1V1cPBNRNE4PLWx1awSTcXEXRdr2WZukmEy5CY70daavwsQltf3z9i5wW/rfsE3KQsTMTeuHIamO1gFx6gr9WI4wbFxfTq1bemei54Bi9tJeu3rw1lxMxYDiMqQabPQUE89EUzxhLM64eMQujMENO8A+ObdXUDxoLr6zKYp5+mjB7A5PJW3mU+M5IAXxQ0+sSioTt2x2F3idBmEwzt/ZK+aIZJWIjjffZw5dhDBGcdsnXV+xC4azOYr3S09TjBYuQq4cham1KbDnyI+wxto4u2M+fJbD1M2AYn2YJh1vLj25MhtY0WzjrPH30ZIcBZUb7j5tjd2Ng0VTAdD3CLX+vC1HUT/9gUF3ceFxX8X0gu7fjGG8OWohbOZxivGT2xI6jBw+Usxcuo0oouHvoQkpszozTzH2TC3F08baSLFue32lEs45jlLMzvpt+h7em4sgp7sz4KKYMuQSipFjxdnp7lOyJNmtZGEjUT2C2kuvi6+iGH11H1iES3yxnZVUNtAcxpvjFsLBQjEGEIpY867jAqyw/ZmPFDOXnrgHO2uXoDkpxp4pRz8yZ6xtFOOxn3a45TjFGMyAzn2HU81tl3hspsCKg+LekIvyxbj/POZTnACKSBbhHw7m6B4ha9TGNl+MJ1jYwRjBME0+exVsRJIdO0fDkXrcQl2RyxCgthSj9QUes0RuclDMXHp86Ijybv7GSzGpresCzQljbaOYFMWY/ZPWudDBPB8VH6HiPzyRwJCON5cUL+U49XMOnuU/Lop7Qy5b9fDah6b/lJQjlXmGp+/o6+f8Cp3wCEZm9HULx9bucAY0z+qJVM7OjkfzAvRVcLq4RL9b/KOrRIc1YpSFWjMPU7V9PQu7FI3rFTweiulLz9wDdk7TNW3NYE5h0daxBbPGeqeYCYlm7EI1okAX7qt2RigmrSly3ADytI83tysMRBCVJB1hLOijZRTrIZmsUZ8yFae1VzbffKPdFntsoLgOsAu2blHnphjHFFT5qq1xWIiYeQygsnMs1LOEemIwDk1QTF168h7aImZuiolnws5t0lgbKWY7m/T2GMWkcKy7hjccOujmvjUYj+38fbRwBRpHueGg0i0g+cMyx9/+tpqKMda3UNxsFGjzn0VXQ85HcT2sPtuvzp9U3e6chUjN6RCg2rtEaPmPKRxrn/Dc5qGYuvTYPZRF3UhT0xZSjD0T6ZUpY22kuFlAapPFXW+PUtzswiBNKLq7mWxus2WGuJqyvvnzRK3zVB8J2tdk2E1C7Cx7+5RZT5GZSqoFOnvN70pv4n60xVgfOzsgpYEfmoCo0Jc02DY1EAgEAoFAIBAIBAKBQCAQCAQCgUAgEAgEAoFAIBBIhWx8dG/kzZXY4IOISdUVOqM3mrsmdTLyp0KY5sKknMl7O3gYBOJRf1AzOQN5XKhksy27xLXVc1elynCLcJ7jZ1/yGZT0dkcQiNcRZ8OjEeYoJrihnTu8FFNbJ4BikBRPjDYdhp5th9lYET9DcUkwr/9clh8pjtBxBVExd1WgeL3cxx+UNWoKtDGXHC/8nHPGDcV58Q+51TqgqP/4gWKCozF7VW6Krb/YZe4sxcnrD+o+Zolmb3rHmB2F9mxEkeWYt6Bo/shHsR4Kofj+F7ssAYq5KG6maRnXbpqG4ucTAWlE6KB5Poqb50RARAEUA8WTFDeHGEQ6N8V1/NEcPpyhA6M/xcXodRhR/skVNxQXT5yWy4BioHg5xU2yAZ/D1h4eN0txDX12bgKKp5fz5ihm83eEYjqhARQDxWsoRpBm3a73GYrr8KDw9CagsHP+TFseGkAxUCyR4jai4KO4OfM2agIKm4NilGkLwmz4Gr+xiIK8Du0JEQVQvC4uRrM7I6ghyj5S3IQU9X9P0+ad3X2e3sHsbh3FF/cPypxa9GDOofxAcY1kHpU1afwUf0y1cVFs/sUus2Bph0v4nQcmN8U1kmWBXvrJT3EkgmIQaKaMIu/Ojz2jd0rMU0zOFzX5KUYn+W2PKECgGeHzX7PuzNMPFJ/JO/A4Znf4bVLospEBFIMkyqBPmMwD4wPFKD7wuCim3mB1hmogkOSgIiLvg8/mCtoJxU1IQd4nxEdxkT89QwOKQdLneGdPymGqIBAIBAKBQCAQCAQCgUAgEAgEAoFAIBAIBAKBdqj/jAu3TJO/lS0AAAAASUVORK5CYII=';
         const STORAGE_KEY = 'red_railtime_state_v1';
         const LIVE_SHIFT_BACKUP_KEY = 'red_railtime_live_backup_v1';
@@ -20941,6 +20941,7 @@ ZWBS|Brest-Severny|Bf`;
         }
 
         function saveState(skipCloudPush) {
+            if (typeof invalidateTabRenderCache === 'function') invalidateTabRenderCache();
             ensureSyncContainers(appState);
             if (!skipCloudPush) {
                 appState.updatedAt = Date.now();
@@ -21903,16 +21904,20 @@ ZWBS|Brest-Severny|Bf`;
             const timeStr = cloudLastSyncOkTs ? ` ${formatSyncClock(cloudLastSyncOkTs)}` : '';
             const liveMode = cloudSseConnected ? '⚡ Echtzeit' : 'Auto-Sync';
             if (hBtn) {
+                let nextTxt = '';
+                let nextCls = '';
                 if (!configured) {
-                    hBtn.textContent = '☁️ Lokal';
-                    hBtn.className = 'px-2.5 py-1.5 rounded-xl bg-slate-800/90 border border-sky-400/25 hover:border-sky-400/60 text-xs font-bold text-sky-200 transition';
+                    nextTxt = '☁️ Lokal';
+                    nextCls = 'px-2.5 py-1.5 rounded-xl bg-slate-800/90 border border-sky-400/25 hover:border-sky-400/60 text-xs font-mono font-bold text-sky-200 min-w-[96px] sm:min-w-[108px] text-center whitespace-nowrap transition-colors';
                 } else if (isError) {
-                    hBtn.textContent = '⚠️ Sync';
-                    hBtn.className = 'px-2.5 py-1.5 rounded-xl bg-red-950/80 border border-red-400/50 text-xs font-bold text-red-200 transition';
+                    nextTxt = '⚠️ Sync';
+                    nextCls = 'px-2.5 py-1.5 rounded-xl bg-red-950/80 border border-red-400/50 text-xs font-mono font-bold text-red-200 min-w-[96px] sm:min-w-[108px] text-center whitespace-nowrap transition-colors';
                 } else {
-                    hBtn.textContent = stateLabel || (`☁️ ${cloudSseConnected ? 'Live' : 'Sync'} ✓${timeStr}`);
-                    hBtn.className = 'px-2.5 py-1.5 rounded-xl bg-emerald-950/80 border border-emerald-400/50 text-xs font-bold text-emerald-200 transition';
+                    nextTxt = stateLabel || (`☁️ ${cloudSseConnected ? 'Live' : 'Sync'} ✓${timeStr}`);
+                    nextCls = 'px-2.5 py-1.5 rounded-xl bg-emerald-950/80 border border-emerald-400/50 text-xs font-mono font-bold text-emerald-200 min-w-[96px] sm:min-w-[108px] text-center whitespace-nowrap transition-colors';
                 }
+                if (hBtn.textContent !== nextTxt) hBtn.textContent = nextTxt;
+                if (hBtn.className !== nextCls) hBtn.className = nextCls;
             }
             if (sBadge) {
                 if (!configured) {
@@ -22831,6 +22836,7 @@ ZWBS|Brest-Severny|Bf`;
         }
 
         function refreshOpenViewsAfterSync() {
+            if (typeof invalidateTabRenderCache === 'function') invalidateTabRenderCache();
             if (typeof renderChefTeamLiveBoard === 'function') renderChefTeamLiveBoard();
             syncRuntimeEmployeesObject(appState);
             refreshAllEmployeeSelects();
@@ -24375,7 +24381,7 @@ ZWBS|Brest-Severny|Bf`;
         let currentQualiSubView = 'certs';
         let currentBillingSubView = 'customer';
 
-        function setBillingSubView(mode) {
+        function setBillingSubView(mode, skipAutoRender) {
             currentBillingSubView = (mode === 'payroll' || mode === 'travel' || mode === 'all') ? mode : 'customer';
             const pCust = document.getElementById('billing-panel-customer');
             const pPay = document.getElementById('billing-panel-payroll');
@@ -24400,9 +24406,13 @@ ZWBS|Brest-Severny|Bf`;
             styleBtn('btn-billing-sub-all', currentBillingSubView === 'all',
                 'px-3 py-2.5 rounded-xl text-xs font-extrabold bg-sky-700 text-white shadow transition shrink-0',
                 'px-3 py-2.5 rounded-xl text-xs font-bold bg-[#061229] border border-sky-400/20 text-sky-300/85 hover:text-white transition shrink-0');
+            if (!skipAutoRender && currentActiveTab === 'billing') {
+                rtLastRenderedTabSig.billing = '';
+                requestAnimationFrame(() => { try { renderBillingView(); } catch (e) {} });
+            }
         }
 
-        function setQualiSubView(mode) {
+        function setQualiSubView(mode, skipAutoRender) {
             currentQualiSubView = (mode === 'routes' || mode === 'all') ? mode : 'certs';
             const pCerts = document.getElementById('quali-panel-certs');
             const pRoutes = document.getElementById('quali-panel-routes');
@@ -24420,6 +24430,15 @@ ZWBS|Brest-Severny|Bf`;
             setBtn('btn-quali-sub-certs', currentQualiSubView === 'certs', 'flex-1 min-w-[140px] px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-extrabold bg-sky-600 text-white shadow transition flex items-center justify-center gap-1.5');
             setBtn('btn-quali-sub-routes', currentQualiSubView === 'routes', 'flex-1 min-w-[160px] px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-extrabold bg-emerald-600 text-white shadow transition flex items-center justify-center gap-1.5');
             setBtn('btn-quali-sub-all', currentQualiSubView === 'all', 'px-3 py-2.5 rounded-xl text-xs font-extrabold bg-indigo-600 text-white shadow transition shrink-0');
+            if (!skipAutoRender && currentActiveTab === 'quali') {
+                rtLastRenderedTabSig.quali = '';
+                requestAnimationFrame(() => {
+                    try {
+                        if (currentQualiSubView !== 'routes') renderQualifications();
+                        if (currentQualiSubView !== 'certs') renderRouteKnowledge();
+                    } catch (e) {}
+                });
+            }
         }
 
         function updateChefPerspectiveBarVisibility() {
@@ -24522,6 +24541,48 @@ ZWBS|Brest-Severny|Bf`;
         }
 
         const rtTabHistory = [];
+        const rtLastRenderedTabSig = {};
+        let rtTabRenderRafId = 0;
+
+        function invalidateTabRenderCache(tabName) {
+            if (tabName) delete rtLastRenderedTabSig[tabName];
+            else Object.keys(rtLastRenderedTabSig).forEach(k => delete rtLastRenderedTabSig[k]);
+        }
+
+        function computeTabRenderSignature(tabName) {
+            const uid = currentUser ? currentUser.id : '';
+            const stateTs = Number((appState && appState.updatedAt) || 0);
+            const shLen = (appState && Array.isArray(appState.shifts)) ? appState.shifts.length : 0;
+            const ef = (document.getElementById('employee-filter-select') || {}).value || '';
+            if (tabName === 'shifts') {
+                const ls = getActiveLiveShift();
+                return `${uid}|${stateTs}|${shLen}|${ls ? (ls.updatedAt || ls.startIso || 1) : 0}|${Object.keys(runtimeTeamLiveMap || {}).length}`;
+            }
+            if (tabName === 'calendar') {
+                return `${uid}|${stateTs}|${shLen}|${currentViewYear}-${currentViewMonth}|${ef}`;
+            }
+            if (tabName === 'billing') {
+                const cust = (document.getElementById('invoice-customer-select') || {}).value || '';
+                return `${uid}|${stateTs}|${shLen}|${currentViewYear}-${currentViewMonth}|${currentBillingSubView}|${cust}`;
+            }
+            if (tabName === 'quali') {
+                const qf = (document.getElementById('quali-filter-emp') || {}).value || '';
+                const rke = (document.getElementById('route-knowledge-emp-select') || {}).value || '';
+                return `${uid}|${stateTs}|${currentQualiSubView}|${qf}|${rke}|${(appState.qualifications || []).length}`;
+            }
+            if (tabName === 'expenses') {
+                const exF = (document.getElementById('exp-filter-emp') || {}).value || '';
+                const exSt = (document.getElementById('exp-filter-status') || {}).value || '';
+                return `${uid}|${stateTs}|${currentViewYear}-${currentViewMonth}|${exF}|${exSt}|${(appState.expenses || []).length}`;
+            }
+            if (tabName === 'profit') {
+                const pm = (document.getElementById('profit-period-mode') || {}).value || '';
+                const pe = (document.getElementById('profit-emp-filter') || {}).value || '';
+                return `${uid}|${stateTs}|${shLen}|${currentViewYear}-${currentViewMonth}|${pm}|${pe}`;
+            }
+            return `${uid}|${stateTs}|${isChefRole() ? '1' : '0'}`;
+        }
+
         function switchTab(t, isBackNav) {
             if (!isChefRole() && (t === 'billing' || t === 'profit')) t = 'shifts';
             const nextTab = t || 'shifts';
@@ -24530,6 +24591,7 @@ ZWBS|Brest-Severny|Bf`;
                 if (rtTabHistory.length > 20) rtTabHistory.shift();
             }
             currentActiveTab = nextTab;
+            // 1) Sofortiger visueller Umschalt-Frame (< 16 ms) – kein Einfrieren beim Antippen!
             ['shifts','calendar','billing','quali','expenses','settings','profit'].forEach(x => {
                 const sec = document.getElementById('tab-' + x);
                 if (sec) sec.classList.toggle('hidden', x !== currentActiveTab);
@@ -24537,49 +24599,77 @@ ZWBS|Brest-Severny|Bf`;
             document.querySelectorAll('.tab-btn').forEach(b => b.classList.toggle('active', b.dataset.tab === currentActiveTab));
             updateChefPerspectiveBarVisibility();
             try { window.scrollTo(0, 0); } catch (e) {}
-            if (currentActiveTab === 'shifts') {
-                try { syncLiveShiftUI(); } catch (e) {}
-                try { renderTodayQuickShiftCard(); } catch (e) {}
-                try { renderChefTeamLiveBoard(); } catch (e) {}
-            }
-            if (currentActiveTab === 'calendar') {
-                try { renderAll(); } catch (e) {}
-                try { if (typeof renderMailScanStatusUI === 'function') renderMailScanStatusUI(); } catch (e) {}
-            }
+
+            // Leichte Sub-View-Sichtbarkeit sofort setzen
             if (currentActiveTab === 'billing') {
-                try { setBillingSubView(currentBillingSubView); } catch (e) {}
-                try { renderBillingView(); } catch (e) {}
+                try { setBillingSubView(currentBillingSubView, true); } catch (e) {}
+            } else if (currentActiveTab === 'quali') {
+                try { setQualiSubView(currentQualiSubView, true); } catch (e) {}
             }
-            if (currentActiveTab === 'profit') {
-                try { renderProfitabilityView(); } catch (e) {}
-            }
-            if (currentActiveTab === 'quali') {
-                try { updateAiBadges(); } catch (e) {}
-                try { setQualiSubView(currentQualiSubView); } catch (e) {}
-                try { renderQualifications(); } catch (e) {}
-                try { renderRouteKnowledge(); } catch (e) {}
-            }
-            if (currentActiveTab === 'expenses') {
-                const efDet = document.getElementById('exp-form-details');
-                if (efDet) {
-                    const isWideExp = (typeof window !== 'undefined' && window.innerWidth >= 768);
-                    const hasPendingExp = Boolean(typeof pendingExpensePdfBase64 !== 'undefined' && pendingExpensePdfBase64);
-                    efDet.open = Boolean(isWideExp || hasPendingExp);
+
+            // 2) Smart-Cache: wenn Tab-Daten unverändert sind, gar nicht erst neu aufbauen!
+            const targetTab = currentActiveTab;
+            const sig = computeTabRenderSignature(targetTab);
+            if (rtLastRenderedTabSig[targetTab] === sig) {
+                if (targetTab === 'calendar') {
+                    try { if (typeof renderMailScanStatusUI === 'function') renderMailScanStatusUI(); } catch (e) {}
                 }
-                try { renderExpensesView(); } catch (e) {}
+                return;
             }
-            if (currentActiveTab === 'settings') {
-                try { applySettingsRoleVisibility(); } catch (e) {}
-                try { renderChangeRequestsView(); } catch (e) {}
-                if (isChefRole()) {
-                    [
-                        syncGlobalFeatureToggleUI, updateSettingsCountBadges, renderRatesSettings,
-                        renderActivityTypesSettings, renderEmployeeManager, renderEmployeeCostSettings,
-                        renderLexwareSettings, renderTaxAdvisorSettings, renderEmailJsSettings,
-                        renderAiSettings, renderCloudSyncSettings, updateDs100SyncStatus
-                    ].forEach(fn => { try { if (typeof fn === 'function') fn(); } catch (e) {} });
+
+            // 3) Schweres DOM-Rendering im nächsten Frame nach dem Paint ausführen
+            if (rtTabRenderRafId) cancelAnimationFrame(rtTabRenderRafId);
+            rtTabRenderRafId = requestAnimationFrame(() => {
+                rtTabRenderRafId = 0;
+                if (currentActiveTab !== targetTab) return;
+                if (targetTab === 'shifts') {
+                    try { syncLiveShiftUI(); } catch (e) {}
+                    try { renderTodayQuickShiftCard(); } catch (e) {}
+                    try { renderChefTeamLiveBoard(); } catch (e) {}
+                } else if (targetTab === 'calendar') {
+                    try { renderAll(); } catch (e) {}
+                    try { if (typeof renderMailScanStatusUI === 'function') renderMailScanStatusUI(); } catch (e) {}
+                } else if (targetTab === 'billing') {
+                    try { renderBillingView(); } catch (e) {}
+                } else if (targetTab === 'profit') {
+                    try { renderProfitabilityView(); } catch (e) {}
+                } else if (targetTab === 'quali') {
+                    try { updateAiBadges(); } catch (e) {}
+                    try {
+                        if (currentQualiSubView !== 'routes') renderQualifications();
+                        if (currentQualiSubView !== 'certs') {
+                            renderRouteKnowledge();
+                        } else {
+                            // Nur kompakten Zähler am Button aktualisieren ohne kompletten Streckenkunde-DOM-Bau
+                            const empIdRk = getSelectedRouteKnowledgeEmpId();
+                            const rkCnt = ((appState.routeKnowledge && appState.routeKnowledge[empIdRk]) || []).length;
+                            const lkCnt = (typeof getLocalKnowledgeList === 'function' ? getLocalKnowledgeList(empIdRk).length : 0);
+                            const subRtCnt = document.getElementById('quali-sub-routes-cnt');
+                            if (subRtCnt) subRtCnt.textContent = String(rkCnt + lkCnt);
+                        }
+                    } catch (e) {}
+                } else if (targetTab === 'expenses') {
+                    const efDet = document.getElementById('exp-form-details');
+                    if (efDet) {
+                        const isWideExp = (typeof window !== 'undefined' && window.innerWidth >= 768);
+                        const hasPendingExp = Boolean(typeof pendingExpensePdfBase64 !== 'undefined' && pendingExpensePdfBase64);
+                        efDet.open = Boolean(isWideExp || hasPendingExp);
+                    }
+                    try { renderExpensesView(); } catch (e) {}
+                } else if (targetTab === 'settings') {
+                    try { applySettingsRoleVisibility(); } catch (e) {}
+                    try { renderChangeRequestsView(); } catch (e) {}
+                    if (isChefRole()) {
+                        [
+                            syncGlobalFeatureToggleUI, updateSettingsCountBadges, renderRatesSettings,
+                            renderActivityTypesSettings, renderEmployeeManager, renderEmployeeCostSettings,
+                            renderLexwareSettings, renderTaxAdvisorSettings, renderEmailJsSettings,
+                            renderAiSettings, renderCloudSyncSettings, updateDs100SyncStatus
+                        ].forEach(fn => { try { if (typeof fn === 'function') fn(); } catch (e) {} });
+                    }
                 }
-            }
+                rtLastRenderedTabSig[targetTab] = computeTabRenderSignature(targetTab);
+            });
         }
 
         /* ===================== LIVE-DIENSTUHR PRO MITARBEITER ===================== */
@@ -30915,27 +31005,33 @@ out center tags;`;
             const hdrPill = document.getElementById('header-gps-pill');
             if (!hdrPill) return;
             if (!appState || !appState.gpsEnabled) {
-                hdrPill.classList.add('hidden');
+                if (!hdrPill.classList.contains('hidden')) hdrPill.classList.add('hidden');
                 return;
             }
-            hdrPill.classList.remove('hidden');
+            const baseBox = 'px-2.5 py-1.5 rounded-xl text-[11px] font-mono font-bold w-[142px] sm:w-[196px] text-center truncate transition-colors';
+            let nextTxt = '';
+            let nextTitle = '';
+            let nextCls = '';
             if (rtNativeBgNeedsPerm) {
-                hdrPill.textContent = '🔔 Standort/Hinweis erlauben';
-                hdrPill.className = 'px-2.5 py-1.5 rounded-xl bg-amber-950/90 border border-amber-400/70 hover:border-amber-300 text-[11px] font-mono font-bold text-amber-200 max-w-[230px] truncate transition';
-                return;
-            }
-            const bgTag = rtNativeBgServiceActive ? ' · BG' : '';
-            if (lastGpsFix && lastGpsFix.shortLabel) {
-                const spd = (lastGpsFix.speedKmh != null && lastGpsFix.speedKmh > 3) ? ` ${lastGpsFix.speedKmh}km/h` : '';
-                const maxPillLen = (typeof window !== 'undefined' && window.innerWidth < 640) ? 14 : 22;
+                nextTxt = '🔔 Standort erlauben';
+                nextTitle = 'Standort/Benachrichtigung erlauben';
+                nextCls = `${baseBox} bg-amber-950/90 border border-amber-400/70 hover:border-amber-300 text-amber-200`;
+            } else if (lastGpsFix && lastGpsFix.shortLabel) {
+                const bgTag = rtNativeBgServiceActive ? ' · BG' : '';
+                const spd = (lastGpsFix.speedKmh != null && lastGpsFix.speedKmh >= 8) ? ` ${lastGpsFix.speedKmh}km/h` : '';
+                const maxPillLen = (typeof window !== 'undefined' && window.innerWidth < 640) ? 12 : 18;
                 const pillLoc = formatStationFit(lastGpsFix.shortLabel, maxPillLen);
-                hdrPill.textContent = `📍 ${pillLoc}${spd}${bgTag}`;
-                hdrPill.title = `${lastGpsFix.shortLabel}${spd}${bgTag} – tippen zum Aktualisieren`;
-                hdrPill.className = 'px-2.5 py-1.5 rounded-xl bg-emerald-950/85 border border-emerald-400/60 hover:border-emerald-300 text-[11px] font-mono font-bold text-emerald-200 max-w-[230px] truncate transition';
+                nextTxt = `📍 ${pillLoc}${spd}${bgTag}`;
+                nextTitle = `${lastGpsFix.shortLabel}${spd}${bgTag} – tippen zum Aktualisieren`;
+                nextCls = `${baseBox} bg-emerald-950/85 border border-emerald-400/60 hover:border-emerald-300 text-emerald-200`;
             } else {
-                hdrPill.textContent = rtNativeBgServiceActive ? '🛰️ GPS aktiv (BG)…' : '🛰️ GPS sucht…';
-                hdrPill.className = 'px-2.5 py-1.5 rounded-xl bg-sky-950/90 border border-sky-400/50 hover:border-sky-300 text-[11px] font-mono font-bold text-sky-200 max-w-[230px] truncate transition';
+                nextTxt = rtNativeBgServiceActive ? '🛰️ GPS aktiv (BG)' : '🛰️ GPS sucht…';
+                nextTitle = nextTxt;
+                nextCls = `${baseBox} bg-sky-950/90 border border-sky-400/50 hover:border-sky-300 text-sky-200`;
             }
+            if (hdrPill.textContent !== nextTxt) hdrPill.textContent = nextTxt;
+            if (hdrPill.title !== nextTitle) hdrPill.title = nextTitle;
+            if (hdrPill.className !== nextCls) hdrPill.className = nextCls;
         }
 
         async function handleHeaderGpsPillClick() {
@@ -35078,12 +35174,18 @@ out center tags;`;
                 b.disabled = rtMailScanRunning;
                 if (rtMailScanRunning) {
                     b.textContent = '⏳ Scanne…';
-                } else if (b === impBtn) {
-                    b.textContent = '📧 E-Mail-Postfach scannen';
-                } else if (b === qBtn) {
-                    b.textContent = '📧 Dienstpläne';
                 } else {
-                    b.textContent = '📧 E-Mails / Dienstpläne';
+                    const nowDt = new Date();
+                    const isOtherMonth = (typeof currentViewYear === 'number' && typeof currentViewMonth === 'number')
+                        && (currentViewYear !== nowDt.getFullYear() || currentViewMonth !== nowDt.getMonth());
+                    const shortM = (typeof MONTH_NAMES !== 'undefined' && MONTH_NAMES[currentViewMonth]) ? MONTH_NAMES[currentViewMonth].slice(0, 3) : '';
+                    if (b === impBtn) {
+                        b.textContent = isOtherMonth ? `📧 E-Mails ${shortM} ${currentViewYear} scannen` : '📧 E-Mail-Postfach scannen';
+                    } else if (b === qBtn) {
+                        b.textContent = '📧 Dienstpläne';
+                    } else {
+                        b.textContent = isOtherMonth ? `📧 E-Mails (${shortM} ${currentViewYear})` : '📧 E-Mails / Dienstpläne';
+                    }
                 }
             });
         }
@@ -35113,12 +35215,29 @@ out center tags;`;
             }
             rtMailScanRunning = true;
             renderMailScanStatusUI();
+            const nowDt = new Date();
+            const isPastOrOtherMonth = (currentActiveTab === 'calendar')
+                && (typeof currentViewYear === 'number' && typeof currentViewMonth === 'number')
+                && (currentViewYear !== nowDt.getFullYear() || currentViewMonth !== nowDt.getMonth());
+            const selectedYm = `${currentViewYear}-${String(currentViewMonth + 1).padStart(2, '0')}`;
+            const selectedMonthLbl = `${(MONTH_NAMES && MONTH_NAMES[currentViewMonth]) || selectedYm} ${currentViewYear}`;
+            const busyTok = (typeof startAiBusy === 'function')
+                ? startAiBusy(
+                    isPastOrOtherMonth ? `📧 E-Mails ${selectedMonthLbl} laden…` : '📧 E-Mail-Postfach wird gescannt…',
+                    isPastOrOtherMonth ? 'Dienstpläne, Schichtinfos & PDF-Anhänge werden ausgewertet (1–2 Min.)…' : 'Suche neue Dienstpläne & Schichtinfos…'
+                )
+                : null;
             const st = document.getElementById('roster-scan-status');
-            if (st) st.textContent = '📧 Verbinde mit Google-Script & durchsuche E-Mail-Postfach nach Dienstplänen & Schichtinfos...';
+            if (st) st.textContent = isPastOrOtherMonth
+                ? `📧 Durchsuche E-Mails & Anhänge für ${selectedMonthLbl} (kann 1–2 Min. dauern)…`
+                : '📧 Verbinde mit Google-Script & durchsuche E-Mail-Postfach nach Dienstplänen & Schichtinfos...';
             if (!appState.mailScanStatusByEmp || typeof appState.mailScanStatusByEmp !== 'object') appState.mailScanStatusByEmp = {};
             try {
-                const targetUrl = url + (url.includes('?') ? '&' : '?') + 'action=scan&empId=' + encodeURIComponent(uid) + '&t=' + Date.now();
-                const resp = await fetchWithTimeout(targetUrl, { method: 'GET', cache: 'no-store' }, 80000);
+                const scanQuery = isPastOrOtherMonth
+                    ? ('action=scan_month&ym=' + encodeURIComponent(selectedYm) + '&rescan=1&maxMails=22&empId=' + encodeURIComponent(uid) + '&t=' + Date.now())
+                    : ('action=scan&empId=' + encodeURIComponent(uid) + '&t=' + Date.now());
+                const targetUrl = url + (url.includes('?') ? '&' : '?') + scanQuery;
+                const resp = await fetchWithTimeout(targetUrl, { method: 'GET', cache: 'no-store' }, isPastOrOtherMonth ? 180000 : 90000);
                 const data = resp.ok ? await resp.json().catch(() => null) : null;
                 if (data && data.ok) {
                     const okMsg = String(data.message || 'Postfach erfolgreich ausgelesen').trim();
@@ -35126,7 +35245,7 @@ out center tags;`;
                     saveState();
                     if (st) st.textContent = '✅ ' + okMsg;
                     showToast('✅ ' + okMsg, 'success');
-                    if (typeof manualCloudSyncNow === 'function') await manualCloudSyncNow();
+                    if (typeof syncWithCloud === 'function') await syncWithCloud(true, false);
                 } else {
                     const errTxt = (data && data.error) ? data.error : ('HTTP ' + (resp ? resp.status : '?'));
                     appState.mailScanStatusByEmp[uid] = { ok: false, message: 'Fehler: ' + errTxt, ts: Date.now() };
@@ -35140,6 +35259,7 @@ out center tags;`;
                 if (st) st.textContent = '❌ Google-Script nicht erreichbar. Prüfe Web-App-Zugriff ("Jeder") & Internetverbindung.';
                 showToast('❌ Google-Script nicht erreichbar – bitte Web-App-URL & Zugriff "Jeder" prüfen.', 'error');
             } finally {
+                if (busyTok && typeof stopAiBusy === 'function') stopAiBusy(busyTok);
                 rtMailScanRunning = false;
                 renderMailScanStatusUI();
                 if (typeof renderTodayQuickShiftCard === 'function') renderTodayQuickShiftCard();
@@ -35353,6 +35473,7 @@ out center tags;`;
             const bp = document.getElementById('billing-month-picker');
             if (bp) bp.value = `${currentViewYear}-${String(currentViewMonth + 1).padStart(2, '0')}`;
             renderAll();
+            if (typeof renderMailScanStatusUI === 'function') renderMailScanStatusUI();
         }
         function syncBillingMonth(ym) { if (!ym) return; currentViewYear = Number(ym.slice(0,4)); currentViewMonth = Number(ym.slice(5,7))-1; renderAll(); renderBillingView(); }
         function getMonthShiftsAllEmployees() {
@@ -45180,6 +45301,8 @@ Antworte NUR als JSON: {"canAutoApply": boolean, "action": string, "params": obj
             const cust = document.getElementById('invoice-customer-select').value;
             const lxb = document.getElementById('lexware-invoice-banner'); if (lxb && lxb.dataset.cust !== cust) { lxb.classList.add('hidden'); lxb.dataset.cust = cust; }
             const allMonthShifts = getMonthShiftsAllEmployees();
+            const showCustPanel = (currentBillingSubView === 'customer' || currentBillingSubView === 'all');
+            if (showCustPanel) {
             const custShifts = allMonthShifts.filter(s => s.customer === cust);
             const r = appState.rates[cust] || DEFAULT_RATES.SONSTIGE;
             let sumWork = 0, sumGuest = 0, sumNet = 0, sumAdHoc = 0;
@@ -45284,7 +45407,11 @@ Antworte NUR als JSON: {"canAutoApply": boolean, "action": string, "params": obj
                     </div>
                 </div>`
                 : `<div class="text-center py-6 text-sky-200/70">Noch keine abgegebenen Schichten für ${cust} im ${MONTH_NAMES[currentViewMonth]} ${currentViewYear}.${(() => { const pc = getPlannedMonthShiftsAllEmployees().filter(s => s.customer === cust).length; return pc ? ` <span class="text-amber-300 font-bold">(${pc} geplante Schicht(en) sind noch nicht abgegeben.)</span>` : ''; })()}</div>`;
+            }
 
+            const showPayPanel = (currentBillingSubView === 'payroll' || currentBillingSubView === 'all');
+            const showTrvPanel = (currentBillingSubView === 'travel' || currentBillingSubView === 'all');
+            if (!showPayPanel && !showTrvPanel) return;
             const ymPay = `${currentViewYear}-${String(currentViewMonth + 1).padStart(2, '0')}`;
             const taxCfgPay = getTaxAdvisorConfig();
             const stbHintEl = document.getElementById('payroll-stb-target-hint');
@@ -45293,6 +45420,7 @@ Antworte NUR als JSON: {"canAutoApply": boolean, "action": string, "params": obj
                     ? `📬 Ziel-E-Mail(s): <span class="font-mono text-emerald-200">${escapeHtml(taxCfgPay.email)}</span> · Kopie an <span class="font-mono text-sky-200">info@ricklefs-eisenbahn.de</span>`
                     : `⚠️ Noch keine Steuerberater-E-Mail hinterlegt – oben auf <strong>„✏️ StB-E-Mail“</strong> klicken (z. B. Löhmanns Röben).`;
             }
+            if (showPayPanel) {
             const plannedMonthAll = getPlannedMonthShiftsAllEmployees();
             document.getElementById('payroll-preview-container').innerHTML = Object.values(EMPLOYEES).filter(e => e && e.active !== false).map(emp => {
                 const es = allMonthShifts.filter(s => s.employeeId === emp.id);
@@ -45344,7 +45472,8 @@ Antworte NUR als JSON: {"canAutoApply": boolean, "action": string, "params": obj
                     </div>
                 </div>`;
             }).join('');
-            if (typeof renderMonthlyTravelPreview === 'function') renderMonthlyTravelPreview();
+            }
+            if (showTrvPanel && typeof renderMonthlyTravelPreview === 'function') renderMonthlyTravelPreview();
         }
         function markCustomerMonthBilled() {
             if (!isChefRole()) return;
