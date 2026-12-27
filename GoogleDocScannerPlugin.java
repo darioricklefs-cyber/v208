@@ -428,7 +428,7 @@ public class GoogleDocScannerPlugin extends Plugin {
                 if (c != null && !c.isEmpty()) ed.putString("cloud_sync_json", c);
                 else ed.remove("cloud_sync_json");
             }
-            ed.commit();
+            ed.apply();
             JSObject ret = new JSObject();
             ret.put("ok", true);
             call.resolve(ret);
@@ -457,7 +457,7 @@ public class GoogleDocScannerPlugin extends Plugin {
     public void clearPersistentSession(PluginCall call) {
         try {
             SharedPreferences prefs = getContext().getSharedPreferences(NATIVE_AUTH_PREFS, Context.MODE_PRIVATE);
-            prefs.edit().remove("session_json").commit();
+            prefs.edit().remove("session_json").apply();
             JSObject ret = new JSObject();
             ret.put("ok", true);
             call.resolve(ret);
@@ -898,7 +898,7 @@ public class GoogleDocScannerPlugin extends Plugin {
                 .edit()
                 .putBoolean("user_exited_cleanly", false)
                 .putBoolean("standby_disabled_by_admin", false)
-                .commit();
+                .apply();
         } catch (Exception ignored) {}
         String initialLabel = call.getString("label", "");
         if (initialLabel != null && !initialLabel.trim().isEmpty()) {
@@ -1008,7 +1008,7 @@ public class GoogleDocScannerPlugin extends Plugin {
                 ed.putBoolean("user_exited_cleanly", false);
             }
             if (empName != null && !empName.trim().isEmpty()) ed.putString("emp_name", empName.trim());
-            ed.commit();
+            ed.apply();
         } catch (Throwable ignored) {}
     }
 
@@ -1240,7 +1240,7 @@ public class GoogleDocScannerPlugin extends Plugin {
                     diag.put("permBg", dBg);
                     diag.put("batOk", dBat);
                     diag.put("bgSvc", bgServiceRunning);
-                    diag.put("ver", "2.58.46");
+                    diag.put("ver", "2.58.47");
                 } catch (Exception ignored) {}
 
                 org.json.JSONObject patchBody = new org.json.JSONObject();
@@ -1726,7 +1726,7 @@ public class GoogleDocScannerPlugin extends Plugin {
                 .putString("emp_id", empId != null ? empId : "")
                 .putString("shift_json", shiftJson != null ? shiftJson : "")
                 .putLong("ts", ts)
-                .commit();
+                .apply();
         } catch (Exception ignored) {}
         JSObject res = new JSObject();
         res.put("saved", true);
@@ -1755,7 +1755,7 @@ public class GoogleDocScannerPlugin extends Plugin {
         Context ctx = getContext();
         try {
             SharedPreferences sp = ctx.getApplicationContext().getSharedPreferences(LIVE_BACKUP_PREFS, Context.MODE_PRIVATE);
-            sp.edit().clear().commit();
+            sp.edit().clear().apply();
         } catch (Exception ignored) {}
         JSObject res = new JSObject();
         res.put("cleared", true);
@@ -2889,31 +2889,37 @@ public class GoogleDocScannerPlugin extends Plugin {
                     fusedStarted = true;
                 } catch (Throwable ignoredFusedStart) {}
 
-                // 2) Nativer Android-Standortdienst: wenn Fused aktiv läuft nur stromsparender PASSIVE_PROVIDER (60 FPS, kein Doppel-Spam);
-                //    nur falls Google Play Services nicht verfügbar sind als vollwertiger Fallback!
+                // 2) Nativer Android-Standortdienst: immer auf eigenem Hintergrund-Looper (nie UI-Thread blockieren!)
+                if (fusedLocThread == null || !fusedLocThread.isAlive()) {
+                    fusedLocThread = new android.os.HandlerThread("REDRailTime-FusedLoc");
+                    fusedLocThread.start();
+                }
+                android.os.Looper bgLocLooper = (fusedLocThread.getLooper() != null)
+                    ? fusedLocThread.getLooper()
+                    : android.os.Looper.getMainLooper();
                 android.location.Location bestInit = getBestLastKnownLocation();
                 if (!fusedStarted) {
                     if (Build.VERSION.SDK_INT >= 31) {
                         try {
                             if (locMgr.hasProvider(android.location.LocationManager.FUSED_PROVIDER)) {
-                                locMgr.requestLocationUpdates(android.location.LocationManager.FUSED_PROVIDER, minTimeMs, 0f, this, android.os.Looper.getMainLooper());
+                                locMgr.requestLocationUpdates(android.location.LocationManager.FUSED_PROVIDER, minTimeMs, 0f, this, bgLocLooper);
                             }
                         } catch (Throwable ignored) {}
                     }
                     if (hasFine && locMgr.isProviderEnabled(android.location.LocationManager.GPS_PROVIDER)) {
                         try {
-                            locMgr.requestLocationUpdates(android.location.LocationManager.GPS_PROVIDER, minTimeMs, 0f, this, android.os.Looper.getMainLooper());
+                            locMgr.requestLocationUpdates(android.location.LocationManager.GPS_PROVIDER, minTimeMs, 0f, this, bgLocLooper);
                         } catch (Throwable ignored) {}
                     }
                     if (locMgr.isProviderEnabled(android.location.LocationManager.NETWORK_PROVIDER)) {
                         try {
-                            locMgr.requestLocationUpdates(android.location.LocationManager.NETWORK_PROVIDER, Math.max(minTimeMs, 25000L), 0f, this, android.os.Looper.getMainLooper());
+                            locMgr.requestLocationUpdates(android.location.LocationManager.NETWORK_PROVIDER, Math.max(minTimeMs, 25000L), 0f, this, bgLocLooper);
                         } catch (Throwable ignored) {}
                     }
                 }
                 if (hasFine && locMgr.isProviderEnabled(android.location.LocationManager.PASSIVE_PROVIDER)) {
                     try {
-                        locMgr.requestLocationUpdates(android.location.LocationManager.PASSIVE_PROVIDER, Math.max(minTimeMs, 30000L), 35f, this, android.os.Looper.getMainLooper());
+                        locMgr.requestLocationUpdates(android.location.LocationManager.PASSIVE_PROVIDER, Math.max(minTimeMs, 30000L), 35f, this, bgLocLooper);
                     } catch (Throwable ignored) {}
                 }
                 if (bestInit != null) {
