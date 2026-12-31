@@ -363,6 +363,32 @@ public class GoogleDocScannerPlugin extends Plugin {
         } catch (Exception ignored) {}
     }
 
+    public static void notifyDeepLinkReceived(String url) {
+        try {
+            if (activeInstance != null && url != null && !url.isEmpty()) {
+                JSObject payload = new JSObject();
+                payload.put("url", url);
+                activeInstance.notifyListeners("deepLinkReceived", payload);
+            }
+        } catch (Exception ignored) {}
+    }
+
+    @PluginMethod
+    public void consumeDeepLink(PluginCall call) {
+        String foundUrl = "";
+        try {
+            File dlFile = new File(getContext().getCacheDir(), "incoming_deeplink.txt");
+            if (dlFile.exists()) {
+                byte[] bytes = readFileBytes(dlFile);
+                foundUrl = new String(bytes, java.nio.charset.StandardCharsets.UTF_8).trim();
+                try { dlFile.delete(); } catch (Exception ignored) {}
+            }
+        } catch (Exception ignored) {}
+        JSObject ret = new JSObject();
+        ret.put("url", foundUrl);
+        call.resolve(ret);
+    }
+
     @PluginMethod
     public void consumeSharedFiles(PluginCall call) {
         new Thread(() -> {
@@ -1240,7 +1266,7 @@ public class GoogleDocScannerPlugin extends Plugin {
                     diag.put("permBg", dBg);
                     diag.put("batOk", dBat);
                     diag.put("bgSvc", bgServiceRunning);
-                    diag.put("ver", "2.58.54");
+                    diag.put("ver", "2.58.58");
                 } catch (Exception ignored) {}
 
                 org.json.JSONObject patchBody = new org.json.JSONObject();

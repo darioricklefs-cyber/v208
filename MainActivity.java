@@ -26,6 +26,7 @@ public class MainActivity extends BridgeActivity {
     public void onCreate(Bundle savedInstanceState) {
         registerPlugin(GoogleDocScannerPlugin.class);
         super.onCreate(savedInstanceState);
+        handleIncomingDeepLinkIntent(getIntent());
         handleIncomingShareIntent(getIntent());
     }
 
@@ -33,7 +34,27 @@ public class MainActivity extends BridgeActivity {
     protected void onNewIntent(Intent intent) {
         super.onNewIntent(intent);
         setIntent(intent);
+        handleIncomingDeepLinkIntent(intent);
         handleIncomingShareIntent(intent);
+    }
+
+    private void handleIncomingDeepLinkIntent(Intent intent) {
+        try {
+            if (intent == null || intent.getBooleanExtra("rt_deeplink_consumed", false)) return;
+            if (!Intent.ACTION_VIEW.equals(intent.getAction())) return;
+            Uri data = intent.getData();
+            if (data == null) return;
+            String scheme = data.getScheme();
+            if (scheme == null || !"redrailtime".equalsIgnoreCase(scheme)) return;
+            intent.putExtra("rt_deeplink_consumed", true);
+            String urlStr = data.toString();
+            File dlFile = new File(getCacheDir(), "incoming_deeplink.txt");
+            try (FileOutputStream fos = new FileOutputStream(dlFile)) {
+                fos.write(urlStr.getBytes(StandardCharsets.UTF_8));
+                fos.flush();
+            }
+            GoogleDocScannerPlugin.notifyDeepLinkReceived(urlStr);
+        } catch (Throwable ignored) {}
     }
 
     private void handleIncomingShareIntent(Intent intent) {

@@ -952,7 +952,7 @@
                         <span id="login-shared-receipt-hint" class="hidden px-3 py-1 rounded-full bg-amber-950/85 border border-amber-400/50 text-[10px] font-bold text-amber-200">📥 Geteilte Rechnung/Beleg wartet – bitte kurz anmelden</span>
                         <span id="login-sync-status-hint" class="text-[10px] text-slate-400"></span>
                     </div>
-                    <div class="text-[11px] text-slate-500">RED Ricklefs Eisenbahn-Dienstleistungen GmbH · Varel · <span class="font-mono text-sky-400/80">v2.58.54</span></div>
+                    <div class="text-[11px] text-slate-500">RED Ricklefs Eisenbahn-Dienstleistungen GmbH · Varel · <span class="font-mono text-sky-400/80">v2.58.58</span></div>
                 </div>
             </div>
         </div>
@@ -1025,6 +1025,17 @@
                 <div id="chef-perspective-chips" class="flex flex-wrap items-center gap-1.5"></div>
             </div>
             <div id="chef-perspective-status" class="text-[10px] font-bold text-amber-200/90 shrink-0">👑 Eigener Bereich (Dario)</div>
+        </div>
+
+        <!-- CHEF-SCHNELLBANNER: OFFENE URLAUBSANTRÄGE DIREKT PER 1 TIPP GENEHMIGEN (AUF JEDEM TAB SICHTBAR) -->
+        <div id="chef-global-pending-vac-banner" class="hidden glass-panel rounded-2xl px-3.5 py-2.5 border border-amber-400/60 bg-amber-950/55 flex flex-wrap items-center justify-between gap-2 shadow-lg shadow-amber-950/30">
+            <div class="min-w-0 flex-1">
+                <div id="chef-global-vac-title" class="text-xs sm:text-sm font-extrabold text-amber-200">🏖️ Offener Urlaubsantrag wartet auf Genehmigung</div>
+                <div id="chef-global-vac-sub" class="text-[11px] text-amber-100/85 truncate"></div>
+            </div>
+            <div class="flex items-center gap-1.5 shrink-0">
+                <button type="button" onclick="openVacationApprovalModal()" class="px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-extrabold shadow">✅ Jetzt genehmigen</button>
+            </div>
         </div>
 
         <!-- ===================== TAB 1: SCHICHTEN & LIVE (2-SPALTEN AUF GALAXY TAB S12+ · RUHIG AUF HANDY) ===================== -->
@@ -1396,7 +1407,7 @@
                         <p id="hours-panel-contract-info" class="text-[11px] text-sky-200/75 truncate">Soll- &amp; Ist-Stunden · Automatische Feiertags-, Nacht- &amp; Sonntagsstunden nach Strecke/GPS</p>
                     </div>
                     <div class="flex flex-wrap items-center gap-2 shrink-0">
-                        <span id="chef-pending-vac-badge" class="hidden px-2.5 py-1 rounded-full bg-amber-500/20 border border-amber-400/50 text-amber-200 text-[11px] font-extrabold"></span>
+                        <button type="button" id="chef-pending-vac-badge" onclick="event.preventDefault(); event.stopPropagation(); openVacationApprovalModal()" class="hidden px-2.5 py-1 rounded-full bg-amber-500/25 hover:bg-amber-500/40 border border-amber-400/60 text-amber-100 text-[11px] font-extrabold cursor-pointer transition"></button>
                         <button type="button" onclick="event.preventDefault(); event.stopPropagation(); openVacationModal()" class="px-3 py-1.5 rounded-xl text-xs font-extrabold text-white bg-emerald-600 hover:bg-emerald-500 shadow-lg shadow-emerald-950/30">🏖️ Urlaub</button>
                         <span class="rt-chev text-xs font-bold text-sky-300">▾</span>
                     </div>
@@ -1975,7 +1986,7 @@
             <div class="glass-panel rounded-2xl p-4 space-y-3 border border-sky-400/25">
                 <div class="flex flex-wrap items-center justify-between gap-2">
                     <div>
-                        <h2 id="settings-main-heading" class="text-base font-extrabold text-white flex flex-wrap items-center gap-2">⚙️ Verwaltung &amp; Einstellungen <span class="px-2 py-0.5 rounded-full text-[10px] font-mono font-bold bg-sky-950/90 border border-sky-400/35 text-sky-300">App v2.58.54</span></h2>
+                        <h2 id="settings-main-heading" class="text-base font-extrabold text-white flex flex-wrap items-center gap-2">⚙️ Verwaltung &amp; Einstellungen <span class="px-2 py-0.5 rounded-full text-[10px] font-mono font-bold bg-sky-950/90 border border-sky-400/35 text-sky-300">App v2.58.58</span></h2>
                         <p id="settings-main-subtitle" class="text-[11px] text-sky-200/75">Aufgeräumt nach Bereichen – alle Funktionen sind optional ein- und ausschaltbar (auch einzeln pro Mitarbeiter).</p>
                     </div>
                     <div id="settings-chef-acc-btns" data-chef-only="1" class="flex gap-1.5">
@@ -4137,6 +4148,24 @@
         </div>
     </div>
 
+    <!-- ===================== URLAUBSANTRAG-GENEHMIGUNG (CHEF 1-KLICK-MODAL) ===================== -->
+    <div id="vacation-approval-modal" onclick="if(event.target===this) closeVacationApprovalModal()" class="hidden fixed inset-0 z-[61] bg-slate-950/85 flex items-center justify-center p-3 overflow-y-auto">
+        <div class="glass-panel rounded-2xl max-w-lg w-full max-h-[90dvh] overflow-y-auto p-4 sm:p-5 space-y-3.5 border border-amber-400/50 my-auto shadow-2xl">
+            <div class="flex items-center justify-between gap-2">
+                <div class="min-w-0">
+                    <h3 id="vac-appr-title" class="text-base sm:text-lg font-extrabold text-white">🏖️ Urlaubsantrag genehmigen</h3>
+                    <div id="vac-appr-sub" class="text-[11px] text-amber-200/85 mt-0.5">Direkt mit einem Tipp freigeben oder ablehnen</div>
+                </div>
+                <button type="button" onclick="closeVacationApprovalModal()" class="w-8 h-8 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs font-bold text-slate-200 flex items-center justify-center shrink-0">✕</button>
+            </div>
+            <div id="vac-appr-list" class="space-y-3"></div>
+            <div id="vac-appr-day-extra" class="hidden pt-2 border-t border-sky-400/15 flex flex-wrap items-center justify-between gap-2">
+                <span class="text-[11px] text-sky-200/75">Zusätzlich für diesen Tag etwas anlegen?</span>
+                <button type="button" id="btn-vac-appr-day-qa" onclick="openDayQuickActionFromVacModal()" class="px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 border border-sky-400/30 text-sky-100 text-xs font-bold">+ Schicht / Urlaub anlegen</button>
+            </div>
+        </div>
+    </div>
+
     <!-- ===================== URLAUBSANTRAG-MODAL ===================== -->
     <div id="vacation-modal" onclick="if(event.target===this) closeVacationModal()" class="hidden fixed inset-0 z-[60] bg-slate-950/85 flex items-center justify-center p-3 overflow-y-auto">
         <div class="glass-panel rounded-2xl max-w-md w-full max-h-[92dvh] overflow-y-auto p-4 sm:p-5 space-y-3.5 border border-emerald-400/40 my-auto">
@@ -4624,7 +4653,7 @@
             <div class="p-3.5 rounded-xl bg-[#051024]/90 border border-sky-400/25 space-y-1.5 text-xs">
                 <div class="flex items-center justify-between gap-2">
                     <span class="text-sky-200/80">Installiert:</span>
-                    <span id="apk-modal-cur-ver" class="font-mono font-extrabold text-white">v2.58.54</span>
+                    <span id="apk-modal-cur-ver" class="font-mono font-extrabold text-white">v2.58.58</span>
                 </div>
                 <div class="flex items-center justify-between gap-2">
                     <span class="text-sky-200/80">Neu verfügbar:</span>
@@ -5042,15 +5071,15 @@
             });
         }
 
-        const APP_VERSION = '2.58.54';
-        const APP_VERSION_CODE = 25854;
+        const APP_VERSION = '2.58.58';
+        const APP_VERSION_CODE = 25858;
         const RED_LOGO_LIGHT_PNG = 'data:image/png;base64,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';
         const STORAGE_KEY = 'red_railtime_state_v1';
         const LIVE_SHIFT_BACKUP_KEY = 'red_railtime_live_backup_v1';
         const SESSION_KEY = 'red_railtime_session_v1';
-        const DS100_CACHE_KEY = 'red_railtime_ds100_cache_v5';
-        const STATIONS_IDB_KEY = 'all_stations_v5_20261130';
-        const DS100_SYNC_TS_KEY = 'red_railtime_ds100_fullsync_v6';
+        const DS100_CACHE_KEY = 'red_railtime_ds100_cache_v6';
+        const STATIONS_IDB_KEY = 'all_stations_v6_20261130';
+        const DS100_SYNC_TS_KEY = 'red_railtime_ds100_fullsync_v7';
         const RIL100_STAND_LABEL = '30.11.2026';
         const DEFAULT_FIREBASE_URL = 'https://red-rail-time-default-rtdb.europe-west1.firebasedatabase.app';
         const DEFAULT_GOOGLE_SCRIPT_ID = 'AKfycbyJUvXC0vxnINJ2Qr0Bvim_eLY02xZ4u4eFRnX8oPEK-2z3VuTYTvRJv7kl_ixb4eYC';
@@ -18597,20 +18626,31 @@ ZWBS|Brest-Severny|Bf`;
             stationCodeByNameMap = new Map();
             stationByCodeMap = new Map();
             stationCodeByNoSpaceMap = new Map();
+            const noSpaceCounts = new Map();
             const list = getAllStations();
             for (let i = 0; i < list.length; i++) {
                 const s = list[i];
-                if (!s) continue;
-                if (s.c) {
-                    if (!stationByCodeMap.has(s.c) || (stationByCodeMap.get(s.c).lat == null && s.lat != null)) {
-                        stationByCodeMap.set(s.c, s);
-                    }
-                    const ns = s.c.replace(/\s+/g, '');
-                    if (ns && !stationCodeByNoSpaceMap.has(ns)) stationCodeByNoSpaceMap.set(ns, s.c);
-                    const nk = normalizeStationName(s.n);
-                    if (nk && !stationCodeByNameMap.has(nk)) stationCodeByNameMap.set(nk, s.c);
+                if (!s || !s.c) continue;
+                const prev = stationByCodeMap.get(s.c);
+                if (!prev || (prev.lat == null && s.lat != null) || (s.src === 'ril100' && prev.src !== 'ril100')) {
+                    stationByCodeMap.set(s.c, s);
                 }
+                const ns = s.c.replace(/\s+/g, '');
+                if (ns) {
+                    const existingSet = noSpaceCounts.get(ns);
+                    if (!existingSet) noSpaceCounts.set(ns, new Set([s.c]));
+                    else existingSet.add(s.c);
+                }
+                const nk = normalizeStationName(s.n);
+                if (nk && !stationCodeByNameMap.has(nk)) stationCodeByNameMap.set(nk, s.c);
             }
+            // Leerzeichenloser Fallback NUR für eindeutig kollisionsfreie Kürzel (verhindert alle 153 Kollisionen wie MND vs. MN D!)
+            noSpaceCounts.forEach((codeSet, ns) => {
+                if (codeSet.size === 1) {
+                    const onlyCode = Array.from(codeSet)[0];
+                    stationCodeByNoSpaceMap.set(ns, onlyCode);
+                }
+            });
         }
 
         function formatStationShortLabel(code, name) {
@@ -19145,7 +19185,12 @@ ZWBS|Brest-Severny|Bf`;
 
         function loadCachedStations() {
             try {
-                try { localStorage.removeItem('red_railtime_ds100_cache_v3'); localStorage.removeItem('red_railtime_ds100_cache_v4'); } catch (e) {}
+                try {
+                    localStorage.removeItem('red_railtime_ds100_cache_v3');
+                    localStorage.removeItem('red_railtime_ds100_cache_v4');
+                    localStorage.removeItem('red_railtime_ds100_cache_v5');
+                    localStorage.removeItem('red_railtime_ds100_fullsync_v6');
+                } catch (e) {}
                 const raw = localStorage.getItem(DS100_CACHE_KEY);
                 if (!raw) return [];
                 const arr = JSON.parse(raw);
@@ -19206,40 +19251,100 @@ ZWBS|Brest-Severny|Bf`;
 
         const STATION_SRC_AUTHORITY = { ril100: 6, file: 5, cargo: 4, db: 3, core: 2, csv: 2, osm: 1 };
 
+        function scoreStationNameOverlap(nameA, nameB) {
+            const a = normalizeStationName(nameA);
+            const b = normalizeStationName(nameB);
+            if (!a || !b) return 0;
+            if (a === b) return 100;
+            if (a.includes(b) || b.includes(a)) return 60;
+            const tokA = a.split(' ').filter(t => t.length >= 3);
+            const tokB = new Set(b.split(' ').filter(t => t.length >= 3));
+            if (!tokA.length || !tokB.size) return 0;
+            let hits = 0;
+            tokA.forEach(t => { if (tokB.has(t)) hits++; });
+            return hits * 20;
+        }
+
         function mergeStationEntries(existingList, newEntries, opts) {
             const byCode = new Map();
-            const noSpaceToCode = new Map();
+            const noSpaceCodes = new Map();
             const uncoded = [];
             const uncodedIdxByNorm = new Map();
             const strictKnownOnly = Boolean(opts && opts.onlyEnrichKnownCodes);
 
-            function resolveCanonicalCode(code) {
-                if (!code) return '';
-                if (byCode.has(code)) return code;
+            function registerNoSpace(code) {
                 const ns = code.replace(/\s+/g, '');
-                if (noSpaceToCode.has(ns)) return noSpaceToCode.get(ns);
-                return code;
+                if (!ns) return;
+                let arr = noSpaceCodes.get(ns);
+                if (!arr) { arr = []; noSpaceCodes.set(ns, arr); }
+                if (arr.indexOf(code) === -1) arr.push(code);
+            }
+
+            // 1) Alle 12.753 offiziellen DB-InfraGO-Ril-100-Betriebsstellen IMMER exakt 1:1 vorlegen (NIEMALS per Leerzeichen-Entfernung verschmelzen!)
+            BASE_OFFICIAL_STATIONS.forEach(b => {
+                const s = unpackStationEntry(b);
+                if (!s || !s.c) return;
+                byCode.set(s.c, s);
+                registerNoSpace(s.c);
+            });
+
+            function resolveTargetCodeForIncoming(s) {
+                if (!s || !s.c) return '';
+                const ns = s.c.replace(/\s+/g, '');
+                const candidates = noSpaceCodes.get(ns) || [];
+                // Kollisionsschutz für alle 153 Leerzeichen-Paare (z. B. MND Neustadt (Donau) vs. MN D München Nord Rbf):
+                // Falls eine externe Quelle (OSM/Cargo/DB) versehentlich ohne Leerzeichen getaggt hat, über den Namen sauber zuordnen!
+                if (candidates.length > 1 && s.src !== 'ril100' && s.n && s.n.toUpperCase() !== s.c) {
+                    const exactEntry = byCode.get(s.c);
+                    const exactScore = exactEntry ? scoreStationNameOverlap(s.n, exactEntry.n) : -1;
+                    let bestCode = s.c;
+                    let bestScore = exactScore;
+                    for (let ci = 0; ci < candidates.length; ci++) {
+                        const cand = candidates[ci];
+                        const ce = byCode.get(cand);
+                        const sc = ce ? scoreStationNameOverlap(s.n, ce.n) : -1;
+                        if (sc > bestScore) {
+                            bestScore = sc;
+                            bestCode = cand;
+                        }
+                    }
+                    if (bestCode !== s.c && bestScore >= 20 && exactScore === 0) {
+                        return bestCode;
+                    }
+                    // Wenn der externe Name komplett widerspricht und keines der Paare passt, lieber keine falschen GPS-Koordinaten unterschieben
+                    if (exactEntry && exactScore === 0 && bestScore === 0 && s.n.length >= 4) {
+                        return '';
+                    }
+                }
+                if (byCode.has(s.c)) return s.c;
+                // Leerzeichenloser Fallback NUR, wenn exakt 1 offizieller Code dahintersteckt (kollisionsfrei!)
+                if (candidates.length === 1) return candidates[0];
+                return s.c;
             }
 
             function addOne(raw, allowCreate) {
                 const s = unpackStationEntry(raw);
                 if (!s || (!s.c && !s.n)) return false;
                 if (s.c) {
-                    const canon = resolveCanonicalCode(s.c);
+                    const canon = resolveTargetCodeForIncoming(s);
+                    if (!canon) return false;
                     const ex = byCode.get(canon);
                     if (!ex) {
                         if (allowCreate === false) return false;
                         byCode.set(s.c, s);
-                        const ns = s.c.replace(/\s+/g, '');
-                        if (ns && !noSpaceToCode.has(ns)) noSpaceToCode.set(ns, s.c);
+                        registerNoSpace(s.c);
                         return true;
                     }
                     let updated = false;
                     const exPrio = STATION_SRC_AUTHORITY[ex.src] || 1;
                     const sPrio = STATION_SRC_AUTHORITY[s.src] || 1;
+                    const exGeoPrio = ex.geoSrc ? (STATION_SRC_AUTHORITY[ex.geoSrc] || 1) : (ex.lat != null ? exPrio : 0);
 
-                    if ((ex.lat == null || ex.lng == null) && s.lat != null && s.lng != null) {
-                        ex.lat = s.lat; ex.lng = s.lng; updated = true;
+                    if (s.lat != null && s.lng != null && ((ex.lat == null || ex.lng == null) || sPrio > exGeoPrio)) {
+                        ex.lat = s.lat;
+                        ex.lng = s.lng;
+                        ex.geoSrc = s.src;
+                        updated = true;
                     }
                     if (s.n && (!ex.n || sPrio > exPrio)) {
                         ex.n = s.n; updated = true;
@@ -19282,8 +19387,7 @@ ZWBS|Brest-Severny|Bf`;
             }
 
             let addedOrUpdated = 0;
-            // Offizielle DB-InfraGO-Ril-100-Liste (Stand 30.11.2026) ist immer die führende Basis
-            BASE_OFFICIAL_STATIONS.forEach(b => addOne(b, true));
+            // Offizielle DB-InfraGO-Ril-100-Liste (12.753 Einträge) wurde bereits exakt 1:1 oben vorgelegt
             (existingList || []).forEach(x => addOne(x, !strictKnownOnly));
             const allIncoming = (newEntries || []);
             allIncoming.forEach(x => {
@@ -23965,6 +24069,7 @@ ZWBS|Brest-Severny|Bf`;
             applyCurrentUserUiPrefs();
             setTimeout(checkAndShowEmployeeNotifications, 600);
             setTimeout(() => { if (window._rtPendingSharedFiles && window._rtPendingSharedFiles.length) { const q = window._rtPendingSharedFiles.slice(); window._rtPendingSharedFiles = []; ingestSharedFilesIntoExpenses(q); } else { checkIncomingSharedReceipts(); } }, 900);
+            setTimeout(() => { if (typeof checkIncomingDeepLink === 'function') checkIncomingDeepLink(); }, 750);
             if (isChef) { syncGlobalFeatureToggleUI(); setChefPerspectiveScope('emp_dario', true); renderChefTeamLiveBoard(); } else { renderChefPerspectiveBar(); renderChefTeamLiveBoard(); }
             document.getElementById('nav-tab-billing').classList.toggle('hidden', !isChef);
             document.getElementById('nav-tab-settings').classList.remove('hidden');
@@ -29571,8 +29676,10 @@ out center tags;`;
             const qTokens = qFold.split(' ').filter(Boolean);
 
             const exactCode = [];
+            const exactNoSpaceCode = [];
             const aliasHits = [];
             const prefixCode = [];
+            const prefixNoSpaceCode = [];
             const nameStarts = [];
             const wordStarts = [];
             const nameContains = [];
@@ -29584,8 +29691,16 @@ out center tags;`;
                 arr.push(s);
             };
 
-            const learnedAliases = (appState && appState.learningMemory && appState.learningMemory.stationAliases) || {};
-            const aliasCode = RIL100_PRACTICE_ALIASES[qLow] || RIL100_PRACTICE_ALIASES[qFold] || learnedAliases[qLow] || learnedAliases[qFold] || '';
+            const qNormCode = qUp.replace(/\s+/g, ' ');
+            // 1) Exakter offizieller Ril-100-Code hat IMMER absoluten Vorrang (z. B. MND -> Neustadt (Donau) auf Platz 1!)
+            if (stationByCodeMap.has(qNormCode)) {
+                pushUnique(exactCode, stationByCodeMap.get(qNormCode), 4);
+            }
+
+            const learnedCode = (typeof getLearnedStationAlias === 'function')
+                ? (getLearnedStationAlias(qLow) || getLearnedStationAlias(qFold) || '')
+                : '';
+            const aliasCode = RIL100_PRACTICE_ALIASES[qLow] || RIL100_PRACTICE_ALIASES[qFold] || learnedCode || '';
             if (aliasCode && stationByCodeMap.has(aliasCode)) {
                 pushUnique(aliasHits, stationByCodeMap.get(aliasCode), 5);
             }
@@ -29596,12 +29711,20 @@ out center tags;`;
                 const c = s.c;
                 const n = s.n || '';
                 const cNoSp = c.replace(/\s+/g, '');
-                if (c === qUp || cNoSp === qNoSp) {
+                if (c === qNormCode) {
                     pushUnique(exactCode, s, 8);
                     continue;
                 }
-                if (c.startsWith(qUp) || cNoSp.startsWith(qNoSp)) {
+                if (cNoSp === qNoSp) {
+                    pushUnique(exactNoSpaceCode, s, 6);
+                    continue;
+                }
+                if (c.startsWith(qNormCode)) {
                     pushUnique(prefixCode, s, 25);
+                    continue;
+                }
+                if (cNoSp.startsWith(qNoSp)) {
+                    pushUnique(prefixNoSpaceCode, s, 15);
                     continue;
                 }
                 const nLow = n.toLowerCase();
@@ -29628,7 +29751,7 @@ out center tags;`;
                 }
             }
 
-            return exactCode.concat(aliasHits, prefixCode, nameStarts, wordStarts, nameContains).slice(0, limit);
+            return exactCode.concat(aliasHits, exactNoSpaceCode, prefixCode, prefixNoSpaceCode, nameStarts, wordStarts, nameContains).slice(0, limit);
         }
 
         function positionRil100AutocompletePopup(inputEl) {
@@ -29881,15 +30004,21 @@ out center tags;`;
 
         function getStationStats() {
             const list = getAllStations();
-            let withGeo = 0, ril100Cnt = 0, cargoCnt = 0, osmCnt = 0, fileCnt = 0;
+            let withGeo = 0, deTotal = 0, deWithGeo = 0, ril100Cnt = 0, cargoCnt = 0, osmCnt = 0, fileCnt = 0;
+            const deRe = /^[ABDEFHKLMNRSTUW]/;
             for (let i = 0; i < list.length; i++) {
-                if (list[i].lat != null && list[i].lng != null) withGeo++;
-                if (list[i].src === 'ril100') ril100Cnt++;
-                if (list[i].src === 'cargo') cargoCnt++;
-                if (list[i].src === 'osm') osmCnt++;
-                if (list[i].src === 'file') fileCnt++;
+                const it = list[i];
+                if (!it) continue;
+                const hasGeo = (it.lat != null && it.lng != null);
+                const isDe = Boolean(it.c && deRe.test(it.c));
+                if (hasGeo) withGeo++;
+                if (isDe) { deTotal++; if (hasGeo) deWithGeo++; }
+                if (it.src === 'ril100') ril100Cnt++;
+                if (it.src === 'cargo') cargoCnt++;
+                if (it.src === 'osm') osmCnt++;
+                if (it.src === 'file') fileCnt++;
             }
-            return { total: list.length, withGeo, withoutGeo: list.length - withGeo, ril100Cnt, cargoCnt, osmCnt, fileCnt };
+            return { total: list.length, deTotal, deWithGeo, withGeo, withoutGeo: list.length - withGeo, ril100Cnt, cargoCnt, osmCnt, fileCnt };
         }
 
         function updateDs100SyncStatus(customProgress) {
@@ -29901,17 +30030,10 @@ out center tags;`;
                 return;
             }
             const st = getStationStats();
-            const isOnlineCached = cachedOnlineStations.length > 0;
-            const extraParts = [];
-            if (st.ril100Cnt > 0) extraParts.push(`${st.ril100Cnt.toLocaleString('de-DE')} DB Ril 100`);
-            if (st.cargoCnt > 0) extraParts.push(`${st.cargoCnt.toLocaleString('de-DE')} DB Cargo`);
-            if (st.osmCnt > 0) extraParts.push(`${st.osmCnt.toLocaleString('de-DE')} OSM`);
-            if (st.fileCnt > 0) extraParts.push(`${st.fileCnt.toLocaleString('de-DE')} Datei`);
-            const extraTxt = extraParts.length ? ` · Quellen: ${extraParts.join(', ')}` : '';
-            const txt = `✅ ${st.total.toLocaleString('de-DE')} offizielle DB-InfraGO-Betriebsstellen (Ril 100, Stand ${RIL100_STAND_LABEL}) fest eingebaut · ${st.withGeo.toLocaleString('de-DE')} mit GPS-Koordinaten${extraTxt}`;
+            const txt = `✅ ${st.total.toLocaleString('de-DE')} / ${BASE_OFFICIAL_STATIONS.length.toLocaleString('de-DE')} offizielle Ril-100-Kürzel (Stand ${RIL100_STAND_LABEL}) komplett offline bereit · ${st.withGeo.toLocaleString('de-DE')} GPS-Koordinaten geladen (davon ${st.deWithGeo.toLocaleString('de-DE')} / ${st.deTotal.toLocaleString('de-DE')} in DE; Rest sind Auslands-/Grenz-/Sonderkürzel X/Z/I/Q/V/Y)`;
             if (el) el.textContent = txt;
             if (meta && !lastGpsFix) {
-                meta.textContent = `${st.total.toLocaleString('de-DE')} Ril-100 (Stand ${RIL100_STAND_LABEL}) · ${st.withGeo.toLocaleString('de-DE')} mit GPS offline bereit`;
+                meta.textContent = `${st.total.toLocaleString('de-DE')} Ril-100 komplett offline · ${st.withGeo.toLocaleString('de-DE')} mit GPS bereit`;
             }
         }
 
@@ -30077,16 +30199,28 @@ out center tags;`;
                 try {
                     const obj = JSON.parse(ln);
                     const loc = obj.location || {};
-                    const lat = loc.latitude != null ? Number(loc.latitude) : (obj.lat != null ? Number(obj.lat) : NaN);
-                    const lng = loc.longitude != null ? Number(loc.longitude) : (obj.lon != null ? Number(obj.lon) : (obj.lng != null ? Number(obj.lng) : NaN));
+                    const baseLat = loc.latitude != null ? Number(loc.latitude) : (obj.lat != null ? Number(obj.lat) : NaN);
+                    const baseLng = loc.longitude != null ? Number(loc.longitude) : (obj.lon != null ? Number(obj.lon) : (obj.lng != null ? Number(obj.lng) : NaN));
                     const name = String(obj.name || obj.n || '').trim();
-                    const code = cleanRil100Code(
-                        (Array.isArray(obj.ril100Identifiers) && obj.ril100Identifiers[0] && obj.ril100Identifiers[0].rilIdentifier) ||
-                        obj.ril100 || obj.ds100 || obj.rl100 || obj.c || ''
-                    );
-                    if (!name && !code) continue;
-                    const okGeo = !isNaN(lat) && !isNaN(lng) && lat > 46.8 && lat < 55.4 && lng > 5.2 && lng < 15.6;
-                    entries.push({ c: code, n: name || code, lat: okGeo ? lat : null, lng: okGeo ? lng : null, t: obj.t || '', src: srcLabel || 'db' });
+                    const rilArr = Array.isArray(obj.ril100Identifiers) && obj.ril100Identifiers.length ? obj.ril100Identifiers : null;
+                    if (rilArr) {
+                        for (let ri = 0; ri < rilArr.length; ri++) {
+                            const rItem = rilArr[ri];
+                            if (!rItem) continue;
+                            const rCode = cleanRil100Code(rItem.rilIdentifier || '');
+                            if (!rCode) continue;
+                            const rCoords = rItem.geographicCoordinates && Array.isArray(rItem.geographicCoordinates.coordinates) ? rItem.geographicCoordinates.coordinates : null;
+                            const rLat = (rCoords && rCoords.length >= 2) ? Number(rCoords[1]) : baseLat;
+                            const rLng = (rCoords && rCoords.length >= 2) ? Number(rCoords[0]) : baseLng;
+                            const okGeo = !isNaN(rLat) && !isNaN(rLng) && rLat > 46.8 && rLat < 55.4 && rLng > 5.2 && rLng < 15.6;
+                            entries.push({ c: rCode, n: name || rCode, lat: okGeo ? rLat : null, lng: okGeo ? rLng : null, t: obj.t || '', src: srcLabel || 'db' });
+                        }
+                    } else {
+                        const code = cleanRil100Code(obj.ril100 || obj.ds100 || obj.rl100 || obj.c || '');
+                        if (!name && !code) continue;
+                        const okGeo = !isNaN(baseLat) && !isNaN(baseLng) && baseLat > 46.8 && baseLat < 55.4 && baseLng > 5.2 && baseLng < 15.6;
+                        entries.push({ c: code, n: name || code, lat: okGeo ? baseLat : null, lng: okGeo ? baseLng : null, t: obj.t || '', src: srcLabel || 'db' });
+                    }
                 } catch (e) {}
             }
             return entries;
@@ -30154,13 +30288,17 @@ out center tags;`;
             }
         }
 
-        // Deutschlandweiter OpenRailwayMap/Overpass-Abgleich in 4 regionalen Kacheln (verhindert Timeouts & findet auch Rbf/Gbf/Abzw/Üst/Bk als Way/Node!)
+        // Deutschlandweiter OpenRailwayMap/Overpass-Abgleich in 8 feinen Regional-Kacheln (inkl. Saarland/Trier & Ostgrenze, ohne Timeouts!)
         async function fetchGermanyRil100CoordsOverpass(knownRil100Set, onTileDone) {
             const tiles = [
-                { name: 'Norddeutschland', bbox: '52.2,6.5,55.1,14.8' },
-                { name: 'Westdeutschland', bbox: '49.8,5.8,52.25,10.5' },
-                { name: 'Ostdeutschland',  bbox: '50.1,10.45,52.25,15.1' },
-                { name: 'Süddeutschland',  bbox: '47.2,7.4,50.15,13.9' }
+                { name: 'Nordwest (NI/HB/HH/SH)', bbox: '52.20,6.50,55.10,10.90' },
+                { name: 'Nordost (MV/BB/BE)',     bbox: '52.20,10.85,55.05,14.80' },
+                { name: 'West (NRW/Ruhr)',        bbox: '50.90,5.80,52.25,9.50' },
+                { name: 'Mitte (HE/N-NS/TH-W)',   bbox: '50.20,9.45,52.25,11.60' },
+                { name: 'Ost (ST/SN/TH-O)',       bbox: '50.10,11.55,52.25,15.10' },
+                { name: 'Südwest (RP/SL/BW-N)',   bbox: '48.80,6.05,50.95,9.50' },
+                { name: 'Baden-Württ. Süd',       bbox: '47.25,7.45,48.85,10.50' },
+                { name: 'Bayern (BY)',            bbox: '47.20,9.45,50.25,13.95' }
             ];
             const endpoints = [
                 'https://overpass-api.de/api/interpreter',
@@ -30168,9 +30306,16 @@ out center tags;`;
                 'https://lz4.overpass-api.de/api/interpreter'
             ];
             const hasAuthoritativeSet = knownRil100Set && knownRil100Set.size >= 5000;
-            const knownNoSpace = new Set();
+            const knownNoSpaceCounts = new Map();
+            const knownUniqueNoSpace = new Set();
             if (hasAuthoritativeSet) {
-                knownRil100Set.forEach(c => knownNoSpace.add(c.replace(/\s+/g, '')));
+                knownRil100Set.forEach(c => {
+                    const ns = c.replace(/\s+/g, '');
+                    knownNoSpaceCounts.set(ns, (knownNoSpaceCounts.get(ns) || 0) + 1);
+                });
+                knownNoSpaceCounts.forEach((cnt, ns) => {
+                    if (cnt === 1) knownUniqueNoSpace.add(ns);
+                });
             }
             const germanRegionRe = /^[ABDEFHKLMNRSTUW]/;
             const totalOut = [];
@@ -30178,10 +30323,13 @@ out center tags;`;
             for (let tIdx = 0; tIdx < tiles.length; tIdx++) {
                 const tile = tiles[tIdx];
                 updateDs100SyncStatus(`⏳ 3/3 OpenRailwayMap GPS-Abgleich: ${tile.name} (${tIdx + 1}/${tiles.length})...`);
-                const query = `[out:json][timeout:25];
+                const query = `[out:json][timeout:30];
 (
   node["railway:ref"](${tile.bbox});
-  way["railway"~"^(yard|station|freight_terminal|service_station)$"]["railway:ref"](${tile.bbox});
+  node["ref:ril100"](${tile.bbox});
+  way["railway"~"^(station|halt|yard|junction|crossover|service_station|spur_junction|freight_terminal|site|signal_box|depot)$"]["railway:ref"](${tile.bbox});
+  way["railway"~"^(station|halt|yard|junction|crossover|service_station|spur_junction|freight_terminal|site|signal_box|depot)$"]["ref:ril100"](${tile.bbox});
+  relation["railway"~"^(station|yard|junction|site)$"]["railway:ref"](${tile.bbox});
 );
 out center tags;`;
                 let tileOut = [];
@@ -30192,7 +30340,7 @@ out center tags;`;
                             method: 'POST',
                             headers: { 'Content-Type': 'application/x-www-form-urlencoded;charset=UTF-8' },
                             body: 'data=' + encodeURIComponent(query)
-                        }, 28000);
+                        }, 32000);
                         if (!resp.ok) continue;
                         const data = await resp.json();
                         const elems = Array.isArray(data && data.elements) ? data.elements : [];
@@ -30204,10 +30352,10 @@ out center tags;`;
                             const eLat = el.lat != null ? Number(el.lat) : (el.center && el.center.lat != null ? Number(el.center.lat) : NaN);
                             const eLng = el.lon != null ? Number(el.lon) : (el.center && el.center.lon != null ? Number(el.center.lon) : NaN);
                             if (isNaN(eLat) || isNaN(eLng) || eLat <= 46.8 || eLat >= 55.4 || eLng <= 5.2 || eLng >= 15.6) continue;
-                            const code = cleanRil100Code(tags['railway:ref'] || tags['ref:ril100'] || '');
+                            const code = cleanRil100Code(tags['railway:ref'] || tags['ref:ril100'] || tags['railway:ril100'] || tags['de:ds100'] || '');
                             if (!code) continue;
                             if (hasAuthoritativeSet) {
-                                if (!knownRil100Set.has(code) && !knownNoSpace.has(code.replace(/\s+/g, ''))) continue;
+                                if (!knownRil100Set.has(code) && !knownUniqueNoSpace.has(code.replace(/\s+/g, ''))) continue;
                             } else if (!germanRegionRe.test(code)) {
                                 continue;
                             }
@@ -30221,7 +30369,7 @@ out center tags;`;
                                 src: 'osm'
                             });
                         }
-                        if (tileOut.length > 50) break;
+                        if (tileOut.length > 30) break;
                     } catch (e) {}
                 }
                 if (tileOut.length > 0) {
@@ -30229,7 +30377,7 @@ out center tags;`;
                     if (typeof onTileDone === 'function') await onTileDone(tileOut);
                 }
                 if (tIdx < tiles.length - 1) {
-                    await new Promise(r => setTimeout(r, 900));
+                    await new Promise(r => setTimeout(r, 650));
                 }
             }
             return totalOut;
@@ -30303,7 +30451,7 @@ out center tags;`;
                     populateDs100Datalist();
                 }
 
-                // Stufe 3: 4-Kachel-OpenRailwayMap/Overpass-Abgleich für ALLE reinen Güter-Betriebsstellen (Abzw, Üst, Bk, Bft, Gbf, Rbf, Anst)
+                // Stufe 3: 8-Kachel-OpenRailwayMap/Overpass-Abgleich für ALLE reinen Güter-Betriebsstellen (Abzw, Üst, Bk, Bft, Gbf, Rbf, Anst)
                 const osmDeList = await fetchGermanyRil100CoordsOverpass(knownRil100Codes, async tileEntries => {
                     const mTile = mergeStationEntries(cachedOnlineStations, tileEntries, { onlyEnrichKnownCodes: true });
                     await saveCachedStations(mTile.list);
@@ -33631,8 +33779,8 @@ out center tags;`;
                 const sameUmlauf = Boolean(prevU && curU && prevU === curU);
                 const compatibleUmlauf = !prevU || !curU || sameUmlauf;
 
-                // EVU-Regel SETG: Eine Umlaufnummer ist IMMER genau EINE Schicht (Zwischenzeiten = Rangieren / ArbZG-Pause!)
-                const isSetgSameUmlauf = prev.customer === 'SETG' && sameUmlauf && gapMin >= -60 && gapMin <= 720 && combinedHours <= 30;
+                // EVU-Regel SETG: Gleiche Wochen-Umlaufnummer nur innerhalb EINES Dienstes zusammenfassen (Luecke <= 6h & Spanne <= 16h; ab >= 6-7h ist Ruhezeit = neue Schicht!)
+                const isSetgSameUmlauf = prev.customer === 'SETG' && sameUmlauf && gapMin >= -60 && gapMin <= 360 && combinedHours <= 15;
                 // Zusammenführen bei gleicher Umlaufnummer ODER nahtlos anschließenden Teilabschnitten (z.B. V1 -> Zugfahrt -> Rangieren -> A1 -> Gastfahrt oder über Mitternacht)
                 const shouldMerge = sameCustomer && (
                     isSetgSameUmlauf ||
@@ -34031,9 +34179,9 @@ out center tags;`;
                 '2. STRIKTE REGEL FREI / AUS NACHT / URLAUB: Ignoriere IMMER Ruhetage, Frei, F, R, Aus Nacht, AN, FZA, Urlaub, U, Krank, AU, Gleitzeit, Feiertag, Planfrei und reine Druckdaten! NIEMALS Urlaub oder freie Tage als Schicht oder Urlaub ausgeben – Urlaub darf ausschließlich manuell beantragt und genehmigt werden.',
                 '2b. NACHTRÄGLICHE SCHICHTINFOS & MAXIMALE KÜRZE (ZUGBETRIEB + HOTEL): Beschränke "notes" STRIKT auf ultrakurze Stichpunkte (max. 160 Zeichen, mit " · " getrennt) mit NUR dem, was für den Zugbetrieb wirklich wichtig ist: Lok/Baureihe, Gleis, Übergabeort/-zeit, betriebliche Besonderheit (Wagenliste/Bremszettel/PIN). Bei Ruhe auswärts / gebuchtem Hotel NUR kurz "Hotel: [Name, Ort]" (ggf. Check-in-Code) ergänzen und "hasOvernight": true setzen. NIEMALS Fließtext, Preise, MwSt., Stornoregeln, Buchungsbedingungen, Begrüßungen, Signaturen oder allgemeine Hinweise übernehmen!',
                 '3. Mehrere Teilabschnitte derselben Schicht (z. B. V1 Vorbereitung + Zugfahrt + Rangieren + Gastfahrt + A1 Abschluss) zu EINER Schicht zusammenfassen (frühester Beginn, spätestes Ende, Gastfahrt-Minuten in guestMin summieren, NUR ausdrücklich als unbezahlt markierte Unterbrechungen in unpaidMin summieren).',
-                '4. EVU-SONDERREGEL SETG: Bei der SETG ist EINE Umlaufnummer IMMER genau EINE komplette Schicht! Steht zwischen einzelnen Fahrten/Tätigkeiten derselben Umlaufnummer keine Tätigkeit, wird in dieser Zeit rangiert oder die nach Arbeitszeitgesetz erforderliche Pause gemacht – NIEMALS in mehrere Schichten aufteilen und NIEMALS als unpaidMin abziehen! Prüfe außerdem, ob vor der Schicht schon V1 (Vorbereitung, 30 Min.) bzw. nach der Schicht schon A1 (Abschluss, 30 Min.) im Dienstplan enthalten ist, und setze "hasV1": true|false sowie "hasA1": true|false (die App ergänzt fehlende V1/A1 dann automatisch, also rechne sie NICHT doppelt drauf).',
+                '4. EVU-SONDERREGEL SETG: Bei der SETG tragen Mo–Fr oft dieselbe 8-stellige Wochen-Umlaufnummer! Unterscheide klar nach der Zeitlücke: Fahrten mit Lücke < 6 Std. und Gesamtdauer ≤ 16 Std. gehören zu EINER Schicht (Zwischenzeit = Rangieren/Pause, NIEMALS als unpaidMin abziehen!). Liegt dagegen eine echte Ruhezeit (≥ 6–7 Std., z. B. 9–11 Std. oder Folgetag) dazwischen, ist es IMMER eine NEUE, GETRENNTE Schicht! Prüfe außerdem, ob vor der Schicht schon V1 (Vorbereitung, 30 Min.) bzw. nach der Schicht schon A1 (Abschluss, 30 Min.) enthalten ist, und setze "hasV1": true|false sowie "hasA1": true|false (NICHT selbst 30 Min. draufrechnen).',
                 '5. EVU-SONDERREGEL HHPI: Bei HHPI stehen im Dienstplan typischerweise NUR die reinen Zugfahrten mit ihren Uhrzeiten (ohne V1/A1/Rangierzeilen). Erfasse JEDE HHPI-Zugfahrt zuverlässig als Arbeitsschicht! Gehören mehrere direkt aufeinanderfolgende HHPI-Zugfahrten zur selben Schicht/Umlaufnummer, fasse sie zu einer Schicht zusammen und trage alle Zugnummern in "train" ein. Bei HHPI keine pauschalen V1/A1-Zeiten erfinden.',
-                '6. ZWEITÄGIGE & NACHTSCHICHTEN: Geht eine Schicht über Mitternacht oder über 2 Kalendertage (z. B. Beginn 10.12. 21:30, Ende 11.12. 06:15 oder 2-Tages-Umlauf mit Übernachtung), trage unbedingt das echte Enddatum in "endDate" (YYYY-MM-DD) ein! Wenn Hotel, Übernachtung, ÜBN oder Auswärtsruhe erkennbar ist, setze "hasOvernight": true.',
+                '6. NACHTSCHICHTEN & 16-STD.-GRENZE: Geht eine Nachtschicht über Mitternacht (z. B. 10.12. 21:30 bis 11.12. 06:15), trage unbedingt das echte Enddatum in "endDate" (YYYY-MM-DD) ein! WICHTIG: Es gibt arbeitsrechtlich NIEMALS eine geplante Schicht über 16 Stunden (alles darüber sind getrennte Schichten mit Ruhezeit dazwischen – auch bei gleicher Umlaufnummer!). Wenn Hotel, Übernachtung, ÜBN oder Auswärtsruhe erkennbar ist, setze "hasOvernight": true.',
                 '7. Datumsformat zwingend YYYY-MM-DD (Jahr aus Kopfzeile oder Monats-/Jahreskontext ableiten), Uhrzeiten zwingend HH:MM (24h; bei 24:00 nutze "00:00" und setze endDate auf den Folgetag).',
                 '8. Start- und Zielbetriebsstelle (fromStation / toStation) möglichst mit Ril-100-Kürzel + Name, Umlaufnummer (umlauf) und Zugnummer(n) (train) sauber trennen.',
                 '9. Erkennst du einen bekannten Mitarbeiter im Dienstplan, trage ihn in detectedEmployeeName ein (sonst null). Falls eine Tabelle mehrere Mitarbeiter enthält, trage pro Schicht den jeweiligen Namen zusätzlich in "employeeName" ein.',
@@ -34312,7 +34460,7 @@ out center tags;`;
                 const metaTxt = `${sh.notes || ''} ${(Array.isArray(sh.activities) ? sh.activities.map(a => a && a.label || '').join(' ') : '')}`;
                 const isShortTermin = /\b(?:bahnarzt|rfu|simulator|schulung|unterweisung|einweisung|prüfung|pruefung|ausfallschicht)\b/i.test(metaTxt);
                 const minMin = isShortTermin ? 30 : 60;
-                const maxMin = (sh.customer === 'SETG' && sh.umlauf) ? 1800 : 1080;
+                const maxMin = 960; // Hartes Maximum: niemals eine geplante Schicht > 16 Std.
                 if (!isFinite(durMin) || durMin < minMin || durMin > maxMin) return false;
                 if (Array.isArray(sh.activities) && sh.activities.length) {
                     sh.activities = sh.activities.filter(a => {
@@ -34382,7 +34530,7 @@ out center tags;`;
                         const prevEndMs = shiftDateTimeToMs(prev.endDate || getShiftEndDate(prev), prev.end);
                         const gapH = (curStartMs - prevEndMs) / 3600000;
                         const spanH = (Math.max(prevEndMs, curEndMs) - Math.min(prevStartMs, curStartMs)) / 3600000;
-                        if (gapH >= -2 && gapH <= 12 && spanH <= 30) { target = prev; break; }
+                        if (gapH >= -1 && gapH <= 6 && spanH <= 15) { target = prev; break; }
                     }
                 }
 
@@ -35365,8 +35513,8 @@ out center tags;`;
                 while (hasMore && chunkNum < maxChunks) {
                     chunkNum++;
                     const scanQuery = isPastOrOtherMonth
-                        ? ('action=scan_month&ym=' + encodeURIComponent(selectedYm) + '&rescan=1&chunked=1&chunkSize=5&maxSeconds=24&offset=' + offset + '&empId=' + encodeURIComponent(scanEmpParam) + '&t=' + Date.now())
-                        : ('action=scan&chunked=1&chunkSize=5&maxSeconds=24&offset=' + offset + '&empId=' + encodeURIComponent(scanEmpParam) + '&t=' + Date.now());
+                        ? ('action=scan_month&ym=' + encodeURIComponent(selectedYm) + '&rescan=1&chunked=1&chunkSize=4&maxSeconds=24&offset=' + offset + '&empId=' + encodeURIComponent(scanEmpParam) + '&t=' + Date.now())
+                        : ('action=scan&chunked=1&chunkSize=4&maxSeconds=24&offset=' + offset + '&empId=' + encodeURIComponent(scanEmpParam) + '&t=' + Date.now());
                     const targetUrl = url + (url.includes('?') ? '&' : '?') + scanQuery;
 
                     let data = null;
@@ -35532,14 +35680,22 @@ out center tags;`;
             const prevDay = addDaysToIso(incoming.date, -1);
             const nextDay = addDaysToIso(incoming.date, 1);
 
-            // 1) Exakte Umlaufnummer auch über Mitternacht (±1 Tag)
+            // 1) Exakte Umlaufnummer – aber NUR wenn es zeitlich wirklich dieselbe Schicht ist (<= 4,5 Std. Start-Differenz),
+            //    damit Mo & Di derselben SETG-Wochen-Umlaufnummer NIEMALS verwechselt werden!
             if (inUml) {
+                const inStartMsU = (inStartM >= 0) ? shiftDateTimeToMs(incoming.date, incoming.start) : 0;
                 for (let i = 0; i < (appState.shifts || []).length; i++) {
                     const x = appState.shifts[i];
                     if (!x || x.employeeId !== empId) continue;
                     if (x.date !== incoming.date && x.date !== prevDay && x.date !== nextDay) continue;
                     const exUml = String(x.umlauf || '').trim().toLowerCase();
-                    if (exUml && exUml === inUml) return i;
+                    if (!exUml || exUml !== inUml) continue;
+                    if (inStartMsU > 0 && x.start) {
+                        const xStartMsU = shiftDateTimeToMs(x.date, x.start);
+                        if (xStartMsU > 0 && Math.abs(xStartMsU - inStartMsU) <= 270 * 60000) return i;
+                    } else if (x.date === incoming.date || (x.date === prevDay && getShiftEndDate(x) === incoming.date)) {
+                        return i;
+                    }
                 }
             }
 
@@ -38121,6 +38277,27 @@ out center tags;`;
                 navCalBadge.textContent = String(allPending.length);
                 navCalBadge.classList.toggle('hidden', !showVac);
             }
+            const globalVacBanner = document.getElementById('chef-global-pending-vac-banner');
+            if (globalVacBanner) {
+                if (isChef && allPending.length > 0) {
+                    const gTitle = document.getElementById('chef-global-vac-title');
+                    const gSub = document.getElementById('chef-global-vac-sub');
+                    const firstV = allPending[0];
+                    const firstName = (EMPLOYEES[firstV.employeeId] && EMPLOYEES[firstV.employeeId].name) || firstV.employeeId || 'Mitarbeiter';
+                    if (gTitle) {
+                        gTitle.textContent = allPending.length === 1
+                            ? `🏖️ 1 offener Urlaubsantrag wartet auf Genehmigung`
+                            : `🏖️ ${allPending.length} offene Urlaubsanträge warten auf Genehmigung`;
+                    }
+                    if (gSub) {
+                        const extraTxt = allPending.length > 1 ? ` (+${allPending.length - 1} weitere)` : '';
+                        gSub.textContent = `${firstName}: ${fmtDateDE(firstV.startDate)} – ${fmtDateDE(firstV.endDate)} (${firstV.days} T.)${extraTxt}`;
+                    }
+                    globalVacBanner.classList.remove('hidden');
+                } else {
+                    globalVacBanner.classList.add('hidden');
+                }
+            }
 
             // Urlaubsanträge-Liste rendern (Chef sieht alle, Angestellte nur eigene)
             const reqBox = document.getElementById('vacation-requests-box');
@@ -38372,6 +38549,132 @@ out center tags;`;
             showToast('🗑️ Urlaubsantrag entfernt.', 'info');
         }
 
+        let rtVacApprovalFocusId = '';
+        let rtVacApprovalDayIso = '';
+
+        function openVacationApprovalModal(focusVacId, dayIso) {
+            rtVacApprovalFocusId = String(focusVacId || '').trim();
+            rtVacApprovalDayIso = (dayIso && /^\d{4}-\d{2}-\d{2}$/.test(dayIso)) ? dayIso : '';
+            renderVacationApprovalModal();
+            const modal = document.getElementById('vacation-approval-modal');
+            if (modal) modal.classList.remove('hidden');
+        }
+
+        function closeVacationApprovalModal() {
+            const modal = document.getElementById('vacation-approval-modal');
+            if (modal) modal.classList.add('hidden');
+            rtVacApprovalFocusId = '';
+            rtVacApprovalDayIso = '';
+        }
+
+        function openDayQuickActionFromVacModal() {
+            const iso = rtVacApprovalDayIso || todayIso();
+            closeVacationApprovalModal();
+            openCalendarDayQuickAction(iso);
+        }
+
+        function decideVacationFromModal(id, newStatus) {
+            decideVacation(id, newStatus);
+            const stillPending = (appState.vacations || []).filter(v => v && v.status === 'beantragt');
+            if (stillPending.length > 0) {
+                if (rtVacApprovalFocusId === id) rtVacApprovalFocusId = stillPending[0].id || '';
+                renderVacationApprovalModal();
+            } else {
+                closeVacationApprovalModal();
+            }
+        }
+
+        function renderVacationApprovalModal() {
+            const listEl = document.getElementById('vac-appr-list');
+            const titleEl = document.getElementById('vac-appr-title');
+            const subEl = document.getElementById('vac-appr-sub');
+            const extraDayEl = document.getElementById('vac-appr-day-extra');
+            if (!listEl) return;
+
+            const isChef = isChefRole();
+            const allVacs = Array.isArray(appState.vacations) ? appState.vacations : [];
+            const focused = rtVacApprovalFocusId ? allVacs.find(v => v && v.id === rtVacApprovalFocusId) : null;
+
+            let items = allVacs.filter(v => v && v.status === 'beantragt' && (isChef || (currentUser && v.employeeId === currentUser.id)));
+            if (focused && !items.some(x => x.id === focused.id)) {
+                if (isChef || (currentUser && focused.employeeId === currentUser.id)) {
+                    items.unshift(focused);
+                }
+            }
+            items.sort((a, b) => {
+                if (rtVacApprovalFocusId && a.id === rtVacApprovalFocusId) return -1;
+                if (rtVacApprovalFocusId && b.id === rtVacApprovalFocusId) return 1;
+                if (a.status === 'beantragt' && b.status !== 'beantragt') return -1;
+                if (b.status === 'beantragt' && a.status !== 'beantragt') return 1;
+                return String(a.startDate || '').localeCompare(String(b.startDate || ''));
+            });
+
+            if (extraDayEl) {
+                extraDayEl.classList.toggle('hidden', !rtVacApprovalDayIso);
+            }
+
+            const pendingCnt = items.filter(v => v.status === 'beantragt').length;
+            if (titleEl) {
+                titleEl.textContent = pendingCnt > 0
+                    ? `🏖️ ${pendingCnt === 1 ? 'Urlaubsantrag genehmigen' : pendingCnt + ' Urlaubsanträge genehmigen'}`
+                    : '🏖️ Urlaubseintrag';
+            }
+            if (subEl) {
+                subEl.textContent = isChef
+                    ? (pendingCnt > 0 ? 'Direkt mit einem Tipp genehmigen oder ablehnen – der Mitarbeiter wird automatisch per E-Mail informiert.' : 'Aktuell sind keine offenen Urlaubsanträge vorhanden.')
+                    : 'Übersicht deiner eingereichten Urlaubsanträge';
+            }
+
+            if (!items.length) {
+                listEl.innerHTML = '<div class="p-4 rounded-xl bg-[#051024]/80 border border-emerald-400/30 text-center text-xs text-emerald-200 font-bold">✅ Alle Urlaubsanträge sind bereits erledigt!</div>';
+                return;
+            }
+
+            listEl.innerHTML = items.map(v => {
+                const emp = EMPLOYEES[v.employeeId] || { name: v.employeeId || 'Mitarbeiter' };
+                const yr = String(v.startDate || '').slice(0, 4) || String(new Date().getFullYear());
+                const contract = getEmployeeContract(v.employeeId);
+                const approvedYr = allVacs
+                    .filter(x => x && x.employeeId === v.employeeId && x.status === 'genehmigt' && String(x.startDate || '').startsWith(yr))
+                    .reduce((a, x) => a + (Number(x.days) || 0), 0);
+                const remDays = contract.annualVacationDays - approvedYr;
+                const isFocus = Boolean(rtVacApprovalFocusId && v.id === rtVacApprovalFocusId);
+                const stBadge = v.status === 'genehmigt'
+                    ? '<span class="px-2.5 py-0.5 rounded-full bg-emerald-900/80 border border-emerald-400/50 text-emerald-200 text-[11px] font-extrabold">✅ Genehmigt</span>'
+                    : (v.status === 'abgelehnt'
+                        ? '<span class="px-2.5 py-0.5 rounded-full bg-red-950/80 border border-red-400/50 text-red-200 text-[11px] font-extrabold">❌ Abgelehnt</span>'
+                        : '<span class="px-2.5 py-0.5 rounded-full bg-amber-900/85 border border-amber-400/60 text-amber-200 text-[11px] font-extrabold">⏳ Beantragt</span>');
+
+                const actionBtns = isChef
+                    ? `<div class="grid grid-cols-2 gap-2 pt-2">
+                           ${v.status !== 'genehmigt'
+                               ? `<button type="button" onclick="decideVacationFromModal('${escapeHtml(v.id)}','genehmigt')" class="min-h-[46px] px-3 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs sm:text-sm font-extrabold shadow-lg shadow-emerald-950/40">✅ Genehmigen</button>`
+                               : `<div class="min-h-[46px] px-3 py-2.5 rounded-xl bg-emerald-950/60 border border-emerald-400/35 text-emerald-200 text-xs font-bold flex items-center justify-center">Bereits genehmigt</div>`}
+                           ${v.status !== 'abgelehnt'
+                               ? `<button type="button" onclick="decideVacationFromModal('${escapeHtml(v.id)}','abgelehnt')" class="min-h-[46px] px-3 py-2.5 rounded-xl bg-red-800/90 hover:bg-red-700 text-red-50 text-xs sm:text-sm font-extrabold">❌ Ablehnen</button>`
+                               : `<button type="button" onclick="deleteVacation('${escapeHtml(v.id)}'); renderVacationApprovalModal();" class="min-h-[46px] px-3 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-bold">🗑️ Löschen</button>`}
+                       </div>`
+                    : (v.status === 'beantragt'
+                        ? `<div class="pt-2"><button type="button" onclick="deleteVacation('${escapeHtml(v.id)}'); closeVacationApprovalModal();" class="w-full px-3 py-2 rounded-xl bg-red-950/80 hover:bg-red-900 text-red-100 text-xs font-bold">Antrag stornieren</button></div>`
+                        : '');
+
+                return `<div class="p-3.5 rounded-xl bg-[#051024]/90 border ${isFocus ? 'border-amber-400 ring-2 ring-amber-400/40' : (v.status === 'beantragt' ? 'border-amber-400/45' : 'border-sky-400/25')} space-y-1.5">
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                        <strong class="text-sm sm:text-base text-white">${escapeHtml(emp.name)}</strong>
+                        ${stBadge}
+                    </div>
+                    <div class="text-xs sm:text-sm font-mono font-bold text-sky-200">
+                        📅 ${fmtDateDE(v.startDate)} – ${fmtDateDE(v.endDate)} <span class="text-emerald-300">(${v.days} ${Number(v.days) === 1 ? 'Tag' : 'Tage'})</span>
+                    </div>
+                    <div class="text-[11px] text-sky-200/75">
+                        Resturlaub ${escapeHtml(yr)} aktuell: <strong class="font-mono ${remDays >= Number(v.days || 0) ? 'text-emerald-300' : 'text-amber-300'}">${remDays} Tage</strong> (von ${contract.annualVacationDays} T.)
+                    </div>
+                    ${v.note ? `<div class="text-xs text-amber-100/90 bg-slate-900/80 rounded-lg px-2.5 py-1.5 border border-sky-400/15">📝 ${escapeHtml(v.note)}</div>` : ''}
+                    ${actionBtns}
+                </div>`;
+            }).join('');
+        }
+
         function openFirstReturnedShiftForCurrentUser() {
             if (!currentUser) return;
             const rs = (appState.shifts || []).find(s => s && s.employeeId === currentUser.id && s.returnedForRevision);
@@ -38552,11 +38855,15 @@ out center tags;`;
                 const ausNachtBadge = isAusNachtDay
                     ? `<div class="px-1.5 py-0.5 rounded bg-indigo-950/85 border border-indigo-400/40 text-indigo-200 text-[10px] font-bold truncate" title="Aus Nacht – Ruhe nach Nachtschicht (kein Urlaub)"><span class="cal-pill-text-short">🌙AN</span><span class="cal-pill-text-full">🌙 Aus Nacht</span></div>`
                     : '';
+                const pendingVacOnDay = dv.find(v => v && v.status === 'beantragt') || null;
+                const approvedVacOnDay = dv.find(v => v && v.status === 'genehmigt') || null;
                 const vacBadge = isAusNachtDay
                     ? ausNachtBadge
                     : (hasApprovedVac
-                        ? `<div class="px-1.5 py-0.5 rounded bg-emerald-600/35 border border-emerald-400/40 text-emerald-200 text-[10px] font-bold truncate"><span class="cal-pill-text-short">🏖️</span><span class="cal-pill-text-full">🏖️ Urlaub</span></div>`
-                        : (hasPendingVac ? `<div class="px-1.5 py-0.5 rounded bg-amber-600/30 border border-amber-400/40 text-amber-200 text-[10px] font-bold truncate"><span class="cal-pill-text-short">⏳</span><span class="cal-pill-text-full">⏳ Urlaub</span></div>` : ''));
+                        ? `<button type="button" onclick="event.stopPropagation(); openVacationApprovalModal('${escapeHtml(approvedVacOnDay ? approvedVacOnDay.id : '')}','${iso}')" class="block w-full text-left px-1.5 py-0.5 rounded bg-emerald-600/35 hover:bg-emerald-600/55 border border-emerald-400/45 text-emerald-100 text-[10px] font-bold truncate cursor-pointer"><span class="cal-pill-text-short">🏖️</span><span class="cal-pill-text-full">🏖️ Urlaub</span></button>`
+                        : (hasPendingVac
+                            ? `<button type="button" onclick="event.stopPropagation(); openVacationApprovalModal('${escapeHtml(pendingVacOnDay ? pendingVacOnDay.id : '')}','${iso}')" title="${isChefRole() ? 'Antippen zum direkten Genehmigen oder Ablehnen' : 'Beantragter Urlaub'}" class="block w-full text-left px-1.5 py-0.5 rounded bg-amber-500/35 hover:bg-amber-500/55 border border-amber-300/70 text-amber-100 text-[10px] font-extrabold truncate cursor-pointer"><span class="cal-pill-text-short">⏳</span><span class="cal-pill-text-full">⏳ ${isChefRole() ? 'Genehmigen' : 'Urlaub'}</span></button>`
+                            : ''));
 
                 const hasLiveDay = dsOrdered.some(x => x._isLiveRunning || x.status === 'live');
                 const nonLiveStarting = dsStarting.filter(s => !s._isLiveRunning && s.status !== 'live');
@@ -38571,7 +38878,9 @@ out center tags;`;
                     ? (primaryDayShift._isLiveRunning || primaryDayShift.status === 'live'
                         ? `switchTab('shifts')`
                         : `openEditShiftModal('${escapeHtml(primaryDayShift.id)}')`)
-                    : `openCalendarDayQuickAction('${iso}')`;
+                    : ((pendingVacOnDay && isChefRole())
+                        ? `openVacationApprovalModal('${escapeHtml(pendingVacOnDay.id)}','${iso}')`
+                        : `openCalendarDayQuickAction('${iso}')`);
                 const addAnotherBtn = primaryDayShift
                     ? `<button type="button" onclick="event.stopPropagation(); openCalendarDayQuickAction('${iso}')" title="Schicht oder Urlaub ab ${fmtDateDE(iso)}" class="rt-flat-btn w-5 h-5 rounded-md bg-slate-800/85 hover:bg-sky-600 border border-sky-400/30 text-[11px] font-extrabold text-sky-200 hover:text-white flex items-center justify-center leading-none shrink-0">+</button>`
                     : '';
@@ -44051,7 +44360,7 @@ Antworte NUR als JSON: {"canAutoApply": boolean, "action": string, "params": obj
                 if (isChefRole() && typeof renderBillingView === 'function') renderBillingView();
                 showToast(
                     wasAlreadySubmitted
-                        ? '✅ Schicht korrigiert – aktualisierter Schichtbericht wird per E-Mail gesendet!'
+                        ? '✅ Schicht korrigiert – aktualisierter Schichtbericht wird nach ca. 15 Min. gesammelt per E-Mail gesendet.'
                         : (rkSegsAdded > 0
                             ? `✅ Schicht gespeichert · 🛤️ ${rkSegsAdded} Abschnitt${rkSegsAdded > 1 ? 'e' : ''} in Streckenkunde übernommen!`
                             : '✅ Schicht abgegeben & gespeichert!'),
@@ -57411,6 +57720,66 @@ Antworte NUR als JSON: {"canAutoApply": boolean, "action": string, "params": obj
             showToast(`📥 „${fileObj.name}“ über Teilen-Menü übernommen – bitte kurz prüfen & speichern.`, 'success');
         }
 
+        let deepLinkCheckBusy = false;
+        window._rtPendingDeepLinkUrl = '';
+
+        async function handleDeepLinkUrl(rawUrl) {
+            const urlStr = String(rawUrl || '').trim();
+            if (!urlStr) return;
+            if (!currentUser) {
+                window._rtPendingDeepLinkUrl = urlStr;
+                return;
+            }
+            const low = urlStr.toLowerCase();
+            if (low.includes('vacation') || low.includes('openvac=')) {
+                let vacId = '';
+                const m = urlStr.match(/[?&](?:vacId|openVac|id)=([^&#]+)/i);
+                if (m && m[1]) {
+                    try { vacId = decodeURIComponent(m[1]).trim(); } catch (e) { vacId = m[1].trim(); }
+                }
+                switchTab('calendar');
+                if (isCloudSyncConfigured() && appState.cloudSync && appState.cloudSync.enabled && navigator.onLine && typeof syncWithCloud === 'function') {
+                    try { await syncWithCloud(true, false); } catch (e) {}
+                }
+                const targetVac = vacId ? (appState.vacations || []).find(v => v && v.id === vacId) : null;
+                if (targetVac && targetVac.startDate && /^\d{4}-\d{2}-\d{2}$/.test(targetVac.startDate)) {
+                    currentViewYear = parseInt(targetVac.startDate.slice(0, 4), 10);
+                    currentViewMonth = parseInt(targetVac.startDate.slice(5, 7), 10) - 1;
+                    renderAll();
+                }
+                openVacationApprovalModal(vacId, targetVac ? targetVac.startDate : '');
+            }
+        }
+
+        async function checkIncomingDeepLink() {
+            if (deepLinkCheckBusy) return;
+            deepLinkCheckBusy = true;
+            try {
+                if (window._rtPendingDeepLinkUrl && currentUser) {
+                    const queued = window._rtPendingDeepLinkUrl;
+                    window._rtPendingDeepLinkUrl = '';
+                    await handleDeepLinkUrl(queued);
+                    return;
+                }
+                if (window.location && window.location.search && /[?&]openVac=/i.test(window.location.search)) {
+                    const href = window.location.href;
+                    try { window.history.replaceState({}, '', window.location.pathname); } catch (e) {}
+                    await handleDeepLinkUrl(href);
+                    return;
+                }
+                const plugin = getNativeGoogleDocScannerPlugin();
+                if (plugin && typeof plugin.consumeDeepLink === 'function') {
+                    const res = await plugin.consumeDeepLink();
+                    if (res && res.url) {
+                        await handleDeepLinkUrl(res.url);
+                    }
+                }
+            } catch (e) {
+            } finally {
+                deepLinkCheckBusy = false;
+            }
+        }
+
         (function bindNativeShareListener() {
             const attach = () => {
                 const plugin = getNativeGoogleDocScannerPlugin();
@@ -57418,6 +57787,10 @@ Antworte NUR als JSON: {"canAutoApply": boolean, "action": string, "params": obj
                     window._rtShareListenerBound = true;
                     try {
                         plugin.addListener('sharedFilesReceived', () => { checkIncomingSharedReceipts(); });
+                        plugin.addListener('deepLinkReceived', ev => {
+                            if (ev && ev.url) handleDeepLinkUrl(ev.url);
+                            else checkIncomingDeepLink();
+                        });
                     } catch (e) {}
                 }
                 document.addEventListener('visibilitychange', () => {
@@ -57429,6 +57802,7 @@ Antworte NUR als JSON: {"canAutoApply": boolean, "action": string, "params": obj
                         } else {
                             checkIncomingSharedReceipts();
                         }
+                        checkIncomingDeepLink();
                     }
                 });
             };
@@ -57674,17 +58048,23 @@ Antworte NUR als JSON: {"canAutoApply": boolean, "action": string, "params": obj
             }
             rebuildStationIndexes();
             loadCachedStationsFromIdb().then(idbList => {
-                if (idbList && idbList.length > cachedOnlineStations.length) {
-                    cachedOnlineStations = idbList;
-                    rebuildStationIndexes();
-                    populateDs100Datalist();
-                    updateDs100SyncStatus();
+                if (idbList && idbList.length > 0) {
+                    // Stellt sicher, dass niemals offizielle Ril-100-Kürzel fehlen oder überschrieben werden
+                    const verified = (idbList.length < BASE_OFFICIAL_STATIONS.length)
+                        ? mergeStationEntries([], idbList, { onlyEnrichKnownCodes: true }).list
+                        : idbList;
+                    if (verified.length >= cachedOnlineStations.length) {
+                        cachedOnlineStations = verified;
+                        rebuildStationIndexes();
+                        populateDs100Datalist();
+                        updateDs100SyncStatus();
+                    }
                 }
                 const st = getStationStats();
                 let lastSyncTs = 0;
                 try { lastSyncTs = Number(localStorage.getItem(DS100_SYNC_TS_KEY) || 0); } catch (e) {}
                 const cooldownPassed = (Date.now() - lastSyncTs) > 6 * 3600 * 1000;
-                if (st.withGeo < 6000 && navigator.onLine && (lastSyncTs === 0 || cooldownPassed)) {
+                if (st.withGeo < 7500 && navigator.onLine && (lastSyncTs === 0 || cooldownPassed)) {
                     fetchAllGermanStationsOnline(true);
                 }
             });
