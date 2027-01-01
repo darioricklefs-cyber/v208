@@ -969,7 +969,7 @@
                         <span id="login-shared-receipt-hint" class="hidden px-3 py-1 rounded-full bg-amber-950/85 border border-amber-400/50 text-[10px] font-bold text-amber-200">📥 Geteilte Rechnung/Beleg wartet – bitte kurz anmelden</span>
                         <span id="login-sync-status-hint" class="text-[10px] text-slate-400"></span>
                     </div>
-                    <div class="text-[11px] text-slate-500">RED Ricklefs Eisenbahn-Dienstleistungen GmbH · Varel · <span class="font-mono text-sky-400/80">v2.58.67</span></div>
+                    <div class="text-[11px] text-slate-500">RED Ricklefs Eisenbahn-Dienstleistungen GmbH · Varel · <span class="font-mono text-sky-400/80">v2.58.70</span></div>
                 </div>
             </div>
         </div>
@@ -1289,6 +1289,7 @@
                         </div>
                         <button type="button" id="btn-open-reassign-modal" onclick="openShiftReassignModal()" title="Falsch zugeordnete Schichten zwischen Mitarbeitern verschieben" class="hidden px-2.5 py-1.5 rounded-xl text-xs font-bold bg-amber-950/75 hover:bg-amber-900 border border-amber-400/45 text-amber-100 transition">🔀 Umzuweisen</button>
                         <button type="button" onclick="openVacationModal()" title="Urlaubsantrag (Von – Bis) stellen" class="px-3 py-1.5 rounded-xl text-xs font-extrabold text-white bg-emerald-600 hover:bg-emerald-500 border border-emerald-300/50">🏖️ Urlaub</button>
+                        <button type="button" onclick="openOvertimeRequestModal('payout')" title="Überstunden auszahlen lassen oder Überstundenruhe beantragen" class="px-3 py-1.5 rounded-xl text-xs font-extrabold text-white bg-indigo-600 hover:bg-indigo-500 border border-indigo-300/50">⚖️ Überstunden</button>
                         <button type="button" onclick="openNewShiftModal()" class="px-3.5 py-1.5 rounded-xl text-xs font-extrabold text-white bg-gradient-to-r from-sky-600 to-blue-700 hover:from-sky-500 hover:to-blue-600">➕ Neue Schicht</button>
                     </div>
                 </div>
@@ -1425,6 +1426,7 @@
                     </div>
                     <div class="flex flex-wrap items-center gap-2 shrink-0">
                         <button type="button" id="chef-pending-vac-badge" onclick="event.preventDefault(); event.stopPropagation(); openVacationApprovalModal()" class="hidden px-2.5 py-1 rounded-full bg-amber-500/25 hover:bg-amber-500/40 border border-amber-400/60 text-amber-100 text-[11px] font-extrabold cursor-pointer transition"></button>
+                        <button type="button" onclick="event.preventDefault(); event.stopPropagation(); openOvertimeRequestModal('payout')" class="px-3 py-1.5 rounded-xl text-xs font-extrabold text-white bg-indigo-600 hover:bg-indigo-500 shadow-lg shadow-indigo-950/30">⚖️ Überstunden</button>
                         <button type="button" onclick="event.preventDefault(); event.stopPropagation(); openVacationModal()" class="px-3 py-1.5 rounded-xl text-xs font-extrabold text-white bg-emerald-600 hover:bg-emerald-500 shadow-lg shadow-emerald-950/30">🏖️ Urlaub</button>
                         <span class="rt-chev text-xs font-bold text-sky-300">▾</span>
                     </div>
@@ -1443,7 +1445,8 @@
                     <div class="p-3 rounded-xl bg-[#051024]/85 border border-sky-400/25">
                         <div class="text-[10px] text-sky-200/75">⚖️ Monats-Diff. / Stundenkonto</div>
                         <div id="hc-month-diff" class="font-mono text-sm sm:text-base font-extrabold text-sky-300 mt-0.5">0,00 h</div>
-                        <div class="text-[10px] text-sky-200/75 mt-1">Gesamtkonto: <strong id="hc-total-balance" class="font-mono text-emerald-300">+0,00 h</strong></div>
+                        <div class="text-[10px] text-sky-200/75 mt-1">Konto: <strong id="hc-total-balance" class="font-mono text-emerald-300">+0,00 h</strong></div>
+                        <div id="hc-available-overtime-line" class="text-[10px] font-bold text-indigo-300 mt-0.5">Frei verfügbar: <strong id="hc-available-overtime" class="font-mono">0,00 h</strong></div>
                     </div>
                     <div class="p-3 rounded-xl bg-[#051024]/85 border border-amber-400/35">
                         <div class="text-[10px] text-amber-200/85">🎄 Feiertagsstunden (GPS/Strecke)</div>
@@ -1479,7 +1482,8 @@
                     <div id="hc-sfn-breakdown-body" class="px-3 pb-3 pt-2 border-t border-indigo-400/15 space-y-1.5 text-[11px]"></div>
                 </details>
 
-                <!-- Urlaubsanträge (Chef sieht alle offenen zum Genehmigen, Mitarbeiter nur eigene) -->
+                <!-- Urlaubs- & Überstunden-Anträge (Chef sieht alle offenen zum Genehmigen, Mitarbeiter nur eigene) -->
+                <div id="overtime-requests-box" class="hidden space-y-2 pt-2 border-t border-indigo-400/20"></div>
                 <div id="vacation-requests-box" class="space-y-2 pt-2 border-t border-sky-400/15"></div>
                 </div>
             </details>
@@ -2016,7 +2020,7 @@
             <div class="glass-panel rounded-2xl p-4 space-y-3 border border-sky-400/25">
                 <div class="flex flex-wrap items-center justify-between gap-2">
                     <div>
-                        <h2 id="settings-main-heading" class="text-base font-extrabold text-white flex flex-wrap items-center gap-2">⚙️ Verwaltung &amp; Einstellungen <span class="px-2 py-0.5 rounded-full text-[10px] font-mono font-bold bg-sky-950/90 border border-sky-400/35 text-sky-300">App v2.58.67</span></h2>
+                        <h2 id="settings-main-heading" class="text-base font-extrabold text-white flex flex-wrap items-center gap-2">⚙️ Verwaltung &amp; Einstellungen <span class="px-2 py-0.5 rounded-full text-[10px] font-mono font-bold bg-sky-950/90 border border-sky-400/35 text-sky-300">App v2.58.70</span></h2>
                         <p id="settings-main-subtitle" class="text-[11px] text-sky-200/75">Aufgeräumt nach Bereichen – alle Funktionen sind optional ein- und ausschaltbar (auch einzeln pro Mitarbeiter).</p>
                     </div>
                     <div id="settings-chef-acc-btns" data-chef-only="1" class="flex gap-1.5">
@@ -4184,6 +4188,10 @@
                     <span>🏖️ Urlaub beantragen (Von – Bis)</span>
                     <span class="text-emerald-100 text-xs">→</span>
                 </button>
+                <button type="button" id="btn-day-qa-fza" onclick="chooseCalendarDayQuickAction('fza')" class="w-full min-h-[50px] px-4 py-3 rounded-xl text-sm font-extrabold text-white bg-gradient-to-r from-indigo-600 to-cyan-700 hover:from-indigo-500 hover:to-cyan-600 shadow flex items-center justify-between gap-2">
+                    <span>💤 Überstundenruhe beantragen</span>
+                    <span class="text-indigo-100 text-xs">→</span>
+                </button>
             </div>
         </div>
     </div>
@@ -4255,6 +4263,106 @@
                 <div class="flex justify-end gap-2 pt-1">
                     <button type="button" onclick="closeVacationModal()" class="min-h-[42px] px-4 py-2 rounded-xl text-xs font-bold bg-slate-800">Abbrechen</button>
                     <button type="submit" class="min-h-[42px] px-5 py-2 rounded-xl text-xs font-extrabold text-white bg-emerald-600 hover:bg-emerald-500 shadow">📩 Urlaub beantragen</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- ===================== ÜBERSTUNDEN-ANTRAG MODAL (AUSZAHLUNG ODER ÜBERSTUNDENRUHE) ===================== -->
+    <div id="overtime-request-modal" onclick="if(event.target===this) closeOvertimeRequestModal()" class="hidden fixed inset-0 z-[60] bg-slate-950/85 flex items-center justify-center p-3 overflow-y-auto">
+        <div class="glass-panel rounded-2xl max-w-md w-full max-h-[92dvh] overflow-y-auto p-4 sm:p-5 space-y-3.5 border border-indigo-400/45 my-auto shadow-2xl">
+            <div class="flex items-center justify-between gap-2">
+                <div>
+                    <h3 class="text-base font-extrabold text-white">⚖️ Arbeitszeitkonto</h3>
+                    <div id="ot-modal-avail-hint" class="text-[11px] font-bold text-indigo-300 mt-0.5">Frei verfügbar: 0,00 h</div>
+                </div>
+                <button type="button" onclick="closeOvertimeRequestModal()" class="w-8 h-8 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs font-bold flex items-center justify-center">✕</button>
+            </div>
+
+            <!-- 2 klare Reiter: Auszahlen vs. Überstundenruhe -->
+            <div class="grid grid-cols-2 gap-2 p-1 rounded-xl bg-[#051024] border border-sky-400/20">
+                <button type="button" id="btn-ot-tab-payout" onclick="setOvertimeModalKind('payout')" class="py-2 px-3 rounded-lg text-xs font-extrabold bg-indigo-600 text-white shadow transition">💶 Auszahlen</button>
+                <button type="button" id="btn-ot-tab-fza" onclick="setOvertimeModalKind('fza')" class="py-2 px-3 rounded-lg text-xs font-bold text-sky-200 hover:text-white transition">💤 Überstundenruhe</button>
+            </div>
+
+            <form onsubmit="submitOvertimeRequest(event)" class="space-y-3">
+                <input type="hidden" id="ot-kind" value="payout">
+                <div id="ot-emp-row" class="hidden">
+                    <label class="block text-[10px] text-sky-200/75 mb-1">Mitarbeiter</label>
+                    <select id="ot-employee-select" onchange="updateOvertimeModalPreview()" class="pro-input w-full px-3 py-2 rounded-xl text-xs font-bold">
+                        <option value="emp_dario">Dario Ricklefs</option>
+                        <option value="emp_gilbert">Gilbert Kramer</option>
+                        <option value="emp_florian">Florian Buchholz</option>
+                    </select>
+                </div>
+
+                <!-- Kompakte Konto-Anzeige (super übersichtlich) -->
+                <div class="grid grid-cols-2 gap-2">
+                    <div class="p-2.5 rounded-xl bg-[#051024] border border-sky-400/20">
+                        <div class="text-[10px] text-sky-200/75">Kontostand</div>
+                        <div id="ot-box-saldo" class="font-mono text-sm font-extrabold text-white mt-0.5">+0,00 h</div>
+                    </div>
+                    <div class="p-2.5 rounded-xl bg-indigo-950/60 border border-indigo-400/40">
+                        <div class="text-[10px] text-indigo-200/90">Frei verfügbar</div>
+                        <div id="ot-box-avail" class="font-mono text-sm font-extrabold text-emerald-300 mt-0.5">0,00 h</div>
+                    </div>
+                </div>
+
+                <!-- BEREICH A: AUSZAHLEN -->
+                <div id="ot-pane-payout" class="space-y-2.5">
+                    <div class="grid grid-cols-2 gap-2.5">
+                        <div>
+                            <label class="block text-[10px] font-bold text-emerald-300 mb-1">Stunden auszahlen</label>
+                            <input id="ot-payout-hours" type="number" min="0.5" step="0.5" value="8" oninput="updateOvertimeModalPreview()" class="pro-input w-full px-3 py-2.5 rounded-xl text-xs font-mono font-bold">
+                        </div>
+                        <div>
+                            <label class="block text-[10px] font-bold text-sky-200/85 mb-1">Mit Lohnabrechnung</label>
+                            <input id="ot-payout-month" type="month" class="pro-input w-full px-3 py-2.5 rounded-xl text-xs font-mono font-bold">
+                        </div>
+                    </div>
+                    <div class="flex flex-wrap items-center gap-1.5">
+                        <span class="text-[10px] text-sky-300/75 font-bold mr-0.5">Schnellwahl:</span>
+                        <button type="button" onclick="setQuickOvertimePayout('all')" class="px-2.5 py-1 rounded-lg bg-emerald-950/85 hover:bg-emerald-900 border border-emerald-400/45 text-[11px] font-extrabold text-emerald-200">Alles verfügbare</button>
+                        <button type="button" onclick="setQuickOvertimePayout(8)" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-indigo-900 border border-sky-400/30 text-[11px] font-bold text-sky-100">8 h</button>
+                        <button type="button" onclick="setQuickOvertimePayout(16)" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-indigo-900 border border-sky-400/30 text-[11px] font-bold text-sky-100">16 h</button>
+                        <button type="button" onclick="setQuickOvertimePayout(24)" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-indigo-900 border border-sky-400/30 text-[11px] font-bold text-sky-100">24 h</button>
+                    </div>
+                </div>
+
+                <!-- BEREICH B: ÜBERSTUNDENRUHE (FZA) -->
+                <div id="ot-pane-fza" class="hidden space-y-2.5">
+                    <div class="grid grid-cols-2 gap-2.5">
+                        <div>
+                            <label class="block text-[10px] font-bold text-cyan-300 mb-1">Von (erster Tag)</label>
+                            <input id="ot-fza-start" type="date" onchange="onOvertimeFzaStartChange()" class="pro-input w-full px-3 py-2.5 rounded-xl text-xs font-mono font-bold">
+                        </div>
+                        <div>
+                            <label class="block text-[10px] font-bold text-cyan-300 mb-1">Bis (letzter Tag)</label>
+                            <input id="ot-fza-end" type="date" onchange="updateOvertimeModalPreview()" class="pro-input w-full px-3 py-2.5 rounded-xl text-xs font-mono font-bold">
+                        </div>
+                    </div>
+                    <div class="flex flex-wrap items-center gap-1.5">
+                        <span class="text-[10px] text-sky-300/75 font-bold mr-0.5">Schnellwahl:</span>
+                        <button type="button" onclick="setQuickOvertimeFza('1d')" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-indigo-900 border border-sky-400/30 text-[11px] font-bold text-sky-100">1 Tag</button>
+                        <button type="button" onclick="setQuickOvertimeFza('2d')" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-indigo-900 border border-sky-400/30 text-[11px] font-bold text-sky-100">2 Tage</button>
+                        <button type="button" onclick="setQuickOvertimeFza('3d')" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-indigo-900 border border-sky-400/30 text-[11px] font-bold text-sky-100">3 Tage</button>
+                        <button type="button" onclick="setQuickOvertimeFza('fri')" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-indigo-900 border border-sky-400/30 text-[11px] font-bold text-sky-100">Bis Fr</button>
+                    </div>
+                    <div class="p-2.5 rounded-xl bg-[#051024] border border-cyan-400/25 flex items-center justify-between text-xs">
+                        <span class="text-sky-200/85">Überstundenruhe (ohne Urlaubsabzug):</span>
+                        <strong id="ot-fza-summary" class="font-mono text-cyan-300">1 Tag (8,00 h)</strong>
+                    </div>
+                </div>
+
+                <div id="ot-modal-warn" class="hidden p-2.5 rounded-xl bg-amber-950/75 border border-amber-400/55 text-[11px] text-amber-100 leading-snug"></div>
+
+                <div>
+                    <label class="block text-[10px] text-sky-200/75 mb-1">Bemerkung (optional)</label>
+                    <input id="ot-note" type="text" placeholder="z. B. Wunsch-Auszahlung oder freier Tag" class="pro-input w-full px-3 py-2 rounded-xl text-xs">
+                </div>
+                <div class="flex justify-end gap-2 pt-1">
+                    <button type="button" onclick="closeOvertimeRequestModal()" class="min-h-[42px] px-4 py-2 rounded-xl text-xs font-bold bg-slate-800">Abbrechen</button>
+                    <button type="submit" id="btn-ot-submit" class="min-h-[42px] px-5 py-2 rounded-xl text-xs font-extrabold text-white bg-indigo-600 hover:bg-indigo-500 shadow">📩 Antrag senden</button>
                 </div>
             </form>
         </div>
@@ -4455,7 +4563,7 @@
                         <input id="emp-edit-home-station" list="ds100-datalist" type="text" onchange="canonicalizeStationInputEl(this)" placeholder="z. B. HOCH Westerstede-Ocholt" class="pro-input w-full px-2.5 py-1.5 rounded-lg text-xs">
                     </div>
                 </div>
-                <div class="grid grid-cols-3 gap-2">
+                <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
                     <div>
                         <label class="block text-[10px] text-sky-200/75 mb-1">Soll-h / Mon. (Ø)</label>
                         <input id="emp-edit-hrs" type="number" step="0.5" value="173.33" class="pro-input w-full px-2.5 py-1.5 rounded-lg text-xs font-mono">
@@ -4467,6 +4575,10 @@
                     <div>
                         <label class="block text-[10px] text-sky-200/75 mb-1">Übertrag (h)</label>
                         <input id="emp-edit-bal" type="number" step="0.5" value="0" class="pro-input w-full px-2.5 py-1.5 rounded-lg text-xs font-mono">
+                    </div>
+                    <div>
+                        <label class="block text-[10px] text-indigo-300 font-bold mb-1" title="Bleibt intern auf dem Arbeitszeitkonto stehen (Standard: 30 h bei Angestellten)">Konto-Puffer (h)</label>
+                        <input id="emp-edit-ot-buffer" type="number" min="0" step="1" value="30" class="pro-input w-full px-2.5 py-1.5 rounded-lg text-xs font-mono">
                     </div>
                 </div>
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 p-2.5 rounded-xl bg-[#040c1b] border border-sky-400/25">
@@ -4975,7 +5087,7 @@
             <div class="p-3.5 rounded-xl bg-[#051024]/90 border border-sky-400/25 space-y-1.5 text-xs">
                 <div class="flex items-center justify-between gap-2">
                     <span class="text-sky-200/80">Installiert:</span>
-                    <span id="apk-modal-cur-ver" class="font-mono font-extrabold text-white">v2.58.67</span>
+                    <span id="apk-modal-cur-ver" class="font-mono font-extrabold text-white">v2.58.70</span>
                 </div>
                 <div class="flex items-center justify-between gap-2">
                     <span class="text-sky-200/80">Neu verfügbar:</span>
@@ -5412,8 +5524,8 @@
             });
         }
 
-        const APP_VERSION = '2.58.67';
-        const APP_VERSION_CODE = 25863;
+        const APP_VERSION = '2.58.70';
+        const APP_VERSION_CODE = 25870;
         const RED_LOGO_LIGHT_PNG = 'data:image/png;base64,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';
         const STORAGE_KEY = 'red_railtime_state_v1';
         const LIVE_SHIFT_BACKUP_KEY = 'red_railtime_live_backup_v1';
@@ -5448,9 +5560,9 @@
         };
 
         const DEFAULT_CONTRACTS = {
-            emp_dario: { monthlyTargetHours: 173.33, annualVacationDays: 30, initialHoursBalance: 0, targetMode: 'workdays', holidayState: 'NI', commuteDeductionEnabled: false },
-            emp_gilbert: { monthlyTargetHours: 173.33, annualVacationDays: 33, initialHoursBalance: 0, targetMode: 'workdays', holidayState: 'NI', activeFromMonth: '2027-01', commuteDeductionEnabled: true },
-            emp_florian: { monthlyTargetHours: 173.33, annualVacationDays: 30, initialHoursBalance: 0, targetMode: 'workdays', holidayState: 'NI', commuteDeductionEnabled: true }
+            emp_dario: { monthlyTargetHours: 173.33, annualVacationDays: 30, initialHoursBalance: 0, overtimeBufferHours: 0, targetMode: 'workdays', holidayState: 'NI', commuteDeductionEnabled: false },
+            emp_gilbert: { monthlyTargetHours: 173.33, annualVacationDays: 33, initialHoursBalance: 0, overtimeBufferHours: 30, targetMode: 'workdays', holidayState: 'NI', activeFromMonth: '2027-01', commuteDeductionEnabled: true },
+            emp_florian: { monthlyTargetHours: 173.33, annualVacationDays: 30, initialHoursBalance: 0, overtimeBufferHours: 30, targetMode: 'workdays', holidayState: 'NI', commuteDeductionEnabled: true }
         };
 
         const DEFAULT_COST_GLOBALS = {
@@ -19010,7 +19122,7 @@ ZWBS|Brest-Severny|Bf`;
             'hh-dradenau': 'AWHOD', 'dradenau': 'AWHOD', 'waltershof dradenau': 'AWHOD',
             'hh-sued': 'AHBS', 'hh-süd': 'AHBS', 'hamburg sued': 'AHBS', 'hamburg süd': 'AHBS', 'hamburg-sued': 'AHBS', 'hamburg-süd': 'AHBS',
             'hohe schaar': 'AHOS', 'hh hohe schaar': 'AHOS',
-            'alte süderelbe': 'AWHOS', 'alte suederelbe': 'AWHOS', 'kaiserhafen': 'HBHSK', 'nordhafen': 'HBHNH', 'inlandshafen': 'HBI', 'bremerhaven seehafen': 'HBHK', 'bremen gbf': 'HBR',
+            'alte süderelbe': 'AWHOS', 'alte suederelbe': 'AWHOS', 'kaiserhafen': 'HBHSK', 'nordhafen': 'HBHNH', 'inlandshafen': 'HBI', 'bremen gbf': 'HBR',
             'altona': 'AA', 'hh-altona': 'AA', 'hamburg altona': 'AA', 'hamburg hbf': 'AH',
             'maschen': 'AM', 'maschen rbf': 'AM', 'bremen': 'HB', 'bremen hbf': 'HB', 'bremen rbf': 'HBR', 'bremen inlandshafen': 'HBI',
             'bremerhaven': 'HBH', 'bremerhaven hbf': 'HBH', 'bremerhaven kaiserhafen': 'HBHSK', 'bremerhaven nordhafen': 'HBHNH', 'bremerhaven seehafen': 'HBHS',
@@ -20551,6 +20663,7 @@ ZWBS|Brest-Severny|Bf`;
                 { id: 'employee-filter-select', withAll: true, allLabel: '👥 Alle Mitarbeiter', def: isChef ? 'emp_dario' : (currentUser ? currentUser.id : 'emp_dario') },
                 { id: 'shift-employee-select', withAll: false, def: 'emp_dario' },
                 { id: 'vac-employee-select', withAll: false, def: 'emp_dario' },
+                { id: 'ot-employee-select', withAll: false, def: 'emp_dario' },
                 { id: 'quali-employee-select', withAll: false, def: isChef ? 'emp_dario' : (currentUser ? currentUser.id : 'emp_dario') },
                 { id: 'quali-filter-emp', withAll: true, allLabel: '👥 Alle Mitarbeiter', def: isChef ? 'ALL' : (currentUser ? currentUser.id : 'emp_dario') },
                 { id: 'qai-emp-select', withAll: false, def: 'emp_dario' },
@@ -20879,7 +20992,7 @@ ZWBS|Brest-Severny|Bf`;
             if (!Array.isArray(st.changeRequests)) st.changeRequests = [];
             if (!st.learningMemory || typeof st.learningMemory !== 'object') st.learningMemory = { customerDefaults: {}, stationAliases: {}, expenseVendors: {}, hotelByStation: {}, updatedAt: 0 };
             if (!st.activityUsageStats || typeof st.activityUsageStats !== 'object') st.activityUsageStats = {};
-            ['shifts', 'vacations', 'qualifications', 'expenses', 'employees', 'rates', 'changeRequests', 'logbookEntries'].forEach(k => {
+            ['shifts', 'vacations', 'overtimeRequests', 'qualifications', 'expenses', 'employees', 'rates', 'changeRequests', 'logbookEntries'].forEach(k => {
                 if (!st.deletedIds[k] || typeof st.deletedIds[k] !== 'object') st.deletedIds[k] = {};
             });
             if (!st.deletedRouteKeys || typeof st.deletedRouteKeys !== 'object') st.deletedRouteKeys = {};
@@ -20890,6 +21003,7 @@ ZWBS|Brest-Severny|Bf`;
             if (!st.deletedLocalKnowledgeIds || typeof st.deletedLocalKnowledgeIds !== 'object') st.deletedLocalKnowledgeIds = {};
             if (!Array.isArray(st.shifts)) st.shifts = toArraySafe(st.shifts).map(sanitizeShiftObject).filter(Boolean);
             if (!Array.isArray(st.vacations)) st.vacations = toArraySafe(st.vacations);
+            if (!Array.isArray(st.overtimeRequests)) st.overtimeRequests = toArraySafe(st.overtimeRequests);
             if (!Array.isArray(st.qualifications)) st.qualifications = toArraySafe(st.qualifications);
             if (!Array.isArray(st.expenses)) st.expenses = toArraySafe(st.expenses);
             if (!Array.isArray(st.logbookEntries)) st.logbookEntries = toArraySafe(st.logbookEntries);
@@ -20902,7 +21016,7 @@ ZWBS|Brest-Severny|Bf`;
         function pruneTombstones(st) {
             const cutoff = Date.now() - 90 * 24 * 60 * 60 * 1000;
             ensureSyncContainers(st);
-            ['shifts', 'vacations', 'qualifications', 'expenses', 'changeRequests', 'logbookEntries'].forEach(k => {
+            ['shifts', 'vacations', 'overtimeRequests', 'qualifications', 'expenses', 'changeRequests', 'logbookEntries'].forEach(k => {
                 Object.keys(st.deletedIds[k]).forEach(id => {
                     if ((Number(st.deletedIds[k][id]) || 0) < cutoff) delete st.deletedIds[k][id];
                 });
@@ -23024,7 +23138,7 @@ ZWBS|Brest-Severny|Bf`;
 
             // 2. Listen
             const rDel = (rem.deletedIds && typeof rem.deletedIds === 'object') ? rem.deletedIds : {};
-            ['shifts', 'vacations', 'qualifications', 'expenses', 'logbookEntries'].forEach(k => {
+            ['shifts', 'vacations', 'overtimeRequests', 'qualifications', 'expenses', 'logbookEntries'].forEach(k => {
                 const m = mergeCollectionById(localSt[k], rem[k], localSt.deletedIds[k], rDel[k], lParent, rParent);
                 localSt[k] = (k === 'shifts') ? m.mergedArr.map(sanitizeShiftObject).filter(Boolean) : m.mergedArr;
                 localSt.deletedIds[k] = m.mergedDel;
@@ -38687,6 +38801,9 @@ out center tags;`;
             const commuteDeductionEnabled = saved.commuteDeductionEnabled != null
                 ? Boolean(saved.commuteDeductionEnabled)
                 : Boolean(base.commuteDeductionEnabled);
+            const isChefEmp = Boolean(empId === 'emp_dario' || (EMPLOYEES[empId] && EMPLOYEES[empId].role === 'chef'));
+            const defaultBuf = (base.overtimeBufferHours != null) ? Number(base.overtimeBufferHours) : (isChefEmp ? 0 : 30);
+            const overtimeBufferHours = Math.max(0, Number(saved.overtimeBufferHours != null ? saved.overtimeBufferHours : defaultBuf) || 0);
             return {
                 monthlyTargetHours: monthlyH,
                 dailyTargetHours: dailyH,
@@ -38694,6 +38811,7 @@ out center tags;`;
                 holidayState,
                 activeFromMonth,
                 commuteDeductionEnabled,
+                overtimeBufferHours,
                 annualVacationDays: Number(saved.annualVacationDays ?? base.annualVacationDays) || 30,
                 initialHoursBalance: Number(saved.initialHoursBalance ?? base.initialHoursBalance) || 0,
                 vlActive: Boolean(saved.vlActive),
@@ -38817,6 +38935,15 @@ out center tags;`;
                 v && v.employeeId === empId && v.status === 'genehmigt' &&
                 v.startDate && v.endDate && v.endDate >= mStartIso && v.startDate <= mEndIso
             );
+            const delOtMap = (appState && appState.deletedIds && appState.deletedIds.overtimeRequests) || {};
+            const empOtAll = (appState.overtimeRequests || []).filter(o => o && o.id && !delOtMap[o.id] && o.employeeId === empId);
+            const approvedFzas = empOtAll.filter(o =>
+                o.kind === 'fza' && o.status === 'genehmigt' &&
+                o.startDate && o.endDate && o.endDate >= mStartIso && o.startDate <= mEndIso
+            );
+            const paidOutHours = Math.round(empOtAll
+                .filter(o => o.kind === 'payout' && o.status === 'genehmigt' && String(o.payoutMonth || '') === ym)
+                .reduce((a, o) => a + (Number(o.hours) || 0), 0) * 100) / 100;
             const sickEntries = (appState.sickDays || []).filter(x =>
                 x && x.employeeId === empId && x.startDate && x.endDate && x.endDate >= mStartIso && x.startDate <= mEndIso
             );
@@ -38826,6 +38953,7 @@ out center tags;`;
             let workdaysNet = 0;
             let vacDays = 0;
             let sickDays = 0;
+            let fzaDays = 0;
 
             for (let day = 1; day <= daysInMonth; day++) {
                 const dt = new Date(year, monthIdx, day);
@@ -38850,6 +38978,12 @@ out center tags;`;
                 if (vacHit) {
                     const isHalfVac = (vacHit.startDate === vacHit.endDate && Number(vacHit.days) > 0 && Number(vacHit.days) < 1);
                     vacDays += isHalfVac ? Number(vacHit.days) : 1;
+                    continue;
+                }
+                // Genehmigte Überstundenruhe (FZA): Soll bleibt bestehen, keine Gutschrift -> Konto sinkt exakt um Tages-Soll (kein Doppelabzug!)
+                const fzaHit = approvedFzas.find(o => o.startDate <= iso && o.endDate >= iso && !isAusNachtDateForEmployee(empId, iso));
+                if (fzaHit) {
+                    fzaDays += 1;
                 }
             }
 
@@ -38870,8 +39004,10 @@ out center tags;`;
             const plannedHours = round2(plannedShifts.reduce((a, s) => a + calcEmployeePayableHours(s), 0));
             const vacHours = round2(vacDays * dailyH);
             const sickHours = round2(sickDays * dailyH);
+            const fzaHours = round2(fzaDays * dailyH);
             const creditedHours = round2(workedHours + vacHours + sickHours);
-            const diffHours = round2(creditedHours - sollHours);
+            // Ausgezahlte Überstunden vom Arbeitszeitkonto abziehen (FZA baut sich automatisch über Ist=0 gegen Soll ab!)
+            const diffHours = round2(creditedHours - sollHours - paidOutHours);
 
             return {
                 empId, year, monthIdx, ym,
@@ -38890,6 +39026,9 @@ out center tags;`;
                 vacHours,
                 sickDays: round2(sickDays),
                 sickHours,
+                fzaDays: round2(fzaDays),
+                fzaHours,
+                paidOutHours,
                 creditedHours,
                 diffHours
             };
@@ -38933,9 +39072,13 @@ out center tags;`;
                 let guard = 0;
                 while (sy < year && guard < 120) {
                     const iterYm = `${sy}-${String(sm + 1).padStart(2, '0')}`;
-                    if (iterYm <= todayYm) {
+                    if (iterYm < todayYm) {
                         const prevRow = calcEmployeeMonthHoursAccount(empId, sy, sm);
                         carryOverBeforeYear = round2(carryOverBeforeYear + prevRow.diffHours);
+                    } else if (iterYm === todayYm) {
+                        const prevRow = calcEmployeeMonthHoursAccount(empId, sy, sm);
+                        const ongoingEffPrev = round2(Math.max(-(prevRow.fzaHours || 0), round2(prevRow.creditedHours - prevRow.sollHours)) - (prevRow.paidOutHours || 0));
+                        carryOverBeforeYear = round2(carryOverBeforeYear + ongoingEffPrev);
                     }
                     sm++;
                     if (sm >= 12) { sm = 0; sy++; }
@@ -38945,7 +39088,7 @@ out center tags;`;
 
             let runningSaldo = carryOverBeforeYear;
             let completedSaldo = carryOverBeforeYear;
-            let sumSoll = 0, sumWorked = 0, sumVacDays = 0, sumVacHours = 0, sumSickDays = 0, sumSickHours = 0, sumCredited = 0, sumDiff = 0;
+            let sumSoll = 0, sumWorked = 0, sumVacDays = 0, sumVacHours = 0, sumSickDays = 0, sumSickHours = 0, sumFzaDays = 0, sumFzaHours = 0, sumPaidOutHours = 0, sumCredited = 0, sumDiff = 0;
             let activeMonthCount = 0;
             let completedMonthCount = 0;
             const months = [];
@@ -38957,17 +39100,27 @@ out center tags;`;
                 const isOngoing = Boolean(row.ym === todayYm);
                 const countsInSaldo = !isBeforeStart && !isFuture;
                 const countsInCompleted = !isBeforeStart && row.ym < todayYm;
+                // Laufender Monat: noch nicht gearbeitete Resttage erzeugen KEINE künstlichen Minusstunden!
+                // Erst zum Monatsende wird ein echtes Monatsminus verbucht; Plusstunden über Soll, genehmigte Auszahlungen & FZA wirken sofort.
+                const effectiveDiff = countsInCompleted
+                    ? row.diffHours
+                    : (countsInSaldo && isOngoing
+                        ? round2(Math.max(-(row.fzaHours || 0), round2(row.creditedHours - row.sollHours)) - (row.paidOutHours || 0))
+                        : 0);
 
                 if (countsInSaldo) {
-                    runningSaldo = round2(runningSaldo + row.diffHours);
+                    runningSaldo = round2(runningSaldo + effectiveDiff);
                     sumSoll = round2(sumSoll + row.sollHours);
                     sumWorked = round2(sumWorked + row.workedHours);
                     sumVacDays = round2(sumVacDays + row.vacDays);
                     sumVacHours = round2(sumVacHours + row.vacHours);
                     sumSickDays = round2(sumSickDays + row.sickDays);
                     sumSickHours = round2(sumSickHours + row.sickHours);
+                    sumFzaDays = round2(sumFzaDays + (row.fzaDays || 0));
+                    sumFzaHours = round2(sumFzaHours + (row.fzaHours || 0));
+                    sumPaidOutHours = round2(sumPaidOutHours + (row.paidOutHours || 0));
                     sumCredited = round2(sumCredited + row.creditedHours);
-                    sumDiff = round2(sumDiff + row.diffHours);
+                    sumDiff = round2(sumDiff + effectiveDiff);
                     activeMonthCount++;
                 }
                 if (countsInCompleted) {
@@ -38981,14 +39134,15 @@ out center tags;`;
                     isOngoing,
                     countsInSaldo,
                     countsInCompleted,
+                    effectiveDiff,
                     runningSaldo: countsInSaldo ? runningSaldo : null
                 }));
             }
 
-            // § 3 ArbZG 6-Monats-Ausgleichshinweis auf Basis der letzten abgeschlossenen/aktiven Monate
+            // § 3 ArbZG 6-Monats-Ausgleichshinweis auf Basis der abgeschlossenen Monate & echten effektiven Differenzen
             const countedRows = months.filter(r => r.countsInSaldo);
             const recent6 = countedRows.slice(-6);
-            const recent6Diff = round2(recent6.reduce((a, r) => a + r.diffHours, 0));
+            const recent6Diff = round2(recent6.reduce((a, r) => a + (r.effectiveDiff || 0), 0));
             const effectiveRefSaldo = completedMonthCount > 0 ? completedSaldo : runningSaldo;
             let arbzgHint = '✅ Im gesetzlichen Rahmen (6-Monats-Ausgleich nach § 3 ArbZG im Blick).';
             let arbzgLevel = 'ok';
@@ -39008,7 +39162,7 @@ out center tags;`;
                 completedSaldo,
                 completedMonthCount,
                 activeMonthCount,
-                sumSoll, sumWorked, sumVacDays, sumVacHours, sumSickDays, sumSickHours, sumCredited, sumDiff,
+                sumSoll, sumWorked, sumVacDays, sumVacHours, sumSickDays, sumSickHours, sumFzaDays, sumFzaHours, sumPaidOutHours, sumCredited, sumDiff,
                 arbzgHint, arbzgLevel,
                 months
             };
@@ -39099,6 +39253,110 @@ out center tags;`;
             });
         }
 
+        function getOvertimeRestForDate(isoDate, empFilter) {
+            const effFilter = isChefRole() ? empFilter : (currentUser ? currentUser.id : '__none__');
+            const delOt = (appState && appState.deletedIds && appState.deletedIds.overtimeRequests) || {};
+            return (appState.overtimeRequests || []).filter(o => {
+                if (!o || !o.id || delOt[o.id]) return false;
+                if (o.kind !== 'fza' || o.status === 'abgelehnt') return false;
+                if (!matchesEmployeeFilter(o.employeeId, effFilter)) return false;
+                if (!o.startDate || !o.endDate || o.startDate > isoDate || o.endDate < isoDate) return false;
+                if (isAusNachtDateForEmployee(o.employeeId, isoDate)) return false;
+                return true;
+            });
+        }
+
+        function calcOvertimeFzaWorkdays(empId, startIso, endIso) {
+            const c = getEmployeeContract(empId);
+            const validDates = [];
+            const ausNachtDates = [];
+            const holidayDates = [];
+            if (!startIso || !endIso || endIso < startIso) {
+                return { days: 0, hours: 0, validDates, ausNachtDates, holidayDates, dailyH: c.dailyTargetHours || 8 };
+            }
+            const cur = new Date(startIso + 'T12:00:00');
+            const end = new Date(endIso + 'T12:00:00');
+            const holCache = {};
+            let guard = 0;
+            while (cur <= end && guard < 120) {
+                const wd = cur.getDay();
+                if (wd !== 0 && wd !== 6) {
+                    const yr = cur.getFullYear();
+                    const iso = `${yr}-${String(cur.getMonth() + 1).padStart(2, '0')}-${String(cur.getDate()).padStart(2, '0')}`;
+                    if (!holCache[yr]) holCache[yr] = (typeof getGermanHolidaysSet === 'function') ? getGermanHolidaysSet(yr, c.holidayState || 'NI') : new Set();
+                    if (holCache[yr].has(iso)) {
+                        holidayDates.push(iso);
+                    } else if (isAusNachtDateForEmployee(empId, iso)) {
+                        ausNachtDates.push(iso);
+                    } else {
+                        validDates.push(iso);
+                    }
+                }
+                cur.setDate(cur.getDate() + 1);
+                guard++;
+            }
+            const dailyH = c.dailyTargetHours || 8;
+            return {
+                days: validDates.length,
+                hours: Math.round(validDates.length * dailyH * 100) / 100,
+                validDates,
+                ausNachtDates,
+                holidayDates,
+                dailyH
+            };
+        }
+
+        function calcEmployeeOvertimeAvailability(empId, refYearOpt) {
+            const round2 = v => Math.round((Number(v) || 0) * 100) / 100;
+            const c = getEmployeeContract(empId);
+            const today = todayIso();
+            const todayYr = Number(today.slice(0, 4)) || new Date().getFullYear();
+            const todayYm = today.slice(0, 7);
+            const refYear = Number(refYearOpt) || todayYr;
+            const accNow = calcEmployeeAnnualHoursAccount(empId, refYear);
+            const totalSaldo = round2(accNow.runningSaldo || 0);
+            const bufferHours = Math.max(0, Number(c.overtimeBufferHours) || 0);
+
+            const delOt = (appState && appState.deletedIds && appState.deletedIds.overtimeRequests) || {};
+            const myReqs = (appState.overtimeRequests || []).filter(o => o && o.id && !delOt[o.id] && o.employeeId === empId);
+
+            let pendingHours = 0;
+            let futureApprovedHours = 0;
+            myReqs.forEach(o => {
+                if (o.status === 'beantragt') {
+                    pendingHours = round2(pendingHours + (Number(o.hours) || 0));
+                } else if (o.status === 'genehmigt') {
+                    if (o.kind === 'payout' && String(o.payoutMonth || '') > todayYm) {
+                        futureApprovedHours = round2(futureApprovedHours + (Number(o.hours) || 0));
+                    } else if (o.kind === 'fza' && o.endDate && o.endDate > today) {
+                        const nextMonthStart = (() => {
+                            const y = Number(todayYm.slice(0, 4));
+                            const m = Number(todayYm.slice(5, 7));
+                            const ny = m === 12 ? y + 1 : y;
+                            const nm = m === 12 ? 1 : m + 1;
+                            return `${ny}-${String(nm).padStart(2, '0')}-01`;
+                        })();
+                        if (o.endDate >= nextMonthStart) {
+                            const effStart = o.startDate > nextMonthStart ? o.startDate : nextMonthStart;
+                            const futInfo = calcOvertimeFzaWorkdays(empId, effStart, o.endDate);
+                            futureApprovedHours = round2(futureApprovedHours + futInfo.hours);
+                        }
+                    }
+                }
+            });
+
+            const availableHours = Math.max(0, round2(totalSaldo - bufferHours - pendingHours - futureApprovedHours));
+            return {
+                empId,
+                totalSaldo,
+                bufferHours,
+                pendingHours,
+                futureApprovedHours,
+                availableHours,
+                dailyHours: c.dailyTargetHours || 8
+            };
+        }
+
         function jumpCalendarToMonthIdx(mIdx) {
             const idx = Math.max(0, Math.min(11, parseInt(mIdx, 10) || 0));
             currentViewMonth = idx;
@@ -39110,13 +39368,13 @@ out center tags;`;
             const emp = EMPLOYEES[empId] || { name: empId };
             const acc = calcEmployeeAnnualHoursAccount(empId, currentViewYear);
             const c = acc.contract;
-            let csv = '\uFEFFMitarbeiter;Jahr;Monat;Status;Arbeitstage_Netto;Feiertage_MoFr;Soll_Std;Dienst_Ist_Std;Urlaub_Tage;Urlaub_Std;Krank_Tage;Krank_Std;Anrechenbar_Gesamt_Std;Monats_Diff_Std;Laufender_Saldo_Std\n';
-            csv += `"${(emp.name || '').replace(/"/g, '""')}";${currentViewYear};"Übertrag Vorjahr";"Vortrag";0;0;0,00;0,00;0,00;0,00;0,00;0,00;0,00;0,00;${fmtNum(acc.carryOverBeforeYear)}\n`;
+            let csv = '\uFEFFMitarbeiter;Jahr;Monat;Status;Arbeitstage_Netto;Feiertage_MoFr;Soll_Std;Dienst_Ist_Std;Urlaub_Tage;Urlaub_Std;Krank_Tage;Krank_Std;FZA_Tage;Auszahlung_Std;Anrechenbar_Gesamt_Std;Monats_Diff_Std;Laufender_Saldo_Std\n';
+            csv += `"${(emp.name || '').replace(/"/g, '""')}";${currentViewYear};"Übertrag Vorjahr";"Vortrag";0;0;0,00;0,00;0,00;0,00;0,00;0,00;0,00;0,00;0,00;0,00;${fmtNum(acc.carryOverBeforeYear)}\n`;
             acc.months.forEach(r => {
                 const st = r.isBeforeStart ? 'Vor Eintritt' : (r.isFuture ? 'Vorschau' : (r.isOngoing ? 'Laufender Monat' : 'Abgeschlossen'));
-                csv += `"${(emp.name || '').replace(/"/g, '""')}";${currentViewYear};"${MONTH_NAMES[r.monthIdx]}";"${st}";${r.workdaysNet};${r.holidayWeekdays};${fmtNum(r.sollHours)};${fmtNum(r.workedHours)};${fmtNum(r.vacDays)};${fmtNum(r.vacHours)};${fmtNum(r.sickDays)};${fmtNum(r.sickHours)};${fmtNum(r.creditedHours)};${r.countsInSaldo ? fmtNum(r.diffHours) : ''};${r.runningSaldo != null ? fmtNum(r.runningSaldo) : ''}\n`;
+                csv += `"${(emp.name || '').replace(/"/g, '""')}";${currentViewYear};"${MONTH_NAMES[r.monthIdx]}";"${st}";${r.workdaysNet};${r.holidayWeekdays};${fmtNum(r.sollHours)};${fmtNum(r.workedHours)};${fmtNum(r.vacDays)};${fmtNum(r.vacHours)};${fmtNum(r.sickDays)};${fmtNum(r.sickHours)};${fmtNum(r.fzaDays || 0)};${fmtNum(r.paidOutHours || 0)};${fmtNum(r.creditedHours)};${r.countsInSaldo ? fmtNum(r.effectiveDiff) : ''};${r.runningSaldo != null ? fmtNum(r.runningSaldo) : ''}\n`;
             });
-            csv += `"${(emp.name || '').replace(/"/g, '""')}";${currentViewYear};"GESAMT ${currentViewYear}";"${c.targetMode === 'fixed' ? 'Pauschal' : 'Arbeitstage ' + c.holidayState}";; ;${fmtNum(acc.sumSoll)};${fmtNum(acc.sumWorked)};${fmtNum(acc.sumVacDays)};${fmtNum(acc.sumVacHours)};${fmtNum(acc.sumSickDays)};${fmtNum(acc.sumSickHours)};${fmtNum(acc.sumCredited)};${fmtNum(acc.sumDiff)};${fmtNum(acc.runningSaldo)}\n`;
+            csv += `"${(emp.name || '').replace(/"/g, '""')}";${currentViewYear};"GESAMT ${currentViewYear}";"${c.targetMode === 'fixed' ? 'Pauschal' : 'Arbeitstage ' + c.holidayState}";; ;${fmtNum(acc.sumSoll)};${fmtNum(acc.sumWorked)};${fmtNum(acc.sumVacDays)};${fmtNum(acc.sumVacHours)};${fmtNum(acc.sumSickDays)};${fmtNum(acc.sumSickHours)};${fmtNum(acc.sumFzaDays || 0)};${fmtNum(acc.sumPaidOutHours || 0)};${fmtNum(acc.sumCredited)};${fmtNum(acc.sumDiff)};${fmtNum(acc.runningSaldo)}\n`;
             const safeName = (emp.name || 'Mitarbeiter').replace(/[^a-zA-Z0-9_-]+/g, '_');
             saveOrDownloadFile(`RED_Stundenkonto_${safeName}_${currentViewYear}.csv`, 'text/csv;charset=utf-8;', csv, 'download')
                 .then(i => showToast(i && i.native ? `📊 Jahres-Stundenkonto in ${i.location}` : '📊 Jahres-Stundenkonto (CSV) heruntergeladen!', 'success'));
@@ -39202,8 +39460,14 @@ out center tags;`;
                 doc.text(sanitizePdfText(r.sickDays > 0 ? `${fmtNum(r.sickDays)} T. (${fmtNum(r.sickHours)}h)` : '–'), cols[5].x, y + 4.9, { align: 'right' });
                 doc.text(sanitizePdfText(r.countsInSaldo ? fmtNum(r.creditedHours) : '–'), cols[6].x, y + 4.9, { align: 'right' });
                 if (r.countsInSaldo) {
-                    if (r.diffHours >= 0) doc.setTextColor(21, 128, 61); else doc.setTextColor(180, 83, 9);
-                    doc.text(sanitizePdfText(`${r.diffHours >= 0 ? '+' : ''}${fmtNum(r.diffHours)} h`), cols[7].x, y + 4.9, { align: 'right' });
+                    const pdfDiffVal = r.effectiveDiff;
+                    if (r.isOngoing && Math.abs(pdfDiffVal) < 0.005) {
+                        doc.setTextColor(71, 85, 105);
+                        doc.text('läuft', cols[7].x, y + 4.9, { align: 'right' });
+                    } else {
+                        if (pdfDiffVal >= 0) doc.setTextColor(21, 128, 61); else doc.setTextColor(180, 83, 9);
+                        doc.text(sanitizePdfText(`${pdfDiffVal >= 0 ? '+' : ''}${fmtNum(pdfDiffVal)} h`), cols[7].x, y + 4.9, { align: 'right' });
+                    }
                     if (r.runningSaldo >= 0) doc.setTextColor(21, 128, 61); else doc.setTextColor(185, 28, 28);
                     doc.setFont('helvetica', 'bold');
                     doc.text(sanitizePdfText(`${r.runningSaldo >= 0 ? '+' : ''}${fmtNum(r.runningSaldo)} h`), cols[8].x, y + 4.9, { align: 'right' });
@@ -39227,7 +39491,10 @@ out center tags;`;
             y += 12;
 
             doc.setFont('helvetica', 'normal'); doc.setFontSize(7.6); doc.setTextColor(71, 85, 105);
-            doc.text(sanitizePdfText('Rechtliche Grundlage: Monats-Soll nach Werktagen Mo–Fr abzgl. gesetzlicher Feiertage (§ 2 EFZG). Urlaub (§ 1, § 3 BUrlG) und Krankheit (§ 3 EFZG) werden mit dem Tages-Soll gutgeschrieben. Ausgleichszeitraum: 6 Monate (§ 3 ArbZG).'), ML, y);
+            const otSummaryPdf = (acc.sumPaidOutHours > 0 || acc.sumFzaDays > 0)
+                ? ` · Genehmigt in ${currentViewYear}: ${acc.sumPaidOutHours > 0 ? fmtNum(acc.sumPaidOutHours) + ' h Auszahlung' : ''}${acc.sumPaidOutHours > 0 && acc.sumFzaDays > 0 ? ', ' : ''}${acc.sumFzaDays > 0 ? fmtNum(acc.sumFzaDays) + ' Tag(e) Überstundenruhe' : ''}.`
+                : '';
+            doc.text(sanitizePdfText('Rechtliche Grundlage: Monats-Soll nach Werktagen Mo–Fr abzgl. gesetzlicher Feiertage (§ 2 EFZG). Urlaub (§ 1, § 3 BUrlG) und Krankheit (§ 3 EFZG) werden mit dem Tages-Soll gutgeschrieben.' + otSummaryPdf), ML, y);
             y += 14;
             doc.setDrawColor(148, 163, 184); doc.setLineWidth(0.25);
             doc.line(ML, y, ML + 80, y);
@@ -39313,18 +39580,40 @@ out center tags;`;
                 }
             }
             if (mDiffEl) {
-                if (mAcc.isBeforeStart) {
+                if (mAcc.isBeforeStart || mAcc.isFuture) {
                     mDiffEl.textContent = '–';
                     mDiffEl.className = 'font-mono text-sm sm:text-base font-extrabold mt-0.5 text-slate-400';
+                } else if (mAcc.isOngoing) {
+                    const effM = mAcc.effectiveDiff || 0;
+                    if (Math.abs(effM) > 0.005) {
+                        mDiffEl.textContent = `${effM >= 0 ? '+' : ''}${fmtNum(effM)} h`;
+                        mDiffEl.className = `font-mono text-sm sm:text-base font-extrabold mt-0.5 ${effM >= 0 ? 'text-emerald-300' : 'text-amber-300'}`;
+                    } else {
+                        mDiffEl.textContent = '0,00 h (läuft)';
+                        mDiffEl.className = 'font-mono text-sm sm:text-base font-extrabold mt-0.5 text-sky-300';
+                    }
                 } else {
                     mDiffEl.textContent = `${monthDiff >= 0 ? '+' : ''}${fmtNum(monthDiff)} h`;
                     mDiffEl.className = `font-mono text-sm sm:text-base font-extrabold mt-0.5 ${monthDiff >= 0 ? 'text-emerald-300' : 'text-amber-300'}`;
                 }
             }
+            const otAvail = calcEmployeeOvertimeAvailability(empId, currentViewYear);
             if (totEl) {
-                const showPrevNote = annualAcc.completedMonthCount > 0 && annualAcc.months.some(r => r.isOngoing && r.countsInSaldo);
+                const showPrevNote = annualAcc.completedMonthCount > 0 && Math.abs(totalBalance - completedBalance) > 0.005;
                 totEl.textContent = `${totalBalance >= 0 ? '+' : ''}${fmtNum(totalBalance)} h${showPrevNote ? ` (Vorm.: ${completedBalance >= 0 ? '+' : ''}${fmtNum(completedBalance)} h)` : ''}`;
                 totEl.className = `font-mono ${totalBalance >= 0 ? 'text-emerald-300' : 'text-rose-300'}`;
+            }
+            const availEl = document.getElementById('hc-available-overtime');
+            const availLineEl = document.getElementById('hc-available-overtime-line');
+            if (availEl) {
+                availEl.textContent = `${fmtNum(otAvail.availableHours)} h`;
+                availEl.className = `font-mono ${otAvail.availableHours > 0 ? 'text-emerald-300' : 'text-slate-400'}`;
+            }
+            if (availLineEl) {
+                // Für Angestellte bewusst schlicht & ohne Puffer-Belehrung; nur Chef sieht optional den Tooltip
+                availLineEl.title = isChefRole() && otAvail.bufferHours > 0
+                    ? `Interner Konto-Puffer: ${fmtNum(otAvail.bufferHours)} h${otAvail.pendingHours > 0 ? ' · Offen beantragt: ' + fmtNum(otAvail.pendingHours) + ' h' : ''}`
+                    : 'Frei verfügbar für Auszahlung oder Überstundenruhe';
             }
 
             // Jahres-Stundenkonto (Jan–Dez) rendern
@@ -39346,7 +39635,9 @@ out center tags;`;
                         : (r.isOngoing ? '<span class="text-[9px] px-1 py-0.2 rounded bg-sky-900/90 text-sky-200 ml-1">läuft</span>'
                         : (r.isFuture ? '<span class="text-[9px] text-slate-400 ml-1">Vorschau</span>' : ''));
                     const diffHtml = r.countsInSaldo
-                        ? `<span class="font-bold ${r.diffHours >= 0 ? 'text-emerald-300' : 'text-amber-300'}">${r.diffHours >= 0 ? '+' : ''}${fmtNum(r.diffHours)}</span>`
+                        ? (r.isOngoing && Math.abs(r.effectiveDiff || 0) < 0.005
+                            ? '<span class="text-sky-300/80">läuft</span>'
+                            : `<span class="font-bold ${(r.effectiveDiff || 0) >= 0 ? 'text-emerald-300' : 'text-amber-300'}">${(r.effectiveDiff || 0) >= 0 ? '+' : ''}${fmtNum(r.effectiveDiff || 0)}</span>`)
                         : '<span class="text-slate-500">–</span>';
                     const saldoHtml = r.runningSaldo != null
                         ? `<strong class="${r.runningSaldo >= 0 ? 'text-emerald-300' : 'text-rose-300'}">${r.runningSaldo >= 0 ? '+' : ''}${fmtNum(r.runningSaldo)}</strong>`
@@ -39358,6 +39649,7 @@ out center tags;`;
                         <td class="py-1.5 px-1.5 text-right font-mono text-white whitespace-nowrap">${r.countsInSaldo ? fmtNum(r.workedHours) : '–'}</td>
                         <td class="py-1.5 px-1.5 text-right font-mono text-emerald-200 whitespace-nowrap">${r.vacHours > 0 ? fmtNum(r.vacHours) + 'h' : '–'}</td>
                         <td class="py-1.5 px-1.5 text-right font-mono text-rose-200 whitespace-nowrap">${r.sickHours > 0 ? fmtNum(r.sickHours) + 'h' : '–'}</td>
+                        <td class="py-1.5 px-1.5 text-right font-mono text-indigo-200 whitespace-nowrap">${[(r.paidOutHours > 0 ? '−' + fmtNum(r.paidOutHours) + 'h' : ''), (r.fzaDays > 0 ? fmtNum(r.fzaDays) + 'T' : '')].filter(Boolean).join(' · ') || '–'}</td>
                         <td class="py-1.5 px-1.5 text-right font-mono whitespace-nowrap">${diffHtml}</td>
                         <td class="py-1.5 px-2 text-right font-mono whitespace-nowrap">${saldoHtml}</td>
                     </tr>`;
@@ -39378,13 +39670,14 @@ out center tags;`;
                                     <th class="py-1.5 px-1.5 text-right">Dienst</th>
                                     <th class="py-1.5 px-1.5 text-right">Urlaub</th>
                                     <th class="py-1.5 px-1.5 text-right">Krank</th>
+                                    <th class="py-1.5 px-1.5 text-right">Ausz./FZA</th>
                                     <th class="py-1.5 px-1.5 text-right">Diff.</th>
                                     <th class="py-1.5 px-2 text-right">Saldo</th>
                                 </tr>
                             </thead>
                             <tbody>
                                 <tr class="bg-slate-900/60 border-b border-sky-400/15 text-[10px] text-sky-200">
-                                    <td colspan="7" class="py-1.5 px-2 font-bold">↩️ Übertrag vor ${currentViewYear} (Startsaldo${annualAcc.startYm ? ' · aktiv ab ' + escapeHtml(annualAcc.startYm) : ''})</td>
+                                    <td colspan="8" class="py-1.5 px-2 font-bold">↩️ Übertrag vor ${currentViewYear} (Startsaldo${annualAcc.startYm ? ' · aktiv ab ' + escapeHtml(annualAcc.startYm) : ''})</td>
                                     <td class="py-1.5 px-2 text-right font-mono font-extrabold ${annualAcc.carryOverBeforeYear >= 0 ? 'text-emerald-300' : 'text-rose-300'}">${annualAcc.carryOverBeforeYear >= 0 ? '+' : ''}${fmtNum(annualAcc.carryOverBeforeYear)}</td>
                                 </tr>
                                 ${rowsHtml}
@@ -39397,13 +39690,14 @@ out center tags;`;
                                     <td class="py-2 px-1.5 text-right font-mono">${fmtNum(annualAcc.sumWorked)}</td>
                                     <td class="py-2 px-1.5 text-right font-mono text-emerald-300">${fmtNum(annualAcc.sumVacHours)}h</td>
                                     <td class="py-2 px-1.5 text-right font-mono text-rose-300">${fmtNum(annualAcc.sumSickHours)}h</td>
+                                    <td class="py-2 px-1.5 text-right font-mono text-indigo-200">${[(annualAcc.sumPaidOutHours > 0 ? '−' + fmtNum(annualAcc.sumPaidOutHours) + 'h' : ''), (annualAcc.sumFzaDays > 0 ? fmtNum(annualAcc.sumFzaDays) + 'T' : '')].filter(Boolean).join(' · ') || '–'}</td>
                                     <td class="py-2 px-1.5 text-right font-mono ${annualAcc.sumDiff >= 0 ? 'text-emerald-300' : 'text-amber-300'}">${annualAcc.sumDiff >= 0 ? '+' : ''}${fmtNum(annualAcc.sumDiff)}</td>
                                     <td class="py-2 px-2 text-right font-mono ${totalBalance >= 0 ? 'text-emerald-300' : 'text-rose-300'}">${totalBalance >= 0 ? '+' : ''}${fmtNum(totalBalance)}</td>
                                 </tr>
                             </tfoot>
                         </table>
                     </div>
-                    <div class="text-[10px] text-sky-300/70">💡 Tipp: Auf eine Monatszeile tippen springt direkt in diesen Monat · Urlaub &amp; Krankheit (Mo–Fr ohne Feiertage) werden automatisch mit ${fmtNum(contract.dailyTargetHours)} h/Tag gutgeschrieben.</div>`;
+                    <div class="text-[10px] text-sky-300/70">💡 Laufender Monat erzeugt keine fiktiven Minusstunden – erst zum Monatsende wird ein echtes Monatsminus gebucht (Plusstunden über Soll &amp; Auszahlungen wirken sofort).</div>`;
             }
 
             const gSfn = getCostGlobals();
@@ -39456,13 +39750,17 @@ out center tags;`;
             if (vRemEl) vRemEl.textContent = `${remainingDays.toLocaleString('de-DE')} Tage`;
             if (vDetEl) vDetEl.textContent = `${approvedDays} genehmigt · ${pendingDays} beantragt`;
 
-            // Chef-Badge für offene Anträge
+            // Chef-Badge & Global-Banner für offene Urlaubs- UND Überstunden-Anträge
             const isChef = isChefRole();
-            const allPending = (appState.vacations || []).filter(v => v.status === 'beantragt');
+            const delOtUi = (appState && appState.deletedIds && appState.deletedIds.overtimeRequests) || {};
+            const allOtReqs = (appState.overtimeRequests || []).filter(o => o && o.id && !delOtUi[o.id]);
+            const allPendingVacs = (appState.vacations || []).filter(v => v && v.status === 'beantragt');
+            const allPendingOts = allOtReqs.filter(o => o.status === 'beantragt');
+            const totalPendingCount = allPendingVacs.length + allPendingOts.length;
             const badge = document.getElementById('chef-pending-vac-badge');
             if (badge) {
-                if (isChef && allPending.length > 0) {
-                    badge.textContent = `⏳ ${allPending.length} offene Urlaubsanträge`;
+                if (isChef && totalPendingCount > 0) {
+                    badge.textContent = `⏳ ${totalPendingCount} offene Anträge`;
                     badge.classList.remove('hidden');
                 } else {
                     badge.classList.add('hidden');
@@ -39470,29 +39768,92 @@ out center tags;`;
             }
             const navCalBadge = document.getElementById('nav-cal-pending-badge');
             if (navCalBadge) {
-                const showVac = isChef && allPending.length > 0;
-                navCalBadge.textContent = String(allPending.length);
-                navCalBadge.classList.toggle('hidden', !showVac);
+                const showPending = isChef && totalPendingCount > 0;
+                navCalBadge.textContent = String(totalPendingCount);
+                navCalBadge.classList.toggle('hidden', !showPending);
             }
             const globalVacBanner = document.getElementById('chef-global-pending-vac-banner');
             if (globalVacBanner) {
-                if (isChef && allPending.length > 0) {
+                if (isChef && totalPendingCount > 0) {
                     const gTitle = document.getElementById('chef-global-vac-title');
                     const gSub = document.getElementById('chef-global-vac-sub');
-                    const firstV = allPending[0];
-                    const firstName = (EMPLOYEES[firstV.employeeId] && EMPLOYEES[firstV.employeeId].name) || firstV.employeeId || 'Mitarbeiter';
                     if (gTitle) {
-                        gTitle.textContent = allPending.length === 1
-                            ? `🏖️ 1 offener Urlaubsantrag wartet auf Genehmigung`
-                            : `🏖️ ${allPending.length} offene Urlaubsanträge warten auf Genehmigung`;
+                        gTitle.textContent = totalPendingCount === 1
+                            ? (allPendingVacs.length ? '🏖️ 1 offener Urlaubsantrag wartet auf Genehmigung' : '⚖️ 1 offener Überstunden-Antrag wartet auf Genehmigung')
+                            : `⏳ ${totalPendingCount} offene Anträge warten auf Genehmigung`;
                     }
                     if (gSub) {
-                        const extraTxt = allPending.length > 1 ? ` (+${allPending.length - 1} weitere)` : '';
-                        gSub.textContent = `${firstName}: ${fmtDateDE(firstV.startDate)} – ${fmtDateDE(firstV.endDate)} (${firstV.days} T.)${extraTxt}`;
+                        const extraTxt = totalPendingCount > 1 ? ` (+${totalPendingCount - 1} weitere)` : '';
+                        if (allPendingVacs.length) {
+                            const firstV = allPendingVacs[0];
+                            const firstName = (EMPLOYEES[firstV.employeeId] && EMPLOYEES[firstV.employeeId].name) || firstV.employeeId || 'Mitarbeiter';
+                            gSub.textContent = `${firstName}: Urlaub ${fmtDateDE(firstV.startDate)} – ${fmtDateDE(firstV.endDate)} (${firstV.days} T.)${extraTxt}`;
+                        } else {
+                            const firstO = allPendingOts[0];
+                            const firstName = (EMPLOYEES[firstO.employeeId] && EMPLOYEES[firstO.employeeId].name) || firstO.employeeId || 'Mitarbeiter';
+                            const descO = firstO.kind === 'payout'
+                                ? `Auszahlung ${fmtNum(firstO.hours)} h (${firstO.payoutMonth || ''})`
+                                : `Überstundenruhe ${fmtDateDE(firstO.startDate)} – ${fmtDateDE(firstO.endDate)} (${firstO.days} T.)`;
+                            gSub.textContent = `${firstName}: ${descO}${extraTxt}`;
+                        }
                     }
                     globalVacBanner.classList.remove('hidden');
                 } else {
                     globalVacBanner.classList.add('hidden');
+                }
+            }
+
+            // Überstunden-Anträge (Auszahlung & Überstundenruhe) sauber rendern
+            const otBox = document.getElementById('overtime-requests-box');
+            if (otBox) {
+                const visibleOts = allOtReqs
+                    .filter(o => isChef || o.employeeId === (currentUser && currentUser.id))
+                    .slice()
+                    .sort((a, b) => {
+                        if (a.status === 'beantragt' && b.status !== 'beantragt') return -1;
+                        if (b.status === 'beantragt' && a.status !== 'beantragt') return 1;
+                        return Number(b.updatedAt || 0) - Number(a.updatedAt || 0);
+                    });
+                if (!visibleOts.length) {
+                    otBox.innerHTML = '';
+                    otBox.classList.add('hidden');
+                } else {
+                    otBox.classList.remove('hidden');
+                    otBox.innerHTML = `<div class="text-[11px] font-extrabold text-indigo-200 mb-1">${isChef ? '⚖️ Überstunden-Anträge (Auszahlung &amp; Überstundenruhe)' : '⚖️ Meine Überstunden-Anträge'}</div>` +
+                        visibleOts.slice(0, 12).map(o => {
+                            const eName = (EMPLOYEES[o.employeeId] && EMPLOYEES[o.employeeId].name) || '';
+                            const isPayout = o.kind === 'payout';
+                            const kindPill = isPayout
+                                ? '<span class="px-2 py-0.5 rounded-full bg-indigo-950/90 border border-indigo-400/45 text-indigo-200 text-[10px] font-extrabold">💶 Auszahlung</span>'
+                                : '<span class="px-2 py-0.5 rounded-full bg-cyan-950/90 border border-cyan-400/45 text-cyan-200 text-[10px] font-extrabold">💤 Überstundenruhe</span>';
+                            const stBadge = o.status === 'genehmigt'
+                                ? '<span class="px-2 py-0.5 rounded-full bg-emerald-900/80 border border-emerald-400/40 text-emerald-200 text-[10px] font-bold">✅ Genehmigt</span>'
+                                : (o.status === 'abgelehnt'
+                                    ? '<span class="px-2 py-0.5 rounded-full bg-red-950/80 border border-red-400/40 text-red-200 text-[10px] font-bold">❌ Abgelehnt</span>'
+                                    : '<span class="px-2 py-0.5 rounded-full bg-amber-900/80 border border-amber-400/40 text-amber-200 text-[10px] font-bold">⏳ Beantragt</span>');
+                            const detailLine = isPayout
+                                ? `${fmtNum(o.hours)} h · Abrechnung ${escapeHtml(o.payoutMonth || '')}`
+                                : `${fmtDateDE(o.startDate)} – ${fmtDateDE(o.endDate)} (${o.days} T. / ${fmtNum(o.hours)} h)`;
+                            const actions = isChef
+                                ? `${o.status !== 'genehmigt' ? `<button type="button" onclick="decideOvertimeRequest('${escapeHtml(o.id)}','genehmigt')" class="px-2.5 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-[10px] font-extrabold">✅ Genehmigen</button>` : ''}
+                                   ${o.status !== 'abgelehnt' ? `<button type="button" onclick="decideOvertimeRequest('${escapeHtml(o.id)}','abgelehnt')" class="px-2.5 py-1 rounded-lg bg-red-900/80 hover:bg-red-800 text-red-100 text-[10px] font-bold">❌ Ablehnen</button>` : ''}
+                                   <button type="button" onclick="deleteOvertimeRequest('${escapeHtml(o.id)}')" class="px-2 py-1 rounded-lg bg-slate-800 text-slate-300 text-[10px] font-bold hover:bg-slate-700">🗑️</button>`
+                                : (o.status === 'beantragt'
+                                    ? `<button type="button" onclick="deleteOvertimeRequest('${escapeHtml(o.id)}')" class="px-2.5 py-1 rounded-lg bg-red-950/70 text-red-200 text-[10px] font-bold hover:bg-red-900">Stornieren</button>`
+                                    : '');
+                            return `<div class="p-2.5 rounded-xl bg-[#051024]/85 border ${o.status === 'beantragt' ? 'border-amber-400/45' : 'border-indigo-400/25'} flex flex-wrap items-center justify-between gap-2 text-xs">
+                                <div class="min-w-0 space-y-0.5">
+                                    <div class="flex flex-wrap items-center gap-1.5">
+                                        ${isChef ? `<strong class="text-white">${escapeHtml(eName)}</strong>` : ''}
+                                        ${kindPill}
+                                        <span class="font-mono font-bold text-sky-200">${detailLine}</span>
+                                        ${stBadge}
+                                    </div>
+                                    ${o.note ? `<div class="text-[11px] text-sky-300/80 truncate">📝 ${escapeHtml(o.note)}</div>` : ''}
+                                </div>
+                                <div class="flex items-center gap-1.5 shrink-0">${actions}</div>
+                            </div>`;
+                        }).join('');
                 }
             }
 
@@ -39565,6 +39926,8 @@ out center tags;`;
             closeCalendarDayQuickAction();
             if (kind === 'vacation') {
                 openVacationModal(iso);
+            } else if (kind === 'fza') {
+                openOvertimeRequestModal('fza', iso);
             } else {
                 openNewShiftModal(iso);
             }
@@ -39754,6 +40117,346 @@ out center tags;`;
             showToast('🗑️ Urlaubsantrag entfernt.', 'info');
         }
 
+        /* ===================== ARBEITSZEITKONTO: AUSZAHLUNG & ÜBERSTUNDENRUHE (FZA) ===================== */
+        async function triggerOvertimeEmailWebhook(eventType, ot) {
+            if (!ot) return;
+            const url = String((getEffectiveGoogleScriptConfig().url) || '').trim();
+            const emp = (appState.employees && appState.employees[ot.employeeId]) || EMPLOYEES[ot.employeeId] || { name: ot.employeeId || 'Mitarbeiter', email: '' };
+            const empEmail = String(emp.email || emp.resetEmail || '').trim();
+            if (url && /^https:\/\/script\.google\.com\//i.test(url) && navigator.onLine) {
+                const params = new URLSearchParams({
+                    action: eventType,
+                    otId: String(ot.id || ''),
+                    empId: String(ot.employeeId || ''),
+                    empName: String(emp.name || ''),
+                    empEmail: empEmail,
+                    kind: String(ot.kind || 'payout'),
+                    hours: String(ot.hours || 0),
+                    payoutMonth: String(ot.payoutMonth || ''),
+                    startDate: String(ot.startDate || ''),
+                    endDate: String(ot.endDate || ''),
+                    days: String(ot.days || ''),
+                    status: String(ot.status || ''),
+                    note: String(ot.note || ''),
+                    t: String(Date.now())
+                });
+                try {
+                    await sendShiftPdfWebhookRequest(url + (url.includes('?') ? '&' : '?') + params.toString());
+                } catch (e) {}
+            }
+        }
+
+        function openOvertimeRequestModal(kindArg, prefillDateIso) {
+            const kind = kindArg === 'fza' ? 'fza' : 'payout';
+            const dIso = (prefillDateIso && /^\d{4}-\d{2}-\d{2}$/.test(prefillDateIso)) ? prefillDateIso : todayIso();
+            const curYm = `${currentViewYear}-${String(currentViewMonth + 1).padStart(2, '0')}`;
+            const empRow = document.getElementById('ot-emp-row');
+            const empSel = document.getElementById('ot-employee-select');
+            if (empRow) empRow.classList.toggle('hidden', !isChefRole());
+            if (isChefRole() && empSel) {
+                empSel.value = getActiveHoursEmpId();
+            }
+            const pmEl = document.getElementById('ot-payout-month');
+            if (pmEl) pmEl.value = curYm;
+            const fsEl = document.getElementById('ot-fza-start');
+            const feEl = document.getElementById('ot-fza-end');
+            if (fsEl) fsEl.value = dIso;
+            if (feEl) feEl.value = dIso;
+            const nEl = document.getElementById('ot-note');
+            if (nEl) nEl.value = '';
+            setOvertimeModalKind(kind);
+            const empId = isChefRole() && empSel ? empSel.value : (currentUser ? currentUser.id : 'emp_dario');
+            const avail = calcEmployeeOvertimeAvailability(empId);
+            const phEl = document.getElementById('ot-payout-hours');
+            if (phEl) {
+                const sug = avail.availableHours >= 8 ? Math.min(avail.availableHours, 8) : (avail.availableHours > 0 ? avail.availableHours : 0);
+                phEl.value = sug > 0 ? String(Math.floor(sug * 2) / 2 || sug) : '';
+            }
+            document.getElementById('overtime-request-modal').classList.remove('hidden');
+            updateOvertimeModalPreview();
+        }
+
+        function closeOvertimeRequestModal() {
+            const m = document.getElementById('overtime-request-modal');
+            if (m) m.classList.add('hidden');
+        }
+
+        function setOvertimeModalKind(kind) {
+            const k = kind === 'fza' ? 'fza' : 'payout';
+            const kEl = document.getElementById('ot-kind');
+            if (kEl) kEl.value = k;
+            const btnP = document.getElementById('btn-ot-tab-payout');
+            const btnF = document.getElementById('btn-ot-tab-fza');
+            const paneP = document.getElementById('ot-pane-payout');
+            const paneF = document.getElementById('ot-pane-fza');
+            const subBtn = document.getElementById('btn-ot-submit');
+            if (btnP) btnP.className = k === 'payout'
+                ? 'py-2 px-3 rounded-lg text-xs font-extrabold bg-indigo-600 text-white shadow transition'
+                : 'py-2 px-3 rounded-lg text-xs font-bold text-sky-200 hover:text-white transition';
+            if (btnF) btnF.className = k === 'fza'
+                ? 'py-2 px-3 rounded-lg text-xs font-extrabold bg-cyan-600 text-white shadow transition'
+                : 'py-2 px-3 rounded-lg text-xs font-bold text-sky-200 hover:text-white transition';
+            if (paneP) paneP.classList.toggle('hidden', k !== 'payout');
+            if (paneF) paneF.classList.toggle('hidden', k !== 'fza');
+            if (subBtn) subBtn.textContent = k === 'payout' ? '📩 Auszahlung beantragen' : '📩 Überstundenruhe beantragen';
+            updateOvertimeModalPreview();
+        }
+
+        function onOvertimeFzaStartChange() {
+            const sEl = document.getElementById('ot-fza-start');
+            const eEl = document.getElementById('ot-fza-end');
+            if (sEl && eEl && sEl.value && (!eEl.value || eEl.value < sEl.value)) {
+                eEl.value = sEl.value;
+            }
+            updateOvertimeModalPreview();
+        }
+
+        function setQuickOvertimePayout(val) {
+            const empSel = document.getElementById('ot-employee-select');
+            const empId = isChefRole() && empSel ? empSel.value : (currentUser ? currentUser.id : 'emp_dario');
+            const avail = calcEmployeeOvertimeAvailability(empId);
+            const phEl = document.getElementById('ot-payout-hours');
+            if (!phEl) return;
+            if (val === 'all') {
+                phEl.value = avail.availableHours > 0 ? String(avail.availableHours) : '0';
+            } else {
+                const target = Math.min(avail.availableHours, Number(val) || 0);
+                phEl.value = target > 0 ? String(target) : String(val);
+            }
+            updateOvertimeModalPreview();
+        }
+
+        function setQuickOvertimeFza(mode) {
+            const sEl = document.getElementById('ot-fza-start');
+            const eEl = document.getElementById('ot-fza-end');
+            if (!sEl || !eEl) return;
+            const baseIso = sEl.value || todayIso();
+            sEl.value = baseIso;
+            const d = new Date(baseIso + 'T12:00:00');
+            if (isNaN(d.getTime())) return;
+            if (mode === '1d') {
+                eEl.value = baseIso;
+            } else if (mode === '2d' || mode === '3d') {
+                const need = mode === '2d' ? 2 : 3;
+                let count = 0;
+                const cur = new Date(d.getTime());
+                let guard = 0;
+                while (count < need && guard < 20) {
+                    if (cur.getDay() !== 0 && cur.getDay() !== 6) count++;
+                    if (count < need) cur.setDate(cur.getDate() + 1);
+                    guard++;
+                }
+                eEl.value = `${cur.getFullYear()}-${String(cur.getMonth() + 1).padStart(2, '0')}-${String(cur.getDate()).padStart(2, '0')}`;
+            } else if (mode === 'fri') {
+                const wd = d.getDay();
+                const diffToFri = wd <= 5 ? (5 - wd) : 6;
+                d.setDate(d.getDate() + diffToFri);
+                eEl.value = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+            }
+            updateOvertimeModalPreview();
+        }
+
+        function updateOvertimeModalPreview() {
+            const empSel = document.getElementById('ot-employee-select');
+            const empId = isChefRole() && empSel ? empSel.value : (currentUser ? currentUser.id : 'emp_dario');
+            const kind = (document.getElementById('ot-kind') || {}).value === 'fza' ? 'fza' : 'payout';
+            const avail = calcEmployeeOvertimeAvailability(empId);
+
+            const hintEl = document.getElementById('ot-modal-avail-hint');
+            const saldoEl = document.getElementById('ot-box-saldo');
+            const availEl = document.getElementById('ot-box-avail');
+            const warnEl = document.getElementById('ot-modal-warn');
+            const subBtn = document.getElementById('btn-ot-submit');
+
+            if (hintEl) hintEl.textContent = `Frei verfügbar: ${fmtNum(avail.availableHours)} h`;
+            if (saldoEl) {
+                saldoEl.textContent = `${avail.totalSaldo >= 0 ? '+' : ''}${fmtNum(avail.totalSaldo)} h`;
+                saldoEl.className = `font-mono text-sm font-extrabold mt-0.5 ${avail.totalSaldo >= 0 ? 'text-white' : 'text-rose-300'}`;
+            }
+            if (availEl) {
+                availEl.textContent = `${fmtNum(avail.availableHours)} h`;
+                availEl.className = `font-mono text-sm font-extrabold mt-0.5 ${avail.availableHours > 0 ? 'text-emerald-300' : 'text-slate-400'}`;
+            }
+
+            let warnMsg = '';
+            let canSubmit = true;
+            const isChef = isChefRole();
+
+            if (kind === 'payout') {
+                const reqH = Number((document.getElementById('ot-payout-hours') || {}).value) || 0;
+                if (avail.availableHours <= 0 && !isChef) {
+                    warnMsg = 'Aktuell stehen noch keine frei verfügbaren Stunden zur Auszahlung bereit.';
+                    canSubmit = false;
+                } else if (reqH <= 0) {
+                    canSubmit = false;
+                } else if (reqH > avail.availableHours + 0.01) {
+                    warnMsg = `Es sind aktuell maximal ${fmtNum(avail.availableHours)} h frei verfügbar.`;
+                    if (!isChef) canSubmit = false;
+                }
+            } else {
+                const s = (document.getElementById('ot-fza-start') || {}).value || '';
+                const e = (document.getElementById('ot-fza-end') || {}).value || '';
+                const info = calcOvertimeFzaWorkdays(empId, s, e);
+                const sumEl = document.getElementById('ot-fza-summary');
+                if (sumEl) {
+                    sumEl.textContent = `${info.days} ${info.days === 1 ? 'Tag' : 'Tage'} (${fmtNum(info.hours)} h)`;
+                }
+                if (info.days <= 0) {
+                    warnMsg = info.ausNachtDates.length
+                        ? '🌙 An einem „Aus Nacht“-Tag kann keine Überstundenruhe eingetragen werden.'
+                        : 'Bitte mindestens einen regulären Werktag (Mo–Fr ohne Feiertag) wählen.';
+                    canSubmit = false;
+                } else if (info.hours > avail.availableHours + 0.01) {
+                    warnMsg = `Benötigt ${fmtNum(info.hours)} h – aktuell frei verfügbar: ${fmtNum(avail.availableHours)} h.`;
+                    if (!isChef) canSubmit = false;
+                } else if (info.ausNachtDates.length) {
+                    warnMsg = `ℹ️ Aus-Nacht-Tag (${info.ausNachtDates.map(fmtDateDE).join(', ')}) wird automatisch ausgespart.`;
+                }
+            }
+
+            if (warnEl) {
+                warnEl.textContent = warnMsg;
+                warnEl.classList.toggle('hidden', !warnMsg);
+            }
+            if (subBtn) subBtn.disabled = !canSubmit;
+        }
+
+        function submitOvertimeRequest(ev) {
+            ev.preventDefault();
+            const isChef = isChefRole();
+            const empSel = document.getElementById('ot-employee-select');
+            const empId = isChef && empSel ? empSel.value : (currentUser ? currentUser.id : 'emp_dario');
+            const kind = (document.getElementById('ot-kind') || {}).value === 'fza' ? 'fza' : 'payout';
+            const note = String((document.getElementById('ot-note') || {}).value || '').trim();
+            const avail = calcEmployeeOvertimeAvailability(empId);
+
+            if (!Array.isArray(appState.overtimeRequests)) appState.overtimeRequests = [];
+            let newReq = null;
+
+            if (kind === 'payout') {
+                const reqH = Math.round((Number((document.getElementById('ot-payout-hours') || {}).value) || 0) * 100) / 100;
+                const payoutMonth = String((document.getElementById('ot-payout-month') || {}).value || todayIso().slice(0, 7)).trim();
+                if (reqH <= 0) { showToast('Bitte eine gültige Stundenzahl eingeben.', 'error'); return; }
+                if (!isChef && reqH > avail.availableHours + 0.01) {
+                    showToast(`Maximal ${fmtNum(avail.availableHours)} h frei verfügbar.`, 'error');
+                    return;
+                }
+                newReq = {
+                    id: genId('ot'),
+                    employeeId: empId,
+                    kind: 'payout',
+                    hours: reqH,
+                    payoutMonth: payoutMonth,
+                    startDate: '',
+                    endDate: '',
+                    days: 0,
+                    note,
+                    status: 'beantragt',
+                    requestedById: (currentUser && currentUser.id) || empId,
+                    createdAt: new Date().toISOString(),
+                    updatedAt: Date.now()
+                };
+            } else {
+                let s = (document.getElementById('ot-fza-start') || {}).value || '';
+                let e = (document.getElementById('ot-fza-end') || {}).value || '';
+                if (!s || !e || e < s) { showToast('Bitte einen gültigen Zeitraum wählen.', 'error'); return; }
+                const info = calcOvertimeFzaWorkdays(empId, s, e);
+                if (!info.validDates.length) {
+                    showToast('Bitte mindestens einen regulären Werktag (ohne Feiertag / Aus Nacht) wählen.', 'error');
+                    return;
+                }
+                if (!isChef && info.hours > avail.availableHours + 0.01) {
+                    showToast(`Benötigt ${fmtNum(info.hours)} h – frei verfügbar: ${fmtNum(avail.availableHours)} h.`, 'error');
+                    return;
+                }
+                if (info.ausNachtDates.length) {
+                    s = info.validDates[0];
+                    e = info.validDates[info.validDates.length - 1];
+                }
+                newReq = {
+                    id: genId('ot'),
+                    employeeId: empId,
+                    kind: 'fza',
+                    hours: info.hours,
+                    payoutMonth: '',
+                    startDate: s,
+                    endDate: e,
+                    days: info.days,
+                    note,
+                    status: 'beantragt',
+                    requestedById: (currentUser && currentUser.id) || empId,
+                    createdAt: new Date().toISOString(),
+                    updatedAt: Date.now()
+                };
+            }
+
+            appState.overtimeRequests.unshift(newReq);
+            saveState();
+            closeOvertimeRequestModal();
+            renderAll();
+            if (!isChef) {
+                triggerOvertimeEmailWebhook('overtime_request', newReq);
+            }
+            const lbl = kind === 'payout' ? 'Auszahlungsantrag' : 'Antrag auf Überstundenruhe';
+            showToast(
+                isChef
+                    ? `📩 ${lbl} angelegt (Status: Beantragt) – bitte mit „✅ Genehmigen“ freigeben.`
+                    : `📩 ${lbl} eingereicht – E-Mail an Dario gesendet (wartet auf Genehmigung).`,
+                'success'
+            );
+        }
+
+        function decideOvertimeRequest(id, newStatus) {
+            if (!isChefRole() || !currentUser || currentUser.role !== 'chef') {
+                showToast('⛔ Nur Dario darf Überstunden-Anträge genehmigen oder ablehnen.', 'error');
+                return;
+            }
+            const item = (appState.overtimeRequests || []).find(x => x && x.id === id);
+            if (!item) return;
+            item.status = newStatus;
+            item.decidedBy = currentUser.name || 'Dario Ricklefs';
+            item.decidedAt = new Date().toISOString();
+            item.updatedAt = Date.now();
+            saveState();
+            renderAll();
+            const isOwnChef = (item.employeeId === currentUser.id);
+            if (!isOwnChef) {
+                if (newStatus === 'genehmigt') triggerOvertimeEmailWebhook('overtime_approved', item);
+                else if (newStatus === 'abgelehnt') triggerOvertimeEmailWebhook('overtime_rejected', item);
+            }
+            const lbl = item.kind === 'payout' ? 'Überstunden-Auszahlung' : 'Überstundenruhe';
+            showToast(
+                newStatus === 'genehmigt'
+                    ? `✅ ${lbl} genehmigt${!isOwnChef ? ' – Mitarbeiter per E-Mail informiert!' : '!'}`
+                    : `❌ ${lbl} abgelehnt.`,
+                newStatus === 'genehmigt' ? 'success' : 'info'
+            );
+        }
+
+        function decideOvertimeFromModal(id, newStatus) {
+            decideOvertimeRequest(id, newStatus);
+            const delOt = (appState && appState.deletedIds && appState.deletedIds.overtimeRequests) || {};
+            const stillPendingV = (appState.vacations || []).filter(v => v && v.status === 'beantragt');
+            const stillPendingO = (appState.overtimeRequests || []).filter(o => o && o.id && !delOt[o.id] && o.status === 'beantragt');
+            if (stillPendingV.length + stillPendingO.length > 0) {
+                if (rtVacApprovalFocusId === id) rtVacApprovalFocusId = (stillPendingV[0] && stillPendingV[0].id) || (stillPendingO[0] && stillPendingO[0].id) || '';
+                renderVacationApprovalModal();
+            } else {
+                closeVacationApprovalModal();
+            }
+        }
+
+        function deleteOvertimeRequest(id) {
+            const item = (appState.overtimeRequests || []).find(x => x && x.id === id);
+            if (!item) return;
+            if (!isChefRole() && (!currentUser || item.employeeId !== currentUser.id || item.status !== 'beantragt')) return;
+            ensureSyncContainers(appState).deletedIds.overtimeRequests[id] = Date.now();
+            appState.overtimeRequests = appState.overtimeRequests.filter(x => x && x.id !== id);
+            saveState();
+            renderAll();
+            showToast('🗑️ Antrag entfernt.', 'info');
+        }
+
         let rtVacApprovalFocusId = '';
         let rtVacApprovalDayIso = '';
 
@@ -39798,13 +40501,15 @@ out center tags;`;
 
             const isChef = isChefRole();
             const allVacs = Array.isArray(appState.vacations) ? appState.vacations : [];
-            const focused = rtVacApprovalFocusId ? allVacs.find(v => v && v.id === rtVacApprovalFocusId) : null;
+            const delOtMod = (appState && appState.deletedIds && appState.deletedIds.overtimeRequests) || {};
+            const allOts = (Array.isArray(appState.overtimeRequests) ? appState.overtimeRequests : []).filter(o => o && o.id && !delOtMod[o.id]);
+
+            const focusedVac = rtVacApprovalFocusId ? allVacs.find(v => v && v.id === rtVacApprovalFocusId) : null;
+            const focusedOt = rtVacApprovalFocusId ? allOts.find(o => o && o.id === rtVacApprovalFocusId) : null;
 
             let items = allVacs.filter(v => v && v.status === 'beantragt' && (isChef || (currentUser && v.employeeId === currentUser.id)));
-            if (focused && !items.some(x => x.id === focused.id)) {
-                if (isChef || (currentUser && focused.employeeId === currentUser.id)) {
-                    items.unshift(focused);
-                }
+            if (focusedVac && !items.some(x => x.id === focusedVac.id)) {
+                if (isChef || (currentUser && focusedVac.employeeId === currentUser.id)) items.unshift(focusedVac);
             }
             items.sort((a, b) => {
                 if (rtVacApprovalFocusId && a.id === rtVacApprovalFocusId) return -1;
@@ -39814,28 +40519,77 @@ out center tags;`;
                 return String(a.startDate || '').localeCompare(String(b.startDate || ''));
             });
 
+            let otItems = allOts.filter(o => o && o.status === 'beantragt' && (isChef || (currentUser && o.employeeId === currentUser.id)));
+            if (focusedOt && !otItems.some(x => x.id === focusedOt.id)) {
+                if (isChef || (currentUser && focusedOt.employeeId === currentUser.id)) otItems.unshift(focusedOt);
+            }
+            otItems.sort((a, b) => {
+                if (rtVacApprovalFocusId && a.id === rtVacApprovalFocusId) return -1;
+                if (rtVacApprovalFocusId && b.id === rtVacApprovalFocusId) return 1;
+                return Number(b.updatedAt || 0) - Number(a.updatedAt || 0);
+            });
+
             if (extraDayEl) {
                 extraDayEl.classList.toggle('hidden', !rtVacApprovalDayIso);
             }
 
-            const pendingCnt = items.filter(v => v.status === 'beantragt').length;
+            const pendingCnt = items.filter(v => v.status === 'beantragt').length + otItems.filter(o => o.status === 'beantragt').length;
             if (titleEl) {
                 titleEl.textContent = pendingCnt > 0
-                    ? `🏖️ ${pendingCnt === 1 ? 'Urlaubsantrag genehmigen' : pendingCnt + ' Urlaubsanträge genehmigen'}`
-                    : '🏖️ Urlaubseintrag';
+                    ? `⏳ ${pendingCnt === 1 ? 'Antrag genehmigen' : pendingCnt + ' Anträge genehmigen'}`
+                    : (focusedOt ? '⚖️ Überstunden-Antrag' : '🏖️ Urlaubseintrag');
             }
             if (subEl) {
                 subEl.textContent = isChef
-                    ? (pendingCnt > 0 ? 'Direkt mit einem Tipp genehmigen oder ablehnen – der Mitarbeiter wird automatisch per E-Mail informiert.' : 'Aktuell sind keine offenen Urlaubsanträge vorhanden.')
-                    : 'Übersicht deiner eingereichten Urlaubsanträge';
+                    ? (pendingCnt > 0 ? 'Direkt mit einem Tipp genehmigen oder ablehnen – der Mitarbeiter wird automatisch per E-Mail informiert.' : 'Aktuell sind keine offenen Anträge vorhanden.')
+                    : 'Übersicht deiner eingereichten Anträge';
             }
 
-            if (!items.length) {
-                listEl.innerHTML = '<div class="p-4 rounded-xl bg-[#051024]/80 border border-emerald-400/30 text-center text-xs text-emerald-200 font-bold">✅ Alle Urlaubsanträge sind bereits erledigt!</div>';
+            if (!items.length && !otItems.length) {
+                listEl.innerHTML = '<div class="p-4 rounded-xl bg-[#051024]/80 border border-emerald-400/30 text-center text-xs text-emerald-200 font-bold">✅ Alle Anträge sind bereits erledigt!</div>';
                 return;
             }
 
-            listEl.innerHTML = items.map(v => {
+            const otCardsHtml = otItems.map(o => {
+                const emp = EMPLOYEES[o.employeeId] || { name: o.employeeId || 'Mitarbeiter' };
+                const availO = calcEmployeeOvertimeAvailability(o.employeeId);
+                const isFocus = Boolean(rtVacApprovalFocusId && o.id === rtVacApprovalFocusId);
+                const isPayout = o.kind === 'payout';
+                const kindLbl = isPayout ? '💶 Überstunden-Auszahlung' : '💤 Überstundenruhe (FZA)';
+                const detailLbl = isPayout
+                    ? `${fmtNum(o.hours)} h · Abrechnung ${escapeHtml(o.payoutMonth || '')}`
+                    : `${fmtDateDE(o.startDate)} – ${fmtDateDE(o.endDate)} (${o.days} ${Number(o.days) === 1 ? 'Tag' : 'Tage'} / ${fmtNum(o.hours)} h)`;
+                const stBadge = o.status === 'genehmigt'
+                    ? '<span class="px-2.5 py-0.5 rounded-full bg-emerald-900/80 border border-emerald-400/50 text-emerald-200 text-[11px] font-extrabold">✅ Genehmigt</span>'
+                    : (o.status === 'abgelehnt'
+                        ? '<span class="px-2.5 py-0.5 rounded-full bg-red-950/80 border border-red-400/50 text-red-200 text-[11px] font-extrabold">❌ Abgelehnt</span>'
+                        : '<span class="px-2.5 py-0.5 rounded-full bg-amber-900/85 border border-amber-400/60 text-amber-200 text-[11px] font-extrabold">⏳ Beantragt</span>');
+                const actionBtns = isChef
+                    ? `<div class="grid grid-cols-2 gap-2 pt-2">
+                           ${o.status !== 'genehmigt'
+                               ? `<button type="button" onclick="decideOvertimeFromModal('${escapeHtml(o.id)}','genehmigt')" class="min-h-[46px] px-3 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs sm:text-sm font-extrabold shadow-lg shadow-emerald-950/40">✅ Genehmigen</button>`
+                               : `<div class="min-h-[46px] px-3 py-2.5 rounded-xl bg-emerald-950/60 border border-emerald-400/35 text-emerald-200 text-xs font-bold flex items-center justify-center">Bereits genehmigt</div>`}
+                           ${o.status !== 'abgelehnt'
+                               ? `<button type="button" onclick="decideOvertimeFromModal('${escapeHtml(o.id)}','abgelehnt')" class="min-h-[46px] px-3 py-2.5 rounded-xl bg-red-800/90 hover:bg-red-700 text-red-50 text-xs sm:text-sm font-extrabold">❌ Ablehnen</button>`
+                               : `<button type="button" onclick="deleteOvertimeRequest('${escapeHtml(o.id)}'); renderVacationApprovalModal();" class="min-h-[46px] px-3 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-bold">🗑️ Löschen</button>`}
+                       </div>`
+                    : (o.status === 'beantragt'
+                        ? `<div class="pt-2"><button type="button" onclick="deleteOvertimeRequest('${escapeHtml(o.id)}'); closeVacationApprovalModal();" class="w-full px-3 py-2 rounded-xl bg-red-950/80 hover:bg-red-900 text-red-100 text-xs font-bold">Antrag stornieren</button></div>`
+                        : '');
+                return `<div class="p-3.5 rounded-xl bg-[#051024]/90 border ${isFocus ? 'border-cyan-400 ring-2 ring-cyan-400/40' : 'border-indigo-400/45'} space-y-1.5">
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                        <strong class="text-sm sm:text-base text-white">${escapeHtml(emp.name)}</strong>
+                        ${stBadge}
+                    </div>
+                    <div class="text-xs font-extrabold text-indigo-200">${kindLbl}</div>
+                    <div class="text-xs sm:text-sm font-mono font-bold text-cyan-200">${detailLbl}</div>
+                    <div class="text-[11px] text-sky-200/75">Arbeitszeitkonto aktuell: <strong class="font-mono text-white">${availO.totalSaldo >= 0 ? '+' : ''}${fmtNum(availO.totalSaldo)} h</strong> · Frei verfügbar: <strong class="font-mono text-emerald-300">${fmtNum(availO.availableHours)} h</strong></div>
+                    ${o.note ? `<div class="text-xs text-amber-100/90 bg-slate-900/80 rounded-lg px-2.5 py-1.5 border border-sky-400/15">📝 ${escapeHtml(o.note)}</div>` : ''}
+                    ${actionBtns}
+                </div>`;
+            }).join('');
+
+            listEl.innerHTML = otCardsHtml + items.map(v => {
                 const emp = EMPLOYEES[v.employeeId] || { name: v.employeeId || 'Mitarbeiter' };
                 const yr = String(v.startDate || '').slice(0, 4) || String(new Date().getFullYear());
                 const contract = getEmployeeContract(v.employeeId);
@@ -39963,14 +40717,18 @@ out center tags;`;
                 const ds = calShifts.filter(x => shiftCoversDate(x, iso));
                 const dsStarting = ds.filter(x => x.date === iso);
                 const dv = getVacationsForDate(iso, empFilter);
+                const dfza = getOvertimeRestForDate(iso, empFilter);
                 const hasApprovedVac = dv.some(v => v.status === 'genehmigt');
                 const hasPendingVac = !hasApprovedVac && dv.some(v => v.status === 'beantragt');
+                const hasApprovedFza = !hasApprovedVac && dfza.some(o => o.status === 'genehmigt');
+                const hasPendingFza = !hasApprovedVac && !hasPendingVac && !hasApprovedFza && dfza.some(o => o.status === 'beantragt');
 
                 let cellBg = isOutsideMonth
                     ? (isWeekend ? 'bg-[#040a16]/45 border-sky-400/10 opacity-50' : 'bg-[#040a16]/35 border-sky-400/10 opacity-50')
                     : (isWeekend ? 'bg-[#07142b]/85 border-sky-400/15' : 'bg-[#051024]/80 border-sky-400/15');
                 if (hasApprovedVac) cellBg = (isOutsideMonth ? 'bg-emerald-950/35 border-emerald-400/25 opacity-60' : 'bg-emerald-950/65 border-emerald-400/45');
-                else if (hasPendingVac) cellBg = (isOutsideMonth ? 'bg-amber-950/30 border-amber-400/25 opacity-60' : 'bg-amber-950/50 border-amber-400/40');
+                else if (hasApprovedFza) cellBg = (isOutsideMonth ? 'bg-cyan-950/35 border-cyan-400/25 opacity-60' : 'bg-cyan-950/60 border-cyan-400/45');
+                else if (hasPendingVac || hasPendingFza) cellBg = (isOutsideMonth ? 'bg-amber-950/30 border-amber-400/25 opacity-60' : 'bg-amber-950/50 border-amber-400/40');
                 if (isToday) cellBg += ' ring-2 ring-sky-400 opacity-100';
 
                 // Logische Tages-Sortierung für perfekte Nachtschicht-Übersicht:
@@ -40062,13 +40820,19 @@ out center tags;`;
                     : '';
                 const pendingVacOnDay = dv.find(v => v && v.status === 'beantragt') || null;
                 const approvedVacOnDay = dv.find(v => v && v.status === 'genehmigt') || null;
+                const pendingFzaOnDay = dfza.find(o => o && o.status === 'beantragt') || null;
+                const approvedFzaOnDay = dfza.find(o => o && o.status === 'genehmigt') || null;
                 const vacBadge = isAusNachtDay
                     ? ausNachtBadge
                     : (hasApprovedVac
                         ? `<button type="button" onclick="event.stopPropagation(); openVacationApprovalModal('${escapeHtml(approvedVacOnDay ? approvedVacOnDay.id : '')}','${iso}')" class="block w-full text-left px-1.5 py-0.5 rounded bg-emerald-600/35 hover:bg-emerald-600/55 border border-emerald-400/45 text-emerald-100 text-[10px] font-bold truncate cursor-pointer"><span class="cal-pill-text-short">🏖️</span><span class="cal-pill-text-full">🏖️ Urlaub</span></button>`
                         : (hasPendingVac
                             ? `<button type="button" onclick="event.stopPropagation(); openVacationApprovalModal('${escapeHtml(pendingVacOnDay ? pendingVacOnDay.id : '')}','${iso}')" title="${isChefRole() ? 'Antippen zum direkten Genehmigen oder Ablehnen' : 'Beantragter Urlaub'}" class="block w-full text-left px-1.5 py-0.5 rounded bg-amber-500/35 hover:bg-amber-500/55 border border-amber-300/70 text-amber-100 text-[10px] font-extrabold truncate cursor-pointer"><span class="cal-pill-text-short">⏳</span><span class="cal-pill-text-full">⏳ ${isChefRole() ? 'Genehmigen' : 'Urlaub'}</span></button>`
-                            : ''));
+                            : (hasApprovedFza
+                                ? `<button type="button" onclick="event.stopPropagation(); openVacationApprovalModal('${escapeHtml(approvedFzaOnDay ? approvedFzaOnDay.id : '')}','${iso}')" title="Genehmigte Überstundenruhe (FZA)" class="block w-full text-left px-1.5 py-0.5 rounded bg-cyan-600/35 hover:bg-cyan-600/55 border border-cyan-400/50 text-cyan-100 text-[10px] font-bold truncate cursor-pointer"><span class="cal-pill-text-short">💤</span><span class="cal-pill-text-full">💤 Ü-Ruhe</span></button>`
+                                : (hasPendingFza
+                                    ? `<button type="button" onclick="event.stopPropagation(); openVacationApprovalModal('${escapeHtml(pendingFzaOnDay ? pendingFzaOnDay.id : '')}','${iso}')" title="${isChefRole() ? 'Antippen zum direkten Genehmigen oder Ablehnen' : 'Beantragte Überstundenruhe'}" class="block w-full text-left px-1.5 py-0.5 rounded bg-amber-500/35 hover:bg-amber-500/55 border border-amber-300/70 text-amber-100 text-[10px] font-extrabold truncate cursor-pointer"><span class="cal-pill-text-short">⏳</span><span class="cal-pill-text-full">⏳ ${isChefRole() ? 'Genehmigen' : 'Ü-Ruhe'}</span></button>`
+                                    : ''))));
 
                 const hasLiveDay = dsOrdered.some(x => x._isLiveRunning || x.status === 'live');
                 const nonLiveStarting = dsStarting.filter(s => !s._isLiveRunning && s.status !== 'live');
@@ -40083,8 +40847,8 @@ out center tags;`;
                     ? (primaryDayShift._isLiveRunning || primaryDayShift.status === 'live'
                         ? `switchTab('shifts')`
                         : `openEditShiftModal('${escapeHtml(primaryDayShift.id)}')`)
-                    : ((pendingVacOnDay && isChefRole())
-                        ? `openVacationApprovalModal('${escapeHtml(pendingVacOnDay.id)}','${iso}')`
+                    : (((pendingVacOnDay || pendingFzaOnDay) && isChefRole())
+                        ? `openVacationApprovalModal('${escapeHtml((pendingVacOnDay || pendingFzaOnDay).id)}','${iso}')`
                         : `openCalendarDayQuickAction('${iso}')`);
                 const addAnotherBtn = primaryDayShift
                     ? `<button type="button" onclick="event.stopPropagation(); openCalendarDayQuickAction('${iso}')" title="Schicht oder Urlaub ab ${fmtDateDE(iso)}" class="rt-flat-btn w-5 h-5 rounded-md bg-slate-800/85 hover:bg-sky-600 border border-sky-400/30 text-[11px] font-extrabold text-sky-200 hover:text-white flex items-center justify-center leading-none shrink-0">+</button>`
@@ -44120,19 +44884,31 @@ Antworte ausschließlich als kompaktes JSON:
         function getSmartStationAreaClient(loc) {
             const up = String(loc || '').trim().toUpperCase();
             if (!up) return '';
-            if (/\b(?:HOCH|WESTERSTEDE|OCHOLT|HVAR|VAREL)\b/.test(up)) return 'WESTERSTEDE';
-            if (/\b(?:AHAR|HARBURG|AWHOS|WALTERSHOF|AHS|HAMBURG|AHO|WILHELMSBURG|ALTONA|AMAS|MASCHEN|AH|AB|AAL)\b/.test(up)) return 'HAMBURG';
-            if (/\b(?:HB|HBG|HBN|HBR|BREMEN|GROLLAND|ROLAND)\b/.test(up)) return 'BREMEN';
-            if (/\b(?:HBH|HBHSK|HBHS|BREMERHAVEN)\b/.test(up)) return 'BREMERHAVEN';
-            if (/\b(?:HER|HE|EMDEN)\b/.test(up)) return 'EMDEN';
-            if (/\b(?:HWJP|HWH|WILHELMSHAVEN|JADEWESERPORT)\b/.test(up)) return 'WILHELMSHAVEN';
-            if (/\b(?:HOL|OLDENBURG)\b/.test(up)) return 'OLDENBURG';
-            if (/\b(?:HLEE|LEER)\b/.test(up)) return 'LEER';
-            if (/\b(?:HH|HANNOVER|HSLZ|SEELZE)\b/.test(up)) return 'HANNOVER';
+            if (/\b(?:HOCH|HOCG|HAUG|HVA|WESTERSTEDE|OCHOLT|VAREL)\b/.test(up)) return 'WESTERSTEDE';
+            if (/\b(?:AH|AHS|AA|AAN|AAS|AE|AHAR|AHARB|AHARH|AHBS|AHDG|AWHO|AWHOD|AWHOH|AWHOM|AWHOS|AHOS|AHOSS|AM|AMA|AHB|AHO|AHBG|AHBR|AHBI|AHBIU|AWLB|ASE|HAMBURG|HARBURG|WALTERSHOF|DRADENAU|WILHELMSBURG|ALTONA|MASCHEN|HOHE\s*SCHAAR|BILLWERDER|EIDELSTEDT)\b/.test(up)) return 'HAMBURG';
+            if (/\b(?:HB|HBG|HBR|HBI|HBN|HBB|HBM|HBOS|HBSB|HBAW|HBHM|HBV|HBL|BREMEN|GROLLAND|INLANDSHAFEN|ROLAND)\b/.test(up)) return 'BREMEN';
+            if (/\b(?:HBH|HBHS|HBHK|HBHSK|HBHNH|HBHF|HBHL|HBHW|HBWU|BREMERHAVEN|KAISERHAFEN|NORDHAFEN)\b/.test(up)) return 'BREMERHAVEN';
+            if (/\b(?:HE|HER|HEA|HESK|HESG|HEVW|HEVG|EMDEN)\b/.test(up)) return 'EMDEN';
+            if (/\b(?:HW|HWJP|HWJG|HWMO|HWOE|HSAN|WILHELMSHAVEN|JADEWESERPORT)\b/.test(up)) return 'WILHELMSHAVEN';
+            if (/\b(?:HOLD|HOLT|OLDENBURG)\b/.test(up)) return 'OLDENBURG';
+            if (/\b(?:HLEE|HLEEP|HLEEA|LEER)\b/.test(up)) return 'LEER';
+            if (/\b(?:HPAP|PAPENBURG)\b/.test(up)) return 'PAPENBURG';
+            if (/\b(?:HCLP|HCLG|CLOPPENBURG)\b/.test(up)) return 'CLOPPENBURG';
+            if (/\b(?:HH|HS|HSR|HLER|HLERM|HLIH|HANNOVER|SEELZE|LEHRTE)\b/.test(up)) return 'HANNOVER';
             if (/\b(?:FFU|FULDA)\b/.test(up)) return 'FULDA';
-            if (/\b(?:HBS|BRAUNSCHWEIG)\b/.test(up)) return 'BRAUNSCHWEIG';
-            if (/\b(?:UE|ERFURT)\b/.test(up)) return 'ERFURT';
-            if (/\b(?:EDO|EDOG|DORTMUND)\b/.test(up)) return 'DORTMUND';
+            if (/\b(?:HBS|HBSR|HBSH|BRAUNSCHWEIG)\b/.test(up)) return 'BRAUNSCHWEIG';
+            if (/\b(?:HG|GÖTTINGEN|GOETTINGEN)\b/.test(up)) return 'GOETTINGEN';
+            if (/\b(?:UE|UEN|UEO|ERFURT)\b/.test(up)) return 'ERFURT';
+            if (/\b(?:EDO|EDOS|EDLU|EDH|EDW|DORTMUND)\b/.test(up)) return 'DORTMUND';
+            if (/\b(?:EHER|EWAN|HERNE)\b/.test(up)) return 'HERNE';
+            if (/\b(?:HO|HOR|HOH|OSNABRÜCK|OSNABRUECK)\b/.test(up)) return 'OSNABRUECK';
+            if (/\b(?:HR|RHEINE)\b/.test(up)) return 'RHEINE';
+            if (/\b(?:EMST|EMSTG|MÜNSTER|MUENSTER)\b/.test(up)) return 'MUENSTER';
+            if (/\b(?:FK|FKW|FKR|KASSEL)\b/.test(up)) return 'KASSEL';
+            if (/\b(?:FB|FBU|BEBRA)\b/.test(up)) return 'BEBRA';
+            if (/\b(?:FBHF|BAD\s*HERSFELD)\b/.test(up)) return 'BAD_HERSFELD';
+            if (/\b(?:NWH|NWR|WÜRZBURG|WUERZBURG)\b/.test(up)) return 'WUERZBURG';
+            if (/\b(?:MH|MN|MOR|MLR|MS|MÜNCHEN|MUENCHEN)\b/.test(up)) return 'MUENCHEN';
             const mCode = up.match(/^([A-ZÄÖÜ]{2,5})\b/);
             return mCode ? mCode[1] : up.slice(0, 14);
         }
@@ -46837,29 +47613,29 @@ Antworte NUR als JSON: {"canAutoApply": boolean, "action": string, "params": obj
 
         // Geprüfte Grenz- & Sonderbahnhöfe (wo Ril-100-Präfix oder Stadtgrenze besonders sensibel ist)
         const RIL100_EXACT_STATE_OVERRIDES = {
-            // Bremen & Bremerhaven (HB)
-            HB: 'HB', HBN: 'HB', HBG: 'HB', HBR: 'HB', HBI: 'HB', HBM: 'HB', HBSB: 'HB', HBVG: 'HB', HBL: 'HB', HBBG: 'HB', HBO: 'HB',
-            HBH: 'HB', HBHK: 'HB', HBHS: 'HB', HBHSK: 'HB', HBHNH: 'HB', HBHL: 'HB', HBHW: 'HB',
+            // Bremen & Bremerhaven (HB – 100% offiziell Ril 100)
+            HB: 'HB', HBN: 'HB', HBG: 'HB', HBR: 'HB', HBI: 'HB', HBM: 'HB', HBB: 'HB', HBSB: 'HB', HBV: 'HB', HBVG: 'HB', HBL: 'HB', HBOS: 'HB',
+            HBH: 'HB', HBHK: 'HB', HBHS: 'HB', HBHSK: 'HB', HBHNH: 'HB', HBHF: 'HB', HBHL: 'HB', HBHW: 'HB', HBWU: 'HB',
             // Hamburg (HH)
-            AH: 'HH', AA: 'HH', AHAR: 'HH', AHBS: 'HH', AWHO: 'HH', AWHOD: 'HH', AWHOS: 'HH', AHOS: 'HH', AHB: 'HH', AHWD: 'HH', AEI: 'HH',
+            AH: 'HH', AHS: 'HH', AA: 'HH', AE: 'HH', AHAR: 'HH', AHBS: 'HH', AWHO: 'HH', AWHOD: 'HH', AWHOS: 'HH', AHOS: 'HH', AHB: 'HH', AHO: 'HH', AHBI: 'HH', AHBIU: 'HH', AHBR: 'HH', AWLB: 'HH',
             // Niedersachsen mit A-Präfix (Direktion Hamburg, aber Bundesland NI!)
-            AM: 'NI', 'AM N': 'NI', 'AM S': 'NI', 'AM R': 'NI', ABLZ: 'NI', AROG: 'NI', ABV: 'NI', AWI: 'NI', ALBG: 'NI', AST: 'NI', ABX: 'NI',
+            AM: 'NI', 'AM N': 'NI', 'AM S': 'NI', AMA: 'NI', ABLZ: 'NI', AROG: 'NI', ABV: 'NI', AWI: 'NI', ALBG: 'NI', AST: 'NI', ABX: 'NI',
             // Nordrhein-Westfalen mit H-Präfix (Direktion Hannover, aber Bundesland NW!)
-            HM: 'NW', HPH: 'NW', HR: 'NW', HRG: 'NW', HBIL: 'NW',
+            HM: 'NW', HL: 'NW', HR: 'NW', EPD: 'NW', ERDW: 'NW', EBIL: 'NW',
             // Niedersachsen direkt an Grenzen
-            HD: 'NI', HSB: 'NI', HO: 'NI', HOH: 'NI', HMEL: 'NI', HBP: 'NI', HG: 'NI', HFR: 'NI', HMD: 'NI', HHLM: 'NI', HWOB: 'NI', HBS: 'NI',
-            // Hessen direkt an Grenzen (HEBG Eichenberg liegt in Hessen!)
-            HEBG: 'HE', FKW: 'HE', FK: 'HE', FKR: 'HE', FB: 'HE', FBR: 'HE', FOB: 'HE', FWIL: 'HE', FFU: 'HE', FFL: 'HE', FSL: 'HE', FJOS: 'HE', FH: 'HE', FF: 'HE',
+            HD: 'NI', HSB: 'NI', HBBG: 'NI', HO: 'NI', HOH: 'NI', HOR: 'NI', HMEL: 'NI', HBKB: 'NI', HPRT: 'NI', HG: 'NI', HFRE: 'NI', HHLM: 'NI', HWOB: 'NI', HBS: 'NI', HBSR: 'NI',
+            // Hessen direkt an Grenzen (HEBG Eichenberg & NJS Jossa liegen in Hessen!)
+            HEBG: 'HE', NJS: 'HE', FKW: 'HE', FK: 'HE', FKR: 'HE', FB: 'HE', FBHF: 'HE', FOB: 'HE', FWIL: 'HE', FFU: 'HE', FFL: 'HE', FSL: 'HE', FH: 'HE', FF: 'HE',
             // Bayern direkt an Grenzen
-            NBUR: 'BY', NGM: 'BY', NWH: 'BY', NAH: 'BY', NN: 'BY', NNR: 'BY', NRH: 'BY', NPA: 'BY', MA: 'BY', MH: 'BY', MN: 'BY', MOR: 'BY', MRO: 'BY', MFL: 'BY',
+            NBUR: 'BY', NGM: 'BY', NWH: 'BY', NWR: 'BY', NAH: 'BY', NN: 'BY', NNR: 'BY', NRH: 'BY', NPA: 'BY', MA: 'BY', MH: 'BY', MN: 'BY', MOR: 'BY', MRO: 'BY', MFL: 'BY',
             // Thüringen direkt an Grenzen
-            UARE: 'TH', UGER: 'TH', UEI: 'TH', UGO: 'TH', UE: 'TH', UWE: 'TH', UJ: 'TH',
-            // Sachsen-Anhalt vs. Sachsen
-            LMAR: 'ST', LOEB: 'ST', LM: 'ST', LH: 'ST', LGR: 'ST', LSK: 'SN', LL: 'SN', DH: 'SN', DF: 'SN',
+            UA: 'TH', UG: 'TH', UEI: 'TH', UGO: 'TH', UE: 'TH', UWE: 'TH', UGW: 'TH', UJP: 'TH', UJW: 'TH',
+            // Sachsen-Anhalt vs. Sachsen (LSK Solpke liegt in Sachsen-Anhalt!)
+            LMAR: 'ST', LOE: 'ST', LM: 'ST', LH: 'ST', LG: 'ST', LGC: 'ST', LSK: 'ST', LL: 'SN', LE: 'SN', DH: 'SN', DF: 'SN',
             // Rheinland-Pfalz vs. Hessen / BW
             FMZ: 'RP', RL: 'RP', KKO: 'RP', STR: 'RP', RM: 'BW', RMR: 'BW', RK: 'BW', RO: 'BW', RB: 'BW', TS: 'BW', TU: 'BW',
             // Berlin vs. Brandenburg
-            BL: 'BE', BGS: 'BE', BOK: 'BE', BSPD: 'BE', BLIC: 'BE', BSE: 'BB', BP: 'BB'
+            BL: 'BE', BGS: 'BE', BOK: 'BE', BSPD: 'BE', BLO: 'BE', BSW: 'BE', BSE: 'BB', BWUR: 'BB', BP: 'BB'
         };
 
         // Geprüfte Landesgrenz-Polygone aller 16 deutschen Bundesländer (Stadtstaaten zuerst)
@@ -48002,8 +48778,10 @@ Antworte NUR als JSON: {"canAutoApply": boolean, "action": string, "params": obj
                 const c = getEmployeeContract(emp.id);
                 const mAccPay = calcEmployeeMonthHoursAccount(emp.id, currentViewYear, currentViewMonth);
                 const annAccPay = calcEmployeeAnnualHoursAccount(emp.id, currentViewYear);
+                const mAccPayAnn = annAccPay.months[currentViewMonth] || mAccPay;
                 const effSollH = mAccPay.sollHours;
-                const diffH = mAccPay.diffHours;
+                const diffH = mAccPayAnn.isOngoing ? (mAccPayAnn.effectiveDiff || 0) : mAccPay.diffHours;
+                const isPayOngoingNeutral = Boolean(mAccPayAnn.isOngoing && Math.abs(diffH) < 0.005);
                 const mealDed = es.reduce((a, s) => a + calcShiftBilling(s).mealDeduction, 0);
                 const vma = es.reduce((a, s) => a + calcShiftBilling(s).vma, 0);
                 const carKm = es.reduce((a, s) => a + ((s.carTrip && s.carTrip.used) ? (Number(s.carTrip.km) || 0) : 0), 0);
@@ -48028,7 +48806,8 @@ Antworte NUR als JSON: {"canAutoApply": boolean, "action": string, "params": obj
                         <div class="p-2 rounded-lg bg-[#040c1b] border border-sky-400/15">
                             <div class="text-[10px] text-sky-300/75">⏱️ Arbeitszeit (${mAccPay.workdaysNet} ArbT${mAccPay.holidayWeekdays ? ', −' + mAccPay.holidayWeekdays + 'F' : ''})</div>
                             <div class="font-mono font-extrabold text-white mt-0.5">${fmtNum(mAccPay.creditedHours)} / ${fmtNum(effSollH)} h</div>
-                            <div class="text-[10px] font-mono ${diffH >= 0 ? 'text-emerald-300' : 'text-amber-300'}">${diffH >= 0 ? '+' : ''}${fmtNum(diffH)} h · Konto: <strong class="${annAccPay.runningSaldo >= 0 ? 'text-emerald-300' : 'text-rose-300'}">${annAccPay.runningSaldo >= 0 ? '+' : ''}${fmtNum(annAccPay.runningSaldo)} h</strong></div>
+                            <div class="text-[10px] font-mono ${isPayOngoingNeutral ? 'text-sky-300' : (diffH >= 0 ? 'text-emerald-300' : 'text-amber-300')}">${isPayOngoingNeutral ? 'läuft' : ((diffH >= 0 ? '+' : '') + fmtNum(diffH) + ' h')} · Konto: <strong class="${annAccPay.runningSaldo >= 0 ? 'text-emerald-300' : 'text-rose-300'}">${annAccPay.runningSaldo >= 0 ? '+' : ''}${fmtNum(annAccPay.runningSaldo)} h</strong></div>
+                            ${mAccPay.paidOutHours > 0 ? `<div class="text-[10px] font-mono font-extrabold text-indigo-300 mt-0.5">💶 Auszahlung: ${fmtNum(mAccPay.paidOutHours)} h</div>` : ''}${mAccPay.fzaDays > 0 ? `<div class="text-[10px] font-mono text-cyan-300">💤 Ü-Ruhe: ${fmtNum(mAccPay.fzaDays)} T.</div>` : ''}
                         </div>
                         <div class="p-2 rounded-lg bg-[#040c1b] border border-indigo-400/20">
                             <div class="text-[10px] text-indigo-200/85">🌙 SFN-Zuschläge (§ 3b)</div>
@@ -49400,7 +50179,7 @@ Hinweis: Abgerechnete Schichten sind danach schreibgeschützt und können von ni
                 const roleTag = isGf ? 'Geschäftsführer' : 'Angestellter';
                 const detailLines = [];
 
-                const hrsLine = `Stundenkonto: Dienst ${fmtNum(r.mAcc.workedHours)} h${r.mAcc.commuteDeductHours > 0 ? ' (abzgl. ' + fmtNum(r.mAcc.commuteDeductHours) + ' h Wegezeit § 3 Abs. 4)' : ''}${r.mAcc.vacHours > 0 ? ' + Urlaub ' + fmtNum(r.mAcc.vacHours) + ' h' : ''}${r.mAcc.sickHours > 0 ? ' + Krank ' + fmtNum(r.mAcc.sickHours) + ' h' : ''} = ${fmtNum(r.mAcc.creditedHours)} h / Soll ${fmtNum(r.mAcc.sollHours)} h (${r.mAcc.workdaysNet} ArbT.) · Monats-Diff.: ${r.mAcc.diffHours >= 0 ? '+' : ''}${fmtNum(r.mAcc.diffHours)} h · Jahres-Saldo: ${r.annAcc.runningSaldo >= 0 ? '+' : ''}${fmtNum(r.annAcc.runningSaldo)} h`;
+                const hrsLine = `Stundenkonto: Dienst ${fmtNum(r.mAcc.workedHours)} h${r.mAcc.commuteDeductHours > 0 ? ' (abzgl. ' + fmtNum(r.mAcc.commuteDeductHours) + ' h Wegezeit § 3 Abs. 4)' : ''}${r.mAcc.vacHours > 0 ? ' + Urlaub ' + fmtNum(r.mAcc.vacHours) + ' h' : ''}${r.mAcc.sickHours > 0 ? ' + Krank ' + fmtNum(r.mAcc.sickHours) + ' h' : ''} = ${fmtNum(r.mAcc.creditedHours)} h / Soll ${fmtNum(r.mAcc.sollHours)} h (${r.mAcc.workdaysNet} ArbT.)${r.mAcc.fzaDays > 0 ? ' · Ü-Ruhe: ' + fmtNum(r.mAcc.fzaDays) + ' T.' : ''}${r.mAcc.paidOutHours > 0 ? ' · AUSZAHLUNG: ' + fmtNum(r.mAcc.paidOutHours) + ' h' : ''} · Monats-Diff.: ${r.mAcc.diffHours >= 0 ? '+' : ''}${fmtNum(r.mAcc.diffHours)} h · Jahres-Saldo: ${r.annAcc.runningSaldo >= 0 ? '+' : ''}${fmtNum(r.annAcc.runningSaldo)} h`;
                 detailLines.push(hrsLine);
                 const vmaLine = `VMA Auszahlung: ${fmtNum(r.vma)} € (Basis ${fmtNum(r.baseVma)} €${r.mealDed > 0 ? `, Kürzung -${fmtNum(r.mealDed)} €: ${r.bCnt}× Frühst., ${r.lCnt}× Mittag, ${r.dCnt}× Abend` : ', Kürzung 0,00 €'})${r.carKm > 0 ? `  |  PKW: ${fmtNum(r.carKm)} km (${fmtNum(r.carEur)} €)` : ''}`;
                 detailLines.push(vmaLine);
@@ -49460,7 +50239,7 @@ Hinweis: Abgerechnete Schichten sind danach schreibgeschützt und können von ni
         function buildPayrollCsvString() {
             const all = getMonthShiftsAllEmployees();
             const g = getCostGlobals();
-            let csv = '\uFEFFMitarbeiter;Schichten;Dienst_Ist_Std;Urlaub_Std;Krank_Std;Anrechenbar_Std;Soll_Std;Monats_Diff_Std;Jahres_Saldo_Std;VMA_Basis_EUR;Mahlzeiten_Kuerzung_EUR;Fruehstueck_Anz;Mittag_Anz;Abend_Anz;VMA_Auszahlung_EUR;SFN_Nacht_Normal_Std;SFN_Dunkle_Nacht_0_4_Std;SFN_Nacht_Gesamt_Std;SFN_Sonntag_Std;SFN_Feiertag_Std;SFN_Gesamt_EUR;SFN_SV_Pflichtig_EUR;Urlaubstage;Krankheitstage;U1_Erstattung_EUR;Belege_Anz;Belege_Erstattung_Brutto_EUR;Belege_Netto_EUR;Belege_MwSt_EUR;PKW_km;PKW_Pauschale_EUR;VL_Aktiv;VL_AG_EUR;VL_AN_EUR;VL_Gesamt_EUR;VL_Anbieter;VL_Vertragsnr_IBAN\n';
+            let csv = '\uFEFFMitarbeiter;Schichten;Dienst_Ist_Std;Urlaub_Std;Krank_Std;FZA_Tage;Ueberstunden_Auszahlung_Std;Anrechenbar_Std;Soll_Std;Monats_Diff_Std;Jahres_Saldo_Std;VMA_Basis_EUR;Mahlzeiten_Kuerzung_EUR;Fruehstueck_Anz;Mittag_Anz;Abend_Anz;VMA_Auszahlung_EUR;SFN_Nacht_Normal_Std;SFN_Dunkle_Nacht_0_4_Std;SFN_Nacht_Gesamt_Std;SFN_Sonntag_Std;SFN_Feiertag_Std;SFN_Gesamt_EUR;SFN_SV_Pflichtig_EUR;Urlaubstage;Krankheitstage;U1_Erstattung_EUR;Belege_Anz;Belege_Erstattung_Brutto_EUR;Belege_Netto_EUR;Belege_MwSt_EUR;PKW_km;PKW_Pauschale_EUR;VL_Aktiv;VL_AG_EUR;VL_AN_EUR;VL_Gesamt_EUR;VL_Anbieter;VL_Vertragsnr_IBAN\n';
             Object.values(EMPLOYEES).forEach(emp => {
                 const es = all.filter(s => s.employeeId === emp.id);
                 const mAccC = calcEmployeeMonthHoursAccount(emp.id, currentViewYear, currentViewMonth);
@@ -49478,7 +50257,7 @@ Hinweis: Abgerechnete Schichten sind danach schreibgeschützt und können von ni
                 const expSum = calcEmployeeExpensesInPeriod(emp.id, 'month', currentViewYear, currentViewMonth, true);
                 const carKm = es.reduce((a, s) => a + ((s.carTrip && s.carTrip.used) ? (Number(s.carTrip.km) || 0) : 0), 0);
                 const vlTot = c.vlActive ? (c.vlEmployer + c.vlEmployee) : 0;
-                csv += `${csvSafeCell(emp.name)};${es.length};${fmtNum(hrs)};${fmtNum(mAccC.vacHours)};${fmtNum(mAccC.sickHours)};${fmtNum(mAccC.creditedHours)};${fmtNum(mAccC.sollHours)};${fmtNum(mAccC.diffHours)};${fmtNum(annAccC.runningSaldo)};${fmtNum(baseVma)};${fmtNum(mealDed)};${bCnt};${lCnt};${dCnt};${fmtNum(vma)};${fmtNum(sfn.stdNightH)};${fmtNum(sfn.deepNightH)};${fmtNum(sfn.nightH)};${fmtNum(sfn.sundayH)};${fmtNum(sfn.holidayH)};${fmtNum(sfn.totalEur)};${fmtNum(sfn.svLiableEur)};${fmtNum(mAccC.vacDays)};${fmtNum(sick.days)};${fmtNum(sick.u1Eur)};${expSum.count};${fmtNum(expSum.grossEur)};${fmtNum(expSum.netEur)};${fmtNum(expSum.vatEur)};${fmtNum(carKm)};${fmtNum(carKm * g.carKmRate)};${c.vlActive ? 'Ja' : 'Nein'};${fmtNum(c.vlActive ? c.vlEmployer : 0)};${fmtNum(c.vlActive ? c.vlEmployee : 0)};${fmtNum(vlTot)};${csvSafeCell(c.vlProvider || '')};${csvSafeCell(c.vlContractNo || '')}\n`;
+                csv += `${csvSafeCell(emp.name)};${es.length};${fmtNum(hrs)};${fmtNum(mAccC.vacHours)};${fmtNum(mAccC.sickHours)};${fmtNum(mAccC.fzaDays || 0)};${fmtNum(mAccC.paidOutHours || 0)};${fmtNum(mAccC.creditedHours)};${fmtNum(mAccC.sollHours)};${fmtNum(mAccC.diffHours)};${fmtNum(annAccC.runningSaldo)};${fmtNum(baseVma)};${fmtNum(mealDed)};${bCnt};${lCnt};${dCnt};${fmtNum(vma)};${fmtNum(sfn.stdNightH)};${fmtNum(sfn.deepNightH)};${fmtNum(sfn.nightH)};${fmtNum(sfn.sundayH)};${fmtNum(sfn.holidayH)};${fmtNum(sfn.totalEur)};${fmtNum(sfn.svLiableEur)};${fmtNum(mAccC.vacDays)};${fmtNum(sick.days)};${fmtNum(sick.u1Eur)};${expSum.count};${fmtNum(expSum.grossEur)};${fmtNum(expSum.netEur)};${fmtNum(expSum.vatEur)};${fmtNum(carKm)};${fmtNum(carKm * g.carKmRate)};${c.vlActive ? 'Ja' : 'Nein'};${fmtNum(c.vlActive ? c.vlEmployer : 0)};${fmtNum(c.vlActive ? c.vlEmployee : 0)};${fmtNum(vlTot)};${csvSafeCell(c.vlProvider || '')};${csvSafeCell(c.vlContractNo || '')}\n`;
             });
             return csv;
         }
@@ -49518,6 +50297,8 @@ Hinweis: Abgerechnete Schichten sind danach schreibgeschützt und können von ni
                     role: isManagingDirectorEmp(emp.id) ? 'Geschäftsführer' : 'Angestellter',
                     shifts: es.length,
                     hours: Number(hrs.toFixed(2)),
+                    overtimePayoutH: Number((calcEmployeeMonthHoursAccount(emp.id, currentViewYear, currentViewMonth).paidOutHours || 0).toFixed(2)),
+                    fzaDays: Number((calcEmployeeMonthHoursAccount(emp.id, currentViewYear, currentViewMonth).fzaDays || 0).toFixed(1)),
                     targetHours: Number(calcEmployeeMonthHoursAccount(emp.id, currentViewYear, currentViewMonth).sollHours.toFixed(2)),
                     vmaEur: Number(vma.toFixed(2)),
                     carKm: Number(carKm.toFixed(1)),
@@ -49622,7 +50403,7 @@ Hinweis: Abgerechnete Schichten sind danach schreibgeschützt und können von ni
             const g = getCostGlobals();
             // Urlaubstage werden tagesgenau aus calcEmployeeMonthHoursAccount (inkl. Monatswechsel & Feiertagsabzug) übernommen
             const emps = Object.values(EMPLOYEES).filter(e => e && e.active !== false);
-            let csv = '\uFEFFPersonalnummer;Nachname_Vorname;Funktion;Abrechnungsmonat;Schichten_Anz;Ist_Stunden;Soll_Stunden;Differenz_Stunden;SFN_Nacht_Normal_Std;SFN_Dunkle_Nacht_0_4_Std;SFN_Nacht_Gesamt_Std;SFN_Sonntag_Std;SFN_Feiertag_Std;SFN_Steuerfrei_EUR;SFN_SV_Pflichtig_EUR;VMA_Steuerfrei_EUR;PKW_km;PKW_Erstattung_EUR;Auslagen_Belege_Steuerfrei_EUR;VL_AG_Anteil_EUR;VL_AN_Anteil_EUR;Urlaubstage;Krankheitstage_U1;Hinweis\n';
+            let csv = '\uFEFFPersonalnummer;Nachname_Vorname;Funktion;Abrechnungsmonat;Schichten_Anz;Ist_Stunden;Soll_Stunden;Ueberstunden_Auszahlung_Std;FZA_Tage;Differenz_Stunden;SFN_Nacht_Normal_Std;SFN_Dunkle_Nacht_0_4_Std;SFN_Nacht_Gesamt_Std;SFN_Sonntag_Std;SFN_Feiertag_Std;SFN_Steuerfrei_EUR;SFN_SV_Pflichtig_EUR;VMA_Steuerfrei_EUR;PKW_km;PKW_Erstattung_EUR;Auslagen_Belege_Steuerfrei_EUR;VL_AG_Anteil_EUR;VL_AN_Anteil_EUR;Urlaubstage;Krankheitstage_U1;Hinweis\n';
             emps.forEach((emp, idx) => {
                 const es = all.filter(s => s.employeeId === emp.id);
                 const c = getEmployeeContract(emp.id);
@@ -49643,7 +50424,7 @@ Hinweis: Abgerechnete Schichten sind danach schreibgeschützt und können von ni
                 const pnr = String(idx + 1).padStart(4, '0');
                 const roleLbl = emp.role === 'chef' ? 'Geschaeftsfuehrer' : 'Angestellter';
                 const note = c.vlActive && c.vlProvider ? `VL: ${c.vlProvider} ${c.vlContractNo || ''}`.trim() : '';
-                csv += `"${pnr}";"${(emp.name || '').replace(/"/g, '""')}";"${roleLbl}";"${ym}";${es.length};${fmtNum(hrs)};${fmtNum(sollH)};${fmtNum(diffH)};${fmtNum(sfn.stdNightH)};${fmtNum(sfn.deepNightH)};${fmtNum(sfn.nightH)};${fmtNum(sfn.sundayH)};${fmtNum(sfn.holidayH)};${fmtNum(sfnFreeEur)};${fmtNum(sfn.svLiableEur)};${fmtNum(vma)};${fmtNum(carKm)};${fmtNum(carEur)};${fmtNum(expSum.grossEur)};${fmtNum(vlAg)};${fmtNum(vlAn)};${fmtNum(vacDays)};${fmtNum(sick.days)};"${note.replace(/"/g, '""')}"\n`;
+                csv += `"${pnr}";"${(emp.name || '').replace(/"/g, '""')}";"${roleLbl}";"${ym}";${es.length};${fmtNum(hrs)};${fmtNum(sollH)};${fmtNum(mAccD.paidOutHours || 0)};${fmtNum(mAccD.fzaDays || 0)};${fmtNum(diffH)};${fmtNum(sfn.stdNightH)};${fmtNum(sfn.deepNightH)};${fmtNum(sfn.nightH)};${fmtNum(sfn.sundayH)};${fmtNum(sfn.holidayH)};${fmtNum(sfnFreeEur)};${fmtNum(sfn.svLiableEur)};${fmtNum(vma)};${fmtNum(carKm)};${fmtNum(carEur)};${fmtNum(expSum.grossEur)};${fmtNum(vlAg)};${fmtNum(vlAn)};${fmtNum(vacDays)};${fmtNum(sick.days)};"${note.replace(/"/g, '""')}"\n`;
             });
             saveOrDownloadFile(`RED_DATEV_Lohn_${ym}.csv`, 'text/csv;charset=utf-8;', csv, 'download')
                 .then(i => showToast(i && i.native ? `🏛️ DATEV-Lohn-CSV in ${i.location}` : '🏛️ DATEV-Lohn-CSV heruntergeladen!', 'success'));
@@ -57379,6 +58160,7 @@ Hinweis: Abgerechnete Schichten sind danach schreibgeschützt und können von ni
             document.getElementById('emp-edit-hrs').value = '173.33';
             document.getElementById('emp-edit-vac').value = '30';
             document.getElementById('emp-edit-bal').value = '0';
+            const obN = document.getElementById('emp-edit-ot-buffer'); if (obN) obN.value = '30';
             const tmN = document.getElementById('emp-edit-target-mode'); if (tmN) tmN.value = 'workdays';
             const hsStateN = document.getElementById('emp-edit-holiday-state'); if (hsStateN) hsStateN.value = 'NI';
             const cdNcb = document.getElementById('emp-edit-commute-deduct'); if (cdNcb) cdNcb.checked = false;
@@ -57437,6 +58219,7 @@ Hinweis: Abgerechnete Schichten sind danach schreibgeschützt und können von ni
             document.getElementById('emp-edit-hrs').value = String(c.monthlyTargetHours);
             document.getElementById('emp-edit-vac').value = String(c.annualVacationDays);
             document.getElementById('emp-edit-bal').value = String(c.initialHoursBalance);
+            const obE = document.getElementById('emp-edit-ot-buffer'); if (obE) obE.value = String(c.overtimeBufferHours != null ? c.overtimeBufferHours : (isEditingChef ? 0 : 30));
             const tmE = document.getElementById('emp-edit-target-mode'); if (tmE) tmE.value = c.targetMode || 'workdays';
             const hsStateE = document.getElementById('emp-edit-holiday-state'); if (hsStateE) hsStateE.value = c.holidayState || 'NI';
             const cdEcb = document.getElementById('emp-edit-commute-deduct'); if (cdEcb) cdEcb.checked = Boolean(c.commuteDeductionEnabled);
@@ -57573,6 +58356,7 @@ Hinweis: Abgerechnete Schichten sind danach schreibgeschützt und können von ni
                 monthlyTargetHours: isNaN(hrs) ? 173.33 : hrs,
                 annualVacationDays: isNaN(vac) ? 30 : vac,
                 initialHoursBalance: isNaN(bal) ? 0 : bal,
+                overtimeBufferHours: Math.max(0, Number((document.getElementById('emp-edit-ot-buffer') || {}).value ?? (empId === 'emp_dario' ? 0 : 30)) || 0),
                 targetMode: targetModeVal,
                 holidayState: holidayStateVal,
                 activeFromMonth: String((document.getElementById('emp-edit-cost-from') || {}).value || '').trim(),
